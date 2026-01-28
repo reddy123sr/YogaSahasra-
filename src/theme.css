@@ -1,0 +1,437 @@
+/* YogaSahasra Theme - Comprehensive Yoga Website Styling */
+
+/* CSS Custom Properties for Yoga Theme */
+:root {
+  /* Primary Yoga Colors */
+  --yoga-primary-50: #f0fdf4;
+  --yoga-primary-100: #dcfce7;
+  --yoga-primary-200: #bbf7d0;
+  --yoga-primary-300: #86efac;
+  --yoga-primary-400: #4ade80;
+  --yoga-primary-500: #22c55e;
+  --yoga-primary-600: #16a34a;
+  --yoga-primary-700: #15803d;
+  --yoga-primary-800: #166534;
+  --yoga-primary-900: #14532d;
+  --yoga-primary-950: #052e16;
+
+  /* Secondary Colors */
+  --yoga-secondary-50: #f0f9ff;
+  --yoga-secondary-100: #e0f2fe;
+  --yoga-secondary-200: #bae6fd;
+  --yoga-secondary-300: #7dd3fc;
+  --yoga-secondary-400: #38bdf8;
+  --yoga-secondary-500: #0ea5e9;
+  --yoga-secondary-600: #0284c7;
+  --yoga-secondary-700: #0369a1;
+  --yoga-secondary-800: #075985;
+  --yoga-secondary-900: #0c4a6e;
+  --yoga-secondary-950: #082f49;
+
+  /* Accent Colors */
+  --yoga-accent-50: #fefce8;
+  --yoga-accent-100: #fef9c3;
+  --yoga-accent-200: #fef08a;
+  --yoga-accent-300: #fde047;
+  --yoga-accent-400: #facc15;
+  --yoga-accent-500: #eab308;
+  --yoga-accent-600: #ca8a04;
+  --yoga-accent-700: #a16207;
+  --yoga-accent-800: #854d0e;
+  --yoga-accent-900: #713f12;
+  --yoga-accent-950: #422006;
+
+  /* Neutral Colors */
+  --yoga-neutral-50: #fafafa;
+  --yoga-neutral-100: #f5f5f5;
+  --yoga-neutral-200: #e5e5e5;
+  --yoga-neutral-300: #d4d4d4;
+  --yoga-neutral-400: #a3a3a3;
+  --yoga-neutral-500: #737373;
+  --yoga-neutral-600: #525252;
+  --yoga-neutral-700: #404040;
+  --yoga-neutral-800: #262626;
+  --yoga-neutral-900: #171717;
+  --yoga-neutral-950: #0a0a0a;
+
+  /* Yoga Semantic Colors */
+  --yoga-sage: #84cc16;
+  --yoga-mint: #10b981;
+  --yoga-ocean: #06b6d4;
+  --yoga-sunset: #f59e0b;
+  --yoga-earth: #a3a3a3;
+
+  /* Typography */
+  --yoga-font-primary: 'Inter', system-ui, sans-serif;
+  --yoga-font-heading: 'Playfair Display', Georgia, serif;
+  --yoga-font-mono: 'JetBrains Mono', monospace;
+
+  /* Spacing */
+  --yoga-space-xs: 0.25rem;
+  --yoga-space-sm: 0.5rem;
+  --yoga-space-md: 1rem;
+  --yoga-space-lg: 1.5rem;
+  --yoga-space-xl: 2rem;
+  --yoga-space-2xl: 3rem;
+  --yoga-space-3xl: 4rem;
+
+  /* Border Radius */
+  --yoga-radius-sm: 0.25rem;
+  --yoga-radius-md: 0.5rem;
+  --yoga-radius-lg: 0.75rem;
+  --yoga-radius-xl: 1rem;
+  --yoga-radius-2xl: 1.5rem;
+  --yoga-radius-3xl: 2rem;
+  --yoga-radius-full: 9999px;
+
+  /* Shadows */
+  --yoga-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --yoga-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --yoga-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --yoga-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Yoga Theme Utility Classes */
+
+/* Background Gradients */
+.yoga-gradient-primary {
+  background: linear-gradient(135deg, var(--yoga-primary-500), var(--yoga-primary-700));
+}
+
+.yoga-gradient-secondary {
+  background: linear-gradient(135deg, var(--yoga-secondary-500), var(--yoga-secondary-700));
+}
+
+.yoga-gradient-accent {
+  background: linear-gradient(135deg, var(--yoga-accent-400), var(--yoga-accent-600));
+}
+
+.yoga-gradient-sunset {
+  background: linear-gradient(135deg, var(--yoga-sunset), var(--yoga-accent-600));
+}
+
+.yoga-gradient-ocean {
+  background: linear-gradient(135deg, var(--yoga-ocean), var(--yoga-secondary-600));
+}
+
+/* Text Gradients */
+.yoga-text-gradient {
+  background: linear-gradient(135deg, var(--yoga-primary-600), var(--yoga-primary-800));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Yoga Card Styles */
+.yoga-card {
+  background: white;
+  border-radius: var(--yoga-radius-xl);
+  box-shadow: var(--yoga-shadow-md);
+  border: 1px solid var(--yoga-neutral-200);
+  transition: all 0.3s ease;
+}
+
+.yoga-card:hover {
+  box-shadow: var(--yoga-shadow-lg);
+  transform: translateY(-2px);
+}
+
+.yoga-card-elevated {
+  background: white;
+  border-radius: var(--yoga-radius-2xl);
+  box-shadow: var(--yoga-shadow-xl);
+  border: 1px solid var(--yoga-neutral-100);
+}
+
+/* Yoga Button Styles */
+.yoga-btn-primary {
+  background: var(--yoga-primary-600);
+  color: white;
+  border-radius: var(--yoga-radius-full);
+  padding: 0.75rem 2rem;
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: var(--yoga-shadow-md);
+}
+
+.yoga-btn-primary:hover {
+  background: var(--yoga-primary-700);
+  box-shadow: var(--yoga-shadow-lg);
+  transform: translateY(-1px);
+}
+
+.yoga-btn-secondary {
+  background: white;
+  color: var(--yoga-primary-600);
+  border: 2px solid var(--yoga-primary-600);
+  border-radius: var(--yoga-radius-full);
+  padding: 0.75rem 2rem;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.yoga-btn-secondary:hover {
+  background: var(--yoga-primary-600);
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: var(--yoga-shadow-md);
+}
+
+.yoga-btn-ghost {
+  background: transparent;
+  color: var(--yoga-primary-600);
+  border: none;
+  border-radius: var(--yoga-radius-full);
+  padding: 0.75rem 2rem;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.yoga-btn-ghost:hover {
+  background: var(--yoga-primary-50);
+  transform: translateY(-1px);
+}
+
+/* Yoga Typography */
+.yoga-heading-1 {
+  font-family: var(--yoga-font-heading);
+  font-size: 3.75rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--yoga-neutral-900);
+}
+
+.yoga-heading-2 {
+  font-family: var(--yoga-font-heading);
+  font-size: 3rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--yoga-neutral-900);
+}
+
+.yoga-heading-3 {
+  font-family: var(--yoga-font-heading);
+  font-size: 2.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--yoga-neutral-900);
+}
+
+.yoga-body-large {
+  font-family: var(--yoga-font-primary);
+  font-size: 1.125rem;
+  line-height: 1.75;
+  color: var(--yoga-neutral-700);
+}
+
+.yoga-body {
+  font-family: var(--yoga-font-primary);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--yoga-neutral-700);
+}
+
+.yoga-body-small {
+  font-family: var(--yoga-font-primary);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--yoga-neutral-600);
+}
+
+.yoga-caption {
+  font-family: var(--yoga-font-primary);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--yoga-neutral-500);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+/* Yoga Layout Components */
+.yoga-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.yoga-section {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+.yoga-section-sm {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+.yoga-section-lg {
+  padding-top: 8rem;
+  padding-bottom: 8rem;
+}
+
+/* Yoga Animations */
+@keyframes yoga-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes yoga-pulse-gentle {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+@keyframes yoga-breathe {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.yoga-animate-float {
+  animation: yoga-float 6s ease-in-out infinite;
+}
+
+.yoga-animate-pulse-gentle {
+  animation: yoga-pulse-gentle 4s ease-in-out infinite;
+}
+
+.yoga-animate-breathe {
+  animation: yoga-breathe 4s ease-in-out infinite;
+}
+
+/* Yoga Decorative Elements */
+.yoga-lotus {
+  position: relative;
+}
+
+.yoga-lotus::before {
+  content: '🪷';
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  font-size: 2rem;
+  opacity: 0.3;
+}
+
+.yoga-mandala-bg {
+  background-image: radial-gradient(circle at center, var(--yoga-primary-100) 0%, transparent 50%);
+  background-size: 100px 100px;
+  opacity: 0.1;
+}
+
+/* Yoga Responsive Utilities */
+@media (max-width: 768px) {
+  .yoga-heading-1 {
+    font-size: 2.5rem;
+  }
+
+  .yoga-heading-2 {
+    font-size: 2rem;
+  }
+
+  .yoga-heading-3 {
+    font-size: 1.75rem;
+  }
+
+  .yoga-section {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+
+  .yoga-section-lg {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+}
+
+/* Dark Mode Support (Optional) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --yoga-neutral-50: #0a0a0a;
+    --yoga-neutral-100: #171717;
+    --yoga-neutral-200: #262626;
+    --yoga-neutral-300: #404040;
+    --yoga-neutral-400: #525252;
+    --yoga-neutral-500: #737373;
+    --yoga-neutral-600: #a3a3a3;
+    --yoga-neutral-700: #d4d4d4;
+    --yoga-neutral-800: #e5e5e5;
+    --yoga-neutral-900: #f5f5f5;
+    --yoga-neutral-950: #fafafa;
+  }
+
+  .yoga-card {
+    background: var(--yoga-neutral-800);
+    border-color: var(--yoga-neutral-700);
+  }
+
+  .yoga-card-elevated {
+    background: var(--yoga-neutral-800);
+    border-color: var(--yoga-neutral-700);
+  }
+}
+
+/* Yoga Theme Component Overrides */
+.yoga-hero-bg {
+  background: linear-gradient(135deg,
+    var(--yoga-primary-50) 0%,
+    var(--yoga-secondary-50) 50%,
+    var(--yoga-accent-50) 100%);
+}
+
+.yoga-feature-icon {
+  background: linear-gradient(135deg, var(--yoga-primary-500), var(--yoga-primary-600));
+  border-radius: var(--yoga-radius-full);
+  padding: 1rem;
+  color: white;
+  box-shadow: var(--yoga-shadow-lg);
+}
+
+.yoga-cta-section {
+  background: linear-gradient(135deg,
+    var(--yoga-primary-600) 0%,
+    var(--yoga-primary-800) 100%);
+  color: white;
+}
+
+.yoga-footer {
+  background: var(--yoga-neutral-900);
+  color: var(--yoga-neutral-300);
+}
+
+/* Yoga Accessibility */
+.yoga-focus-visible:focus-visible {
+  outline: 2px solid var(--yoga-primary-500);
+  outline-offset: 2px;
+}
+
+.yoga-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
