@@ -4,27 +4,16 @@ import { Link } from "react-router-dom";
 
 const Logo = () => (
   <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-    <div
+    <img
+      src="/image.png"
+      alt="YogaSahasra Logo"
       style={{
         width: "40px",
         height: "40px",
         borderRadius: "50%",
-        background: "linear-gradient(135deg, #34d399, #059669)",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
         boxShadow: "0 6px 16px rgba(5,150,105,0.35)",
       }}
-    >
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-        <path
-          d="M7 12c1.5-3 5-5 9-5"
-          stroke="#fff"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-      </svg>
-    </div>
+    />
     <span style={{ fontSize: "22px", fontWeight: 700, color: "#064e3b" }}>
       YogaSahasra
     </span>
