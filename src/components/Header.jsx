@@ -1,6 +1,7 @@
-import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { Menu, X, User, LogOut, ChevronDown } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useAuth } from "../contexts/AuthContext";
 
 const Logo = () => (
   <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
@@ -22,16 +23,36 @@ const Logo = () => (
 
 const Header = () => {
   const [open, setOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const { user, userProfile, logout } = useAuth();
+  const dropdownRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
 
   const navLinks = [
     { name: "Home", to: "/" },
     { name: "About", href: "#about" },
     { name: "Programs", to: "/courses" },
-    { name: "The Method", href: "#method" },
+    { name: "Workshop", href: "#method" },
     { name: "Blog", href: "/blog" },
     { name: "FAQ", href: "#faq" },
     { name: "Contact Us", href: "#contact" },
   ];
+
+  const handleLogout = async () => {
+    await logout();
+  };
 
   return (
     <>
@@ -109,21 +130,158 @@ const Header = () => {
                 )
               ))}
 
-              <a
-                href="#pricing"
-                style={{
-                  background: "linear-gradient(135deg,#10b981,#059669)",
-                  color: "#fff",
-                  padding: "10px 22px",
-                  borderRadius: "999px",
-                  fontSize: "14px",
-                  fontWeight: 700,
-                  textDecoration: "none",
-                  boxShadow: "0 10px 25px rgba(5,150,105,0.35)",
-                }}
-              >
-                Join Now
-              </a>
+              {/* User Menu */}
+              {user ? (
+                <div style={{ position: "relative" }} ref={dropdownRef}>
+                  <button
+                    onClick={() => setDropdownOpen(!dropdownOpen)}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "8px",
+                      background: "none",
+                      border: "none",
+                      cursor: "pointer",
+                      padding: "8px",
+                      borderRadius: "8px",
+                      transition: "background-color 0.3s",
+                    }}
+                    onMouseEnter={(e) =>
+                      (e.target.style.backgroundColor = "#f3f4f6")
+                    }
+                    onMouseLeave={(e) =>
+                      (e.target.style.backgroundColor = "transparent")
+                    }
+                  >
+                    <User size={20} color="#374151" />
+                    <ChevronDown
+                      size={16}
+                      color="#374151"
+                      style={{
+                        transform: dropdownOpen ? "rotate(180deg)" : "rotate(0deg)",
+                        transition: "transform 0.3s ease",
+                      }}
+                    />
+                  </button>
+
+                  {dropdownOpen && (
+                    <div
+                      style={{
+                        position: "absolute",
+                        top: "100%",
+                        right: 0,
+                        background: "#fff",
+                        border: "1px solid #e5e7eb",
+                        borderRadius: "12px",
+                        boxShadow: "0 10px 25px rgba(0,0,0,0.1)",
+                        minWidth: "180px",
+                        zIndex: 1000,
+                        marginTop: "8px",
+                      }}
+                    >
+                      <div style={{ padding: "8px 0" }}>
+                        <div
+                          style={{
+                            padding: "12px 16px",
+                            borderBottom: "1px solid #f3f4f6",
+                            fontSize: "14px",
+                            color: "#6b7280",
+                            fontWeight: 500,
+                          }}
+                        >
+                          {userProfile?.email || user.email}
+                        </div>
+                        <button
+                          onClick={() => {
+                            // Profile action - could navigate to profile page
+                            setDropdownOpen(false);
+                          }}
+                          style={{
+                            width: "100%",
+                            display: "flex",
+                            alignItems: "center",
+                            gap: "8px",
+                            background: "none",
+                            border: "none",
+                            cursor: "pointer",
+                            padding: "12px 16px",
+                            fontSize: "14px",
+                            fontWeight: 500,
+                            color: "#374151",
+                            textAlign: "left",
+                            transition: "background-color 0.3s",
+                          }}
+                          onMouseEnter={(e) =>
+                            (e.target.style.backgroundColor = "#f9fafb")
+                          }
+                          onMouseLeave={(e) =>
+                            (e.target.style.backgroundColor = "transparent")
+                          }
+                        >
+                          <User size={16} />
+                          Profile
+                        </button>
+                        <button
+                          onClick={() => {
+                            handleLogout();
+                            setDropdownOpen(false);
+                          }}
+                          style={{
+                            width: "100%",
+                            display: "flex",
+                            alignItems: "center",
+                            gap: "8px",
+                            background: "none",
+                            border: "none",
+                            cursor: "pointer",
+                            padding: "12px 16px",
+                            fontSize: "14px",
+                            fontWeight: 500,
+                            color: "#ef4444",
+                            textAlign: "left",
+                            transition: "background-color 0.3s",
+                          }}
+                          onMouseEnter={(e) =>
+                            (e.target.style.backgroundColor = "#fef2f2")
+                          }
+                          onMouseLeave={(e) =>
+                            (e.target.style.backgroundColor = "transparent")
+                          }
+                        >
+                          <LogOut size={16} />
+                          Logout
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <Link
+                  to="/login"
+                  style={{
+                    background: 'linear-gradient(135deg, #10b981, #059669)',
+                    color: '#fff',
+                    padding: '10px 22px',
+                    borderRadius: '999px',
+                    fontSize: '14px',
+                    fontWeight: 700,
+                    textDecoration: 'none',
+                    boxShadow: '0 10px 25px rgba(16, 185, 129, 0.35)',
+                    transition: 'all 0.3s ease',
+                    transform: 'translateY(0)'
+                  }}
+                  onMouseEnter={(e) => {
+                    e.target.style.transform = 'translateY(-1px)';
+                    e.target.style.boxShadow = '0 12px 30px rgba(16, 185, 129, 0.5)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.target.style.transform = 'translateY(0)';
+                    e.target.style.boxShadow = '0 10px 25px rgba(16, 185, 129, 0.35)';
+                  }}
+                >
+                  🌱 Sign In
+                </Link>
+              )}
             </nav>
 
             {/* Mobile Button */}
@@ -214,21 +372,149 @@ const Header = () => {
                 )
               ))}
 
-              <a
-                href="#pricing"
-                style={{
-                  marginTop: "10px",
-                  background: "#059669",
-                  color: "#fff",
-                  padding: "12px",
-                  borderRadius: "12px",
-                  textAlign: "center",
-                  fontWeight: 700,
-                  textDecoration: "none",
-                }}
-              >
-                Join Now
-              </a>
+              {/* Mobile User Menu */}
+              {user ? (
+                <div style={{ borderTop: "1px solid #e5e7eb", paddingTop: "16px", marginTop: "10px", position: "relative" }} ref={dropdownRef}>
+                  <button
+                    onClick={() => setDropdownOpen(!dropdownOpen)}
+                    style={{
+                      width: "100%",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      background: "none",
+                      border: "none",
+                      cursor: "pointer",
+                      padding: "12px",
+                      borderRadius: "12px",
+                      transition: "background-color 0.3s",
+                      marginBottom: dropdownOpen ? "12px" : "0",
+                    }}
+                    onMouseEnter={(e) =>
+                      (e.target.style.backgroundColor = "#f9fafb")
+                    }
+                    onMouseLeave={(e) =>
+                      (e.target.style.backgroundColor = "transparent")
+                    }
+                  >
+                    <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                      <User size={16} color="#374151" />
+                      <span style={{ fontSize: "16px", fontWeight: 600, color: "#374151" }}>
+                        {userProfile?.email || user.email}
+                      </span>
+                    </div>
+                    <ChevronDown
+                      size={16}
+                      color="#374151"
+                      style={{
+                        transform: dropdownOpen ? "rotate(180deg)" : "rotate(0deg)",
+                        transition: "transform 0.3s ease",
+                      }}
+                    />
+                  </button>
+
+                  {dropdownOpen && (
+                    <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                      <button
+                        onClick={() => {
+                          // Profile action - could navigate to profile page
+                          setDropdownOpen(false);
+                          setOpen(false);
+                        }}
+                        style={{
+                          width: "100%",
+                          background: "#f9fafb",
+                          color: "#374151",
+                          padding: "12px",
+                          borderRadius: "12px",
+                          border: "1px solid #e5e7eb",
+                          fontWeight: 600,
+                          cursor: "pointer",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          gap: "8px",
+                          transition: "all 0.3s ease",
+                          transform: "translateY(0)"
+                        }}
+                        onMouseEnter={(e) => {
+                          e.target.style.transform = "translateY(-1px)";
+                          e.target.style.backgroundColor = "#f3f4f6";
+                        }}
+                        onMouseLeave={(e) => {
+                          e.target.style.transform = "translateY(0)";
+                          e.target.style.backgroundColor = "#f9fafb";
+                        }}
+                      >
+                        <User size={16} />
+                        Profile
+                      </button>
+                      <button
+                        onClick={() => {
+                          handleLogout();
+                          setDropdownOpen(false);
+                          setOpen(false);
+                        }}
+                        style={{
+                          width: "100%",
+                          background: "#ef4444",
+                          color: "#fff",
+                          padding: "12px",
+                          borderRadius: "12px",
+                          border: "none",
+                          fontWeight: 700,
+                          cursor: "pointer",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          gap: "8px",
+                          transition: "all 0.3s ease",
+                          transform: "translateY(0)"
+                        }}
+                        onMouseEnter={(e) => {
+                          e.target.style.transform = "translateY(-1px)";
+                          e.target.style.backgroundColor = "#dc2626";
+                        }}
+                        onMouseLeave={(e) => {
+                          e.target.style.transform = "translateY(0)";
+                          e.target.style.backgroundColor = "#ef4444";
+                        }}
+                      >
+                        <LogOut size={16} />
+                        Logout
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <Link
+                  to="/login"
+                  onClick={() => setOpen(false)}
+                  style={{
+                    marginTop: "10px",
+                    background: "linear-gradient(135deg, #10b981, #059669)",
+                    color: "#fff",
+                    padding: "12px",
+                    borderRadius: "12px",
+                    textAlign: "center",
+                    fontWeight: 700,
+                    textDecoration: "none",
+                    boxShadow: "0 10px 25px rgba(16, 185, 129, 0.35)",
+                    transition: "all 0.3s ease",
+                    transform: "translateY(0)"
+                  }}
+                  onMouseEnter={(e) => {
+                    e.target.style.transform = "translateY(-1px)";
+                    e.target.style.boxShadow = "0 12px 30px rgba(16, 185, 129, 0.5)";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.target.style.transform = "translateY(0)";
+                    e.target.style.boxShadow = "0 10px 25px rgba(16, 185, 129, 0.35)";
+                  }}
+                >
+                  🌱 Sign In
+                </Link>
+              )}
             </div>
           </div>
         </div>

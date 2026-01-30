@@ -51,12 +51,13 @@ const HomeScreen = () => {
             <h1
               style={{
                 fontSize: "56px",
+                color:'#059669',
                 lineHeight: "1.1",
                 fontWeight: "800",
                 marginBottom: "20px",
               }}
             >
-              Yogasahasra
+              Find Your Inner Peace
             </h1>
             <h2 style={{
               fontSize: "32px",
@@ -67,16 +68,16 @@ const HomeScreen = () => {
               Regulate. Restore. Reconnect.
             </h2>
 
-            <p
-              style={{
-                fontSize: "18px",
-                color: "#4b5563",
-                maxWidth: "520px",
-                marginBottom: "32px",
-              }}
-            >
-              Yogasahasra is a women-centric online yoga and wellness platform guided by the Regulate & Restore Method — a holistic approach designed to support weight balance, hormonal health, reproductive wellbeing, and nervous system regulation.
-            </p>
+              {/* <p
+                style={{
+                  fontSize: "18px",
+                  color: "#4b5563",
+                  maxWidth: "520px",
+                  marginBottom: "32px",
+                }}
+              >
+                Yogasahasra is a women-centric online yoga and wellness platform guided by the Regulate & Restore Method — a holistic approach designed to support weight balance, hormonal health, reproductive wellbeing, and nervous system regulation.
+              </p> */}
 
             <div style={{ display: "flex", gap: "20px" }}>
               <button
@@ -92,7 +93,7 @@ const HomeScreen = () => {
                   boxShadow: "0 15px 30px rgba(5,150,105,0.25)",
                 }}
               >
-                Explore the Regulate & Restore Method
+                Explore Programs
               </button>
 
               <button
@@ -122,7 +123,7 @@ const HomeScreen = () => {
                 >
                   <Play size={18} />
                 </span>
-                View Our Programs
+                View Schedule
               </button>
             </div>
 
@@ -134,27 +135,8 @@ const HomeScreen = () => {
                 gap: "16px",
               }}
             >
-              <div style={{ display: "flex" }}>
-                {[1, 2, 3, 4].map((i) => (
-                  <div
-                    key={i}
-                    style={{
-                      width: "42px",
-                      height: "42px",
-                      borderRadius: "50%",
-                      background:
-                        "linear-gradient(135deg, #34d399, #059669)",
-                      border: "3px solid #fff",
-                      marginLeft: "-10px",
-                    }}
-                  />
-                ))}
-              </div>
+             
               <div>
-                <h3 style={{ margin: 0, fontSize: "24px" }}>2300+</h3>
-                <p style={{ margin: 0, color: "#6b7280" }}>
-                  Women Supported
-                </p>
               </div>
             </div>
           </div>
