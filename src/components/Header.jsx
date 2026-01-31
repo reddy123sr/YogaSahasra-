@@ -46,8 +46,8 @@ const Header = () => {
     { name: "Programs", to: "/courses" },
     { name: "Workshop", href: "#method" },
     { name: "Blog", href: "/blog" },
-    { name: "FAQ", href: "#faq" },
-    { name: "Contact Us", href: "#contact" },
+    { name: "FAQ", to: "/faq" },
+    { name: "Contact Us", to: "/contact" },
   ];
 
   const handleLogout = async () => {

@@ -7,6 +7,8 @@ import HomeScreen from './screens/HomeScreen'
 import CoursesScreen from './screens/CoursesScreen'
 import LoginScreen from './screens/LoginScreen'
 import SignupScreen from './screens/SignupScreen'
+import FAQScreen from './screens/FAQScreen'
+import ContactScreen from './screens/ContactScreen'
 
 function App() {
   return (
@@ -72,6 +74,14 @@ function AppContent() {
           <Route
             path="/courses"
             element={user ? <CoursesScreen /> : <Navigate to="/login" />}
+          />
+          <Route
+            path="/faq"
+            element={user ? <FAQScreen /> : <Navigate to="/login" />}
+          />
+          <Route
+            path="/contact"
+            element={user ? <ContactScreen /> : <Navigate to="/login" />}
           />
         </Routes>
       </div>
