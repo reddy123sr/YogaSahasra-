@@ -1,98 +1,159 @@
-import { Play, Users, Heart, Zap, Target } from "lucide-react";
+import { Play, Users, Heart, Zap, Target, Sparkles, Star, Award, TrendingUp } from "lucide-react";
 import coursesData from "../data/coursesData";
 
 const HomeScreen = () => {
   const features = [
     {
-      icon: <Heart size={42} color="#059669" />,
+      icon: <Heart size={42} color="#8B5CF6" />,
       title: "Nervous System Regulation",
       description: "Calm the nervous system and create internal safety for sustainable healing and transformation.",
+      gradient: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
     },
     {
-      icon: <Users size={42} color="#059669" />,
+      icon: <Users size={42} color="#EC4899" />,
       title: "Hormonal Balance",
       description: "Support hormonal communication and metabolic health through mindful, consistent practice.",
+      gradient: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)"
     },
     {
-      icon: <Target size={42} color="#059669" />,
+      icon: <Target size={42} color="#10B981" />,
       title: "Reproductive Wellbeing",
       description: "Build strength, stability, and awareness for preconception, prenatal, and postnatal care.",
+      gradient: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)"
     },
     {
-      icon: <Zap size={42} color="#059669" />,
+      icon: <Zap size={42} color="#F59E0B" />,
       title: "Stress Reduction",
       description: "Release chronic stress and fatigue while cultivating emotional grounding and resilience.",
+      gradient: "linear-gradient(135deg, #fa709a 0%, #fee140 100%)"
     },
   ];
 
   return (
-    <div style={{ fontFamily: "Inter, sans-serif", color: "#1f2937" }}>
+    <div style={{ fontFamily: "Inter, sans-serif", color: "#1f2937", overflow: "hidden" }}>
       {/* HERO */}
       <section
         style={{
           minHeight: "100vh",
-          padding: "120px 20px",
-          background:
-            "linear-gradient(135deg, #ecfdf5 0%, #ffffff 60%)",
+          padding: "140px 20px 80px",
+          background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+          position: "relative",
+          overflow: "hidden"
         }}
       >
+        {/* Animated Background Elements */}
+        <div style={{
+          position: "absolute",
+          top: "10%",
+          right: "10%",
+          width: "400px",
+          height: "400px",
+          background: "radial-gradient(circle, rgba(236,72,153,0.3) 0%, transparent 70%)",
+          borderRadius: "50%",
+          animation: "float 6s ease-in-out infinite",
+          filter: "blur(60px)"
+        }} />
+        <div style={{
+          position: "absolute",
+          bottom: "10%",
+          left: "5%",
+          width: "300px",
+          height: "300px",
+          background: "radial-gradient(circle, rgba(16,185,129,0.3) 0%, transparent 70%)",
+          borderRadius: "50%",
+          animation: "float 8s ease-in-out infinite",
+          animationDelay: "2s",
+          filter: "blur(60px)"
+        }} />
+        
         <div
           style={{
-            maxWidth: "1200px",
+            maxWidth: "1280px",
             margin: "0 auto",
             display: "grid",
             gridTemplateColumns: "1fr 1fr",
-            gap: "60px",
+            gap: "80px",
             alignItems: "center",
+            position: "relative",
+            zIndex: 1
           }}
         >
           {/* LEFT */}
-          <div>
+          <div style={{ animation: "fadeInUp 1s ease-out" }}>
+            <div style={{
+              display: "inline-block",
+              background: "rgba(255,255,255,0.2)",
+              backdropFilter: "blur(10px)",
+              padding: "8px 20px",
+              borderRadius: "50px",
+              marginBottom: "24px",
+              border: "1px solid rgba(255,255,255,0.3)"
+            }}>
+              <span style={{ color: "#fff", fontSize: "14px", fontWeight: "600" }}>
+                ✨ Transform Your Wellness Journey
+              </span>
+            </div>
+            
             <h1
               style={{
-                fontSize: "56px",
-                color:'#059669',
+                fontSize: "64px",
+                color: "#ffffff",
                 lineHeight: "1.1",
                 fontWeight: "800",
-                marginBottom: "20px",
+                marginBottom: "24px",
+                fontFamily: "'Playfair Display', serif",
+                textShadow: "0 4px 20px rgba(0,0,0,0.2)"
               }}
             >
               Find Your Inner Peace
             </h1>
             <h2 style={{
-              fontSize: "32px",
-              color: "#059669",
-              marginBottom: "20px",
-              fontWeight: "600"
+              fontSize: "36px",
+              color: "rgba(255,255,255,0.95)",
+              marginBottom: "24px",
+              fontWeight: "500",
+              fontFamily: "'Inter', sans-serif"
             }}>
               Regulate. Restore. Reconnect.
             </h2>
 
-              {/* <p
-                style={{
-                  fontSize: "18px",
-                  color: "#4b5563",
-                  maxWidth: "520px",
-                  marginBottom: "32px",
-                }}
-              >
-                Yogasahasra is a women-centric online yoga and wellness platform guided by the Regulate & Restore Method — a holistic approach designed to support weight balance, hormonal health, reproductive wellbeing, and nervous system regulation.
-              </p> */}
+            <p style={{
+              fontSize: "18px",
+              color: "rgba(255,255,255,0.9)",
+              lineHeight: "1.8",
+              marginBottom: "40px",
+              maxWidth: "540px"
+            }}>
+              Yogasahasra is a women-centric online yoga and wellness platform guided by the Regulate & Restore Method.
+            </p>
 
-            <div style={{ display: "flex", gap: "20px" }}>
+            <div style={{ display: "flex", gap: "20px", flexWrap: "wrap" }}>
               <button
                 style={{
-                  background: "#059669",
-                  color: "#fff",
-                  padding: "16px 36px",
-                  borderRadius: "999px",
+                  background: "#ffffff",
+                  color: "#667eea",
+                  padding: "18px 40px",
+                  borderRadius: "50px",
                   fontSize: "16px",
-                  fontWeight: "600",
+                  fontWeight: "700",
                   border: "none",
                   cursor: "pointer",
-                  boxShadow: "0 15px 30px rgba(5,150,105,0.25)",
+                  boxShadow: "0 20px 40px rgba(0,0,0,0.2)",
+                  transition: "all 0.3s ease",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "10px"
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.transform = "translateY(-3px)";
+                  e.currentTarget.style.boxShadow = "0 25px 50px rgba(0,0,0,0.3)";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.transform = "translateY(0)";
+                  e.currentTarget.style.boxShadow = "0 20px 40px rgba(0,0,0,0.2)";
                 }}
               >
+                <Sparkles size={20} />
                 Explore Programs
               </button>
 
@@ -101,114 +162,159 @@ const HomeScreen = () => {
                   display: "flex",
                   alignItems: "center",
                   gap: "12px",
-                  background: "transparent",
-                  border: "none",
+                  background: "rgba(255,255,255,0.15)",
+                  backdropFilter: "blur(10px)",
+                  border: "2px solid rgba(255,255,255,0.3)",
+                  padding: "16px 32px",
+                  borderRadius: "50px",
                   fontSize: "16px",
                   fontWeight: "600",
-                  color: "#059669",
+                  color: "#ffffff",
                   cursor: "pointer",
+                  transition: "all 0.3s ease"
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = "rgba(255,255,255,0.25)";
+                  e.currentTarget.style.transform = "translateY(-3px)";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = "rgba(255,255,255,0.15)";
+                  e.currentTarget.style.transform = "translateY(0)";
                 }}
               >
-                <span
-                  style={{
-                    width: "48px",
-                    height: "48px",
-                    borderRadius: "50%",
-                    background: "#ffffff",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    boxShadow: "0 10px 20px rgba(0,0,0,0.1)",
-                  }}
-                >
-                  <Play size={18} />
-                </span>
+                <Play size={20} fill="white" />
                 View Schedule
               </button>
             </div>
 
-            <div
-              style={{
-                marginTop: "40px",
-                display: "flex",
-                alignItems: "center",
-                gap: "16px",
-              }}
-            >
-             
+            <div style={{
+              marginTop: "50px",
+              display: "flex",
+              gap: "40px",
+              alignItems: "center"
+            }}>
               <div>
+                <div style={{ fontSize: "36px", fontWeight: "800", color: "#fff" }}>500+</div>
+                <div style={{ fontSize: "14px", color: "rgba(255,255,255,0.8)" }}>Happy Students</div>
+              </div>
+              <div>
+                <div style={{ fontSize: "36px", fontWeight: "800", color: "#fff" }}>50+</div>
+                <div style={{ fontSize: "14px", color: "rgba(255,255,255,0.8)" }}>Expert Teachers</div>
+              </div>
+              <div>
+                <div style={{ fontSize: "36px", fontWeight: "800", color: "#fff" }}>100+</div>
+                <div style={{ fontSize: "14px", color: "rgba(255,255,255,0.8)" }}>Classes</div>
               </div>
             </div>
           </div>
 
           {/* RIGHT IMAGE */}
-          <div>
-            <img
-              src="yoga.png"
-              alt="Yoga"
-              style={{
+          <div style={{ animation: "fadeInUp 1s ease-out 0.3s backwards" }}>
+            <div style={{ position: "relative" }}>
+              <div style={{
+                position: "absolute",
+                top: "-20px",
+                right: "-20px",
                 width: "100%",
-                height: "520px",
-                objectFit: "cover",
+                height: "100%",
+                background: "linear-gradient(135deg, #EC4899, #8B5CF6)",
                 borderRadius: "32px",
-                boxShadow: "0 40px 80px rgba(0,0,0,0.15)",
-              }}
-            />
+                opacity: 0.3,
+                filter: "blur(30px)"
+              }} />
+              <img
+                src="yoga.png"
+                alt="Yoga"
+                style={{
+                  width: "100%",
+                  height: "580px",
+                  objectFit: "cover",
+                  borderRadius: "32px",
+                  boxShadow: "0 40px 100px rgba(0,0,0,0.3)",
+                  border: "4px solid rgba(255,255,255,0.2)",
+                  position: "relative",
+                  zIndex: 1
+                }}
+              />
+            </div>
           </div>
         </div>
       </section>
 
       {/* YOGA THAT BEGINS WITH REGULATION */}
-      <section style={{ padding: "80px 20px", background: "#ffffff" }}>
+      <section style={{ 
+        padding: "100px 20px", 
+        background: "linear-gradient(180deg, #ffffff 0%, #faf8ff 100%)",
+        position: "relative"
+      }}>
         <div style={{ maxWidth: "1200px", margin: "0 auto", textAlign: "center" }}>
-          <h2
-            style={{
-              fontSize: "36px",
-              marginBottom: "20px",
-              fontWeight: "700",
-              color: "#059669"
-            }}
-          >
+          <div style={{
+            display: "inline-block",
+            background: "linear-gradient(135deg, #8B5CF6, #EC4899)",
+            padding: "6px 18px",
+            borderRadius: "50px",
+            marginBottom: "20px"
+          }}>
+            <span style={{ color: "#fff", fontSize: "13px", fontWeight: "700", letterSpacing: "1px" }}>
+              OUR PHILOSOPHY
+            </span>
+          </div>
+          
+          <h2 style={{
+            fontSize: "48px",
+            marginBottom: "24px",
+            fontWeight: "800",
+            background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+            WebkitBackgroundClip: "text",
+            WebkitTextFillColor: "transparent",
+            fontFamily: "'Playfair Display', serif"
+          }}>
             Yoga That Begins with Regulation
           </h2>
-          <p
-            style={{
-              fontSize: "18px",
-              color: "#4b5563",
-              maxWidth: "800px",
-              margin: "0 auto 40px",
-              lineHeight: "1.6"
-            }}
-          >
+          
+          <p style={{
+            fontSize: "19px",
+            color: "#4b5563",
+            maxWidth: "880px",
+            margin: "0 auto 30px",
+            lineHeight: "1.8"
+          }}>
             Modern women often follow routines that push the body without addressing internal imbalance.
             Chronic stress, hormonal fluctuations, irregular lifestyle rhythms, and nervous system overload are
             common root causes behind weight challenges, PCOD symptoms, fertility concerns, and postnatal fatigue.
           </p>
-          <p
-            style={{
-              fontSize: "18px",
-              color: "#4b5563",
-              maxWidth: "800px",
-              margin: "0 auto 40px",
-              lineHeight: "1.6"
-            }}
-          >
-            At Yogasahasra, we believe that regulation comes before results. When the nervous system settles
-            and the body feels supported, healing begins naturally. Our approach to yoga focuses on calming,
-            stabilizing, and preparing the body before strengthening it.
+          
+          <p style={{
+            fontSize: "19px",
+            color: "#4b5563",
+            maxWidth: "880px",
+            margin: "0 auto 50px",
+            lineHeight: "1.8"
+          }}>
+            At Yogasahasra, we believe that <strong style={{ color: "#8B5CF6" }}>regulation comes before results</strong>. 
+            When the nervous system settles and the body feels supported, healing begins naturally.
           </p>
-          <button
-            style={{
-              background: "#059669",
-              color: "#fff",
-              padding: "16px 36px",
-              borderRadius: "999px",
-              fontSize: "16px",
-              fontWeight: "600",
-              border: "none",
-              cursor: "pointer",
-              boxShadow: "0 15px 30px rgba(5,150,105,0.25)",
-            }}
+          
+          <button style={{
+            background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+            color: "#fff",
+            padding: "18px 40px",
+            borderRadius: "50px",
+            fontSize: "16px",
+            fontWeight: "700",
+            border: "none",
+            cursor: "pointer",
+            boxShadow: "0 20px 40px rgba(102,126,234,0.4)",
+            transition: "all 0.3s ease"
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.transform = "translateY(-3px)";
+            e.currentTarget.style.boxShadow = "0 25px 50px rgba(102,126,234,0.5)";
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.transform = "translateY(0)";
+            e.currentTarget.style.boxShadow = "0 20px 40px rgba(102,126,234,0.4)";
+          }}
           >
             Discover the Regulate & Restore Approach
           </button>
@@ -216,188 +322,294 @@ const HomeScreen = () => {
       </section>
 
       {/* THE REGULATE & RESTORE METHOD */}
-      <section style={{ padding: "80px 20px", background: "#f9fafb" }}>
-        <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
-          <div style={{ textAlign: "center", marginBottom: "60px" }}>
-            <h2
-              style={{
-                fontSize: "36px",
-                marginBottom: "20px",
-                fontWeight: "700",
-              }}
-            >
-              The Regulate & Restore Method
-            </h2>
-            <p
-              style={{
-                fontSize: "18px",
-                color: "#4b5563",
-                maxWidth: "800px",
-                margin: "0 auto",
-                lineHeight: "1.6"
-              }}
-            >
-              Yogasahasra's signature framework for women's health and long-term wellbeing.
-              This method is built on the understanding that sustainable weight management, hormonal balance,
-              and reproductive health require consistency, awareness, and internal safety — not force or exhaustion.
-            </p>
-          </div>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
-              gap: "32px",
-            }}
-          >
-            <div
-              style={{
-                padding: "30px",
-                background: "#ffffff",
-                borderRadius: "16px",
-                boxShadow: "0 10px 20px rgba(0,0,0,0.08)",
-                textAlign: "center"
-              }}
-            >
-              <h3 style={{ fontSize: "20px", marginBottom: "16px", color: "#059669" }}>
-                Regulate the Nervous System
-              </h3>
-              <p style={{ color: "#6b7280", lineHeight: "1.6" }}>
-                Calm chronic stress and create internal safety for healing to begin naturally.
-              </p>
-            </div>
-            <div
-              style={{
-                padding: "30px",
-                background: "#ffffff",
-                borderRadius: "16px",
-                boxShadow: "0 10px 20px rgba(0,0,0,0.08)",
-                textAlign: "center"
-              }}
-            >
-              <h3 style={{ fontSize: "20px", marginBottom: "16px", color: "#059669" }}>
-                Support Hormonal Communication
-              </h3>
-              <p style={{ color: "#6b7280", lineHeight: "1.6" }}>
-                Improve hormonal balance and metabolic efficiency through mindful practice.
-              </p>
-            </div>
-            <div
-              style={{
-                padding: "30px",
-                background: "#ffffff",
-                borderRadius: "16px",
-                boxShadow: "0 10px 20px rgba(0,0,0,0.08)",
-                textAlign: "center"
-              }}
-            >
-              <h3 style={{ fontSize: "20px", marginBottom: "16px", color: "#059669" }}>
-                Restore Strength & Mobility
-              </h3>
-              <p style={{ color: "#6b7280", lineHeight: "1.6" }}>
-                Build sustainable strength and mobility with awareness and safety.
-              </p>
-            </div>
-            <div
-              style={{
-                padding: "30px",
-                background: "#ffffff",
-                borderRadius: "16px",
-                boxShadow: "0 10px 20px rgba(0,0,0,0.08)",
-                textAlign: "center"
-              }}
-            >
-              <h3 style={{ fontSize: "20px", marginBottom: "16px", color: "#059669" }}>
-                Create Daily Rhythm & Awareness
-              </h3>
-              <p style={{ color: "#6b7280", lineHeight: "1.6" }}>
-                Establish consistent practices that support long-term wellbeing.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+      <section
+  style={{
+    padding: "80px 20px",
+    background: "linear-gradient(180deg, #f8f7ff 0%, #ffffff 100%)",
+  }}
+>
+  <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
+    <div style={{ textAlign: "center", marginBottom: "60px" }}>
+      <h2
+        style={{
+          fontSize: "42px",
+          marginBottom: "20px",
+          fontWeight: "800",
+          background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+          WebkitBackgroundClip: "text",
+          WebkitTextFillColor: "transparent",
+          fontFamily: "'Playfair Display', serif",
+        }}
+      >
+        The Regulate & Restore Method
+      </h2>
+      <p
+        style={{
+          fontSize: "18px",
+          color: "#4b5563",
+          maxWidth: "900px",
+          margin: "0 auto",
+          lineHeight: "1.7",
+        }}
+      >
+        Yogasahasra's signature framework for women's health and long-term
+        wellbeing — built on consistency, awareness, and internal safety.
+      </p>
+    </div>
 
-      {/* WHO IS YOGASAHASRA FOR */}
-      <section style={{ padding: "100px 20px", background: "#ffffff" }}>
+    {/* CARDS */}
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "repeat(4, minmax(220px, 1fr))",
+        gap: "24px",
+      }}
+      className="method-grid"
+    >
+      {[
+        {
+          title: "Regulate the Nervous System",
+          description:
+            "Calm chronic stress and create internal safety for healing.",
+          gradient: "linear-gradient(135deg, #667eea, #764ba2)",
+          icon: "🧘‍♀️",
+        },
+        {
+          title: "Hormonal Communication",
+          description:
+            "Support hormonal balance and metabolic efficiency.",
+          gradient: "linear-gradient(135deg, #f093fb, #f5576c)",
+          icon: "✨",
+        },
+        {
+          title: "Strength & Mobility",
+          description:
+            "Build sustainable strength with safety and awareness.",
+          gradient: "linear-gradient(135deg, #4facfe, #00f2fe)",
+          icon: "💪",
+        },
+        {
+          title: "Daily Rhythm",
+          description:
+            "Create consistent practices for long-term wellbeing.",
+          gradient: "linear-gradient(135deg, #fa709a, #fee140)",
+          icon: "☀️",
+        },
+      ].map((item, idx) => (
         <div
+          key={idx}
           style={{
-            maxWidth: "1200px",
-            margin: "0 auto",
-            display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            gap: "60px",
-            alignItems: "center",
+            padding: "28px 22px",
+            background: "#ffffff",
+            borderRadius: "20px",
+            boxShadow: "0 8px 24px rgba(0,0,0,0.08)",
+            textAlign: "center",
+            border: "1px solid rgba(0,0,0,0.05)",
+            transition: "all 0.35s ease",
+            cursor: "pointer",
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.transform = "translateY(-6px)";
+            e.currentTarget.style.boxShadow =
+              "0 16px 40px rgba(0,0,0,0.12)";
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.transform = "translateY(0)";
+            e.currentTarget.style.boxShadow =
+              "0 8px 24px rgba(0,0,0,0.08)";
           }}
         >
+          <div
+            style={{
+              width: "64px",
+              height: "64px",
+              background: item.gradient,
+              borderRadius: "50%",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              margin: "0 auto 18px",
+              fontSize: "28px",
+              boxShadow: "0 8px 20px rgba(0,0,0,0.15)",
+            }}
+          >
+            {item.icon}
+          </div>
+
+          <h3
+            style={{
+              fontSize: "18px",
+              marginBottom: "10px",
+              fontWeight: "700",
+              color: "#1F2937",
+            }}
+          >
+            {item.title}
+          </h3>
+
+          <p
+            style={{
+              color: "#6b7280",
+              lineHeight: "1.6",
+              fontSize: "14px",
+            }}
+          >
+            {item.description}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  {/* RESPONSIVE */}
+  <style>{`
+    @media (max-width: 1024px) {
+      .method-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .method-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  `}</style>
+</section>
+
+      
+
+      {/* WHO IS YOGASAHASRA FOR */}
+      <section style={{ 
+        padding: "100px 20px", 
+        background: "linear-gradient(180deg, #ffffff 0%, #faf8ff 100%)",
+        position: "relative",
+        overflow: "hidden"
+      }}>
+        <div style={{
+          maxWidth: "1280px",
+          margin: "0 auto",
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr",
+          gap: "80px",
+          alignItems: "center",
+        }}>
           <div>
-            <h2
-              style={{
-                fontSize: "36px",
-                marginBottom: "24px",
-                fontWeight: "700",
-              }}
-            >
+            <div style={{
+              display: "inline-block",
+              background: "linear-gradient(135deg, #EC4899, #8B5CF6)",
+              padding: "6px 18px",
+              borderRadius: "50px",
+              marginBottom: "20px"
+            }}>
+              <span style={{ color: "#fff", fontSize: "13px", fontWeight: "700", letterSpacing: "1px" }}>
+                FOR YOU
+              </span>
+            </div>
+            
+            <h2 style={{
+              fontSize: "48px",
+              marginBottom: "28px",
+              fontWeight: "800",
+              background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              fontFamily: "'Playfair Display', serif",
+              lineHeight: "1.2"
+            }}>
               Who Is Yogasahasra For?
             </h2>
-            <p
-              style={{
-                fontSize: "18px",
-                color: "#4b5563",
-                marginBottom: "24px",
-                lineHeight: "1.6"
-              }}
-            >
-              Yogasahasra is created for women who are seeking a calm, safe, and structured yoga practice that
+            
+            <p style={{
+              fontSize: "18px",
+              color: "#4b5563",
+              marginBottom: "24px",
+              lineHeight: "1.8"
+            }}>
+              Yogasahasra is created for women who are seeking a <strong style={{ color: "#8B5CF6" }}>calm, safe, and structured</strong> yoga practice that
               respects the body's changing needs.
             </p>
-            <p
-              style={{
-                fontSize: "18px",
-                color: "#4b5563",
-                marginBottom: "32px",
-                lineHeight: "1.6"
-              }}
-            >
-              This approach is especially supportive for women looking for weight loss through yoga, managing
-              PCOD or PCOS, preparing for pregnancy, seeking prenatal yoga guidance, recovering after childbirth,
-              or experiencing stress, anxiety, and nervous system fatigue.
-            </p>
-            <p
-              style={{
-                fontSize: "18px",
-                color: "#4b5563",
-                marginBottom: "32px",
-                lineHeight: "1.6"
-              }}
-            >
-              If you see yourself here, Yogasahasra offers a supportive space to begin.
-            </p>
-            <button
-              style={{
-                background: "#059669",
-                color: "#fff",
-                padding: "16px 36px",
-                borderRadius: "999px",
-                fontSize: "16px",
-                fontWeight: "600",
-                border: "none",
-                cursor: "pointer",
-                boxShadow: "0 15px 30px rgba(5,150,105,0.25)",
-              }}
+            
+            <div style={{ marginBottom: "24px" }}>
+              {[
+                "Women seeking weight loss through yoga",
+                "Managing PCOD or PCOS naturally",
+                "Preparing for a healthy pregnancy",
+                "Prenatal & postnatal care",
+                "Recovering from stress & anxiety"
+              ].map((item, idx) => (
+                <div key={idx} style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "12px",
+                  marginBottom: "14px"
+                }}>
+                  <div style={{
+                    width: "24px",
+                    height: "24px",
+                    borderRadius: "50%",
+                    background: "linear-gradient(135deg, #10B981, #059669)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flexShrink: 0
+                  }}>
+                    <span style={{ color: "#fff", fontSize: "12px", fontWeight: "bold" }}>✓</span>
+                  </div>
+                  <span style={{ fontSize: "16px", color: "#374151" }}>{item}</span>
+                </div>
+              ))}
+            </div>
+            
+            <button style={{
+              background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+              color: "#fff",
+              padding: "18px 40px",
+              borderRadius: "50px",
+              fontSize: "16px",
+              fontWeight: "700",
+              border: "none",
+              cursor: "pointer",
+              boxShadow: "0 20px 40px rgba(102,126,234,0.4)",
+              transition: "all 0.3s ease",
+              marginTop: "16px"
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.transform = "translateY(-3px)";
+              e.currentTarget.style.boxShadow = "0 25px 50px rgba(102,126,234,0.5)";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.transform = "translateY(0)";
+              e.currentTarget.style.boxShadow = "0 20px 40px rgba(102,126,234,0.4)";
+            }}
             >
               See How Yogasahasra Can Support You
             </button>
           </div>
-          <div>
+          
+          <div style={{ position: "relative" }}>
+            <div style={{
+              position: "absolute",
+              top: "-30px",
+              right: "-30px",
+              width: "100%",
+              height: "100%",
+              background: "linear-gradient(135deg, #8B5CF6, #EC4899)",
+              borderRadius: "32px",
+              opacity: 0.2,
+              filter: "blur(40px)"
+            }} />
             <img
               src="yoga.png"
               alt="Women practicing yoga"
               style={{
                 width: "100%",
-                height: "400px",
+                height: "500px",
                 objectFit: "cover",
-                borderRadius: "24px",
-                boxShadow: "0 20px 40px rgba(0,0,0,0.1)",
+                borderRadius: "32px",
+                boxShadow: "0 30px 60px rgba(0,0,0,0.15)",
+                border: "4px solid rgba(255,255,255,0.8)",
+                position: "relative",
+                zIndex: 1
               }}
             />
           </div>
@@ -405,416 +617,447 @@ const HomeScreen = () => {
       </section>
 
       {/* PROGRAMS */}
-      <section style={{ padding: "80px 20px", background: "#f9fafb" }}>
-        <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
-          <div style={{ textAlign: "center", marginBottom: "60px" }}>
-            <h2
-              style={{
-                fontSize: "36px",
-                marginBottom: "20px",
-                fontWeight: "700",
-              }}
-            >
-              Programs Guided by the Regulate & Restore Method
+      <section style={{ 
+        padding: "100px 20px", 
+        background: "linear-gradient(180deg, #f8f7ff 0%, #ffffff 100%)" 
+      }}>
+        <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
+          <div style={{ textAlign: "center", marginBottom: "70px" }}>
+            <div style={{
+              display: "inline-block",
+              background: "linear-gradient(135deg, #8B5CF6, #EC4899)",
+              padding: "6px 18px",
+              borderRadius: "50px",
+              marginBottom: "20px"
+            }}>
+              <span style={{ color: "#fff", fontSize: "13px", fontWeight: "700", letterSpacing: "1px" }}>
+                OUR PROGRAMS
+              </span>
+            </div>
+            
+            <h2 style={{
+              fontSize: "48px",
+              marginBottom: "24px",
+              fontWeight: "800",
+              background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              fontFamily: "'Playfair Display', serif"
+            }}>
+              Programs Guided by Regulate & Restore
             </h2>
-            <p
-              style={{
-                fontSize: "18px",
-                color: "#4b5563",
-                maxWidth: "800px",
-                margin: "0 auto",
-                lineHeight: "1.6"
-              }}
-            >
+            
+            <p style={{
+              fontSize: "19px",
+              color: "#4b5563",
+              maxWidth: "880px",
+              margin: "0 auto",
+              lineHeight: "1.8"
+            }}>
               All Yogasahasra programs are rooted in the same core method and adapted thoughtfully to support
               different phases of a woman's life.
             </p>
           </div>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-              gap: "32px",
-            }}
-          >
-            {coursesData.map((course) => (
+          
+          <div style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
+            gap: "35px",
+          }}>
+            {coursesData.slice(0, 3).map((course, idx) => (
               <div
                 key={course.id}
                 style={{
-                  padding: "30px",
-                  borderRadius: "16px",
                   background: "#ffffff",
-                  boxShadow: "0 10px 20px rgba(0,0,0,0.1)",
-                  transition: "transform 0.3s ease",
+                  borderRadius: "24px",
+                  overflow: "hidden",
+                  boxShadow: "0 10px 30px rgba(0,0,0,0.08)",
+                  border: "1px solid rgba(0,0,0,0.05)",
+                  transition: "all 0.4s ease",
+                  cursor: "pointer"
                 }}
-                onMouseEnter={(e) => (e.currentTarget.style.transform = "translateY(-5px)")}
-                onMouseLeave={(e) => (e.currentTarget.style.transform = "translateY(0)")}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.transform = "translateY(-10px)";
+                  e.currentTarget.style.boxShadow = "0 20px 50px rgba(0,0,0,0.15)";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.transform = "translateY(0)";
+                  e.currentTarget.style.boxShadow = "0 10px 30px rgba(0,0,0,0.08)";
+                }}
               >
-                <img
-                  src={course.thumbnail}
-                  alt={course.title}
-                  style={{
-                    width: "100%",
-                    height: "180px",
-                    objectFit: "cover",
-                    borderRadius: "8px",
-                    marginBottom: "20px",
-                  }}
-                />
-                <h3
-                  style={{
+                <div style={{ position: "relative", overflow: "hidden" }}>
+                  <img
+                    src={course.thumbnail}
+                    alt={course.title}
+                    style={{
+                      width: "100%",
+                      height: "220px",
+                      objectFit: "cover",
+                      transition: "transform 0.4s ease"
+                    }}
+                    onMouseEnter={(e) => e.currentTarget.style.transform = "scale(1.05)"}
+                    onMouseLeave={(e) => e.currentTarget.style.transform = "scale(1)"}
+                  />
+                  <div style={{
+                    position: "absolute",
+                    top: "16px",
+                    right: "16px",
+                    background: ["linear-gradient(135deg, #667eea, #764ba2)", "linear-gradient(135deg, #f093fb, #f5576c)", "linear-gradient(135deg, #4facfe, #00f2fe)", "linear-gradient(135deg, #fa709a, #fee140)"][idx % 4],
+                    padding: "8px 16px",
+                    borderRadius: "50px",
+                    fontSize: "12px",
+                    fontWeight: "700",
+                    color: "#fff"
+                  }}>
+                    Program {course.id}
+                  </div>
+                </div>
+                
+                <div style={{ padding: "30px" }}>
+                  <h3 style={{
                     fontSize: "20px",
-                    marginBottom: "12px",
-                    fontWeight: "600",
-                  }}
-                >
-                  {course.title}
-                </h3>
-                <p
-                  style={{
+                    marginBottom: "14px",
+                    fontWeight: "700",
+                    color: "#1F2937",
+                    lineHeight: "1.4"
+                  }}>
+                    {course.title}
+                  </h3>
+                  
+                  {/* <p style={{
                     color: "#6b7280",
-                    marginBottom: "20px",
-                    lineHeight: "1.6"
-                  }}
-                >
-                  {course.description}
-                </p>
-                <button
-                  style={{
-                    background: "#059669",
+                    marginBottom: "24px",
+                    lineHeight: "1.7",
+                    fontSize: "15px"
+                  }}>
+                    {course.description}
+                  </p> */}
+                  
+                  <button style={{
+                    background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
                     color: "#fff",
-                    padding: "12px 24px",
-                    borderRadius: "8px",
+                    padding: "14px 28px",
+                    borderRadius: "50px",
                     fontSize: "14px",
-                    fontWeight: "600",
+                    fontWeight: "700",
                     border: "none",
                     cursor: "pointer",
-                    transition: "background 0.3s ease",
+                    width: "100%",
+                    transition: "all 0.3s ease",
+                    boxShadow: "0 10px 20px rgba(102,126,234,0.3)"
                   }}
-                  onMouseEnter={(e) => (e.currentTarget.style.background = "#047857")}
-                  onMouseLeave={(e) => (e.currentTarget.style.background = "#059669")}
-                >
-                  Explore This Program
-                </button>
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.transform = "translateY(-2px)";
+                    e.currentTarget.style.boxShadow = "0 15px 30px rgba(102,126,234,0.4)";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.transform = "translateY(0)";
+                    e.currentTarget.style.boxShadow = "0 10px 20px rgba(102,126,234,0.3)";
+                  }}
+                  >
+                    Explore This Program
+                  </button>
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* THE YOGASAHASRA WAY */}
-      <section style={{ padding: "100px 20px", background: "#ffffff" }}>
-        <div style={{ maxWidth: "1200px", margin: "0 auto", textAlign: "center" }}>
-          <h2
-            style={{
-              fontSize: "36px",
-              marginBottom: "24px",
-              fontWeight: "700",
-            }}
-          >
-            The Yogasahasra Way
-          </h2>
-          <p
-            style={{
-              fontSize: "18px",
-              color: "#4b5563",
-              maxWidth: "800px",
-              margin: "0 auto 32px",
-              lineHeight: "1.6"
-            }}
-          >
-            Yogasahasra is not about chasing quick results. It is about building a steady, respectful relationship
-            with the body.
-          </p>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
-              gap: "32px",
-              marginTop: "60px"
-            }}
-          >
-            <div
-              style={{
-                padding: "30px",
-                background: "#f9fafb",
-                borderRadius: "16px",
-                textAlign: "center"
-              }}
-            >
-              <h3 style={{ fontSize: "20px", marginBottom: "16px", color: "#059669" }}>
-                Calm, Structured Sessions
-              </h3>
-              <p style={{ color: "#6b7280", lineHeight: "1.6" }}>
-                Live sessions that support safety, awareness, and personal guidance.
-              </p>
-            </div>
-            <div
-              style={{
-                padding: "30px",
-                background: "#f9fafb",
-                borderRadius: "16px",
-                textAlign: "center"
-              }}
-            >
-              <h3 style={{ fontSize: "20px", marginBottom: "16px", color: "#059669" }}>
-                Consistency Over Intensity
-              </h3>
-              <p style={{ color: "#6b7280", lineHeight: "1.6" }}>
-                Building sustainable habits through regular, mindful practice.
-              </p>
-            </div>
-            <div
-              style={{
-                padding: "30px",
-                background: "#f9fafb",
-                borderRadius: "16px",
-                textAlign: "center"
-              }}
-            >
-              <h3 style={{ fontSize: "20px", marginBottom: "16px", color: "#059669" }}>
-                Safety & Awareness First
-              </h3>
-              <p style={{ color: "#6b7280", lineHeight: "1.6" }}>
-                Respecting the body's needs with modifications and care.
-              </p>
-            </div>
-            <div
-              style={{
-                padding: "30px",
-                background: "#f9fafb",
-                borderRadius: "16px",
-                textAlign: "center"
-              }}
-            >
-              <h3 style={{ fontSize: "20px", marginBottom: "16px", color: "#059669" }}>
-                Supportive Learning Environment
-              </h3>
-              <p style={{ color: "#6b7280", lineHeight: "1.6" }}>
-                A caring community where women feel regulated and confident.
-              </p>
-            </div>
-          </div>
-          <button
-            style={{
-              background: "#059669",
-              color: "#fff",
-              padding: "16px 36px",
-              borderRadius: "999px",
-              fontSize: "16px",
-              fontWeight: "600",
-              border: "none",
-              cursor: "pointer",
-              boxShadow: "0 15px 30px rgba(5,150,105,0.25)",
-              marginTop: "40px"
-            }}
-          >
-            Experience the Yogasahasra Way
-          </button>
-        </div>
-      </section>
-
-      {/* WHY REGULATION CHANGES EVERYTHING */}
-      <section style={{ padding: "100px 20px", background: "#f9fafb" }}>
-        <div style={{ maxWidth: "1200px", margin: "0 auto", textAlign: "center" }}>
-          <h2
-            style={{
-              fontSize: "36px",
-              marginBottom: "24px",
-              fontWeight: "700",
-              color: "#059669"
-            }}
-          >
-            Why Regulation Changes Everything
-          </h2>
-          <p
-            style={{
-              fontSize: "18px",
-              color: "#4b5563",
-              maxWidth: "800px",
-              margin: "0 auto 32px",
-              lineHeight: "1.6"
-            }}
-          >
-            Many women continue to struggle with weight, hormonal imbalance, fertility challenges, or
-            postnatal exhaustion despite regular exercise or yoga practice. Often, the missing link is nervous
-            system balance.
-          </p>
-          <p
-            style={{
-              fontSize: "18px",
-              color: "#4b5563",
-              maxWidth: "800px",
-              margin: "0 auto 32px",
-              lineHeight: "1.6"
-            }}
-          >
-            When the body shifts out of chronic stress and into regulation, hormonal communication improves,
-            metabolism functions more efficiently, and healing becomes sustainable. The Regulate & Restore
-            Method places regulation at the center of transformation.
-          </p>
-          <button
-            style={{
-              background: "#059669",
-              color: "#fff",
-              padding: "16px 36px",
-              borderRadius: "999px",
-              fontSize: "16px",
-              fontWeight: "600",
-              border: "none",
-              cursor: "pointer",
-              boxShadow: "0 15px 30px rgba(5,150,105,0.25)",
-            }}
-          >
-            Begin with Regulation
-          </button>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section style={{ padding: "100px 20px", background: "#ffffff" }}>
-        <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
-          <h2
-            style={{
-              textAlign: "center",
-              fontSize: "36px",
-              marginBottom: "60px",
-              fontWeight: "700",
-            }}
-          >
-            Frequently Asked Questions
-          </h2>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(400px, 1fr))",
-              gap: "32px",
-            }}
-          >
-            <div
-              style={{
-                padding: "30px",
-                background: "#f9fafb",
-                borderRadius: "16px",
-              }}
-            >
-              <h3 style={{ fontSize: "18px", marginBottom: "16px", color: "#059669" }}>
-                Are Yogasahasra programs suitable for beginners?
-              </h3>
-              <p style={{ color: "#6b7280", lineHeight: "1.6" }}>
-                Yes. All sessions are guided with clarity and appropriate modifications.
-              </p>
-            </div>
-            <div
-              style={{
-                padding: "30px",
-                background: "#f9fafb",
-                borderRadius: "16px",
-              }}
-            >
-              <h3 style={{ fontSize: "18px", marginBottom: "16px", color: "#059669" }}>
-                Are the sessions conducted live?
-              </h3>
-              <p style={{ color: "#6b7280", lineHeight: "1.6" }}>
-                Yes. Programs are conducted live to support safety, awareness, and guidance.
-              </p>
-            </div>
-            <div
-              style={{
-                padding: "30px",
-                background: "#f9fafb",
-                borderRadius: "16px",
-              }}
-            >
-              <h3 style={{ fontSize: "18px", marginBottom: "16px", color: "#059669" }}>
-                Can I join from anywhere?
-              </h3>
-              <p style={{ color: "#6b7280", lineHeight: "1.6" }}>
-                Yes. Yogasahasra programs are accessible online from anywhere.
-              </p>
-            </div>
-            <div
-              style={{
-                padding: "30px",
-                background: "#f9fafb",
-                borderRadius: "16px",
-              }}
-            >
-              <h3 style={{ fontSize: "18px", marginBottom: "16px", color: "#059669" }}>
-                Is Yogasahasra only for women with health concerns?
-              </h3>
-              <p style={{ color: "#6b7280", lineHeight: "1.6" }}>
-                No. The Regulate & Restore Method supports overall balance, regulation, and wellbeing for all women.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section
+      {/* FEATURES */}
+     <section
+  style={{
+    padding: "80px 20px",
+    background: "linear-gradient(180deg, #ffffff 0%, #faf8ff 100%)",
+  }}
+>
+  <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
+    <div style={{ textAlign: "center", marginBottom: "50px" }}>
+      <h2
         style={{
-          padding: "100px 20px",
-          background:
-            "linear-gradient(135deg, #059669, #0d9488)",
-          textAlign: "center",
+          fontSize: "42px",
+          marginBottom: "20px",
+          fontWeight: "800",
+          background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+          WebkitBackgroundClip: "text",
+          WebkitTextFillColor: "transparent",
+          fontFamily: "'Playfair Display', serif",
         }}
       >
-        <h2
+        Benefits of Regulate & Restore
+      </h2>
+    </div>
+
+    {/* BENEFIT CARDS */}
+    <div
+      className="benefit-grid"
+      style={{
+        display: "grid",
+        gridTemplateColumns: "repeat(4, minmax(220px, 1fr))",
+        gap: "24px",
+      }}
+    >
+      {features.map((feature, idx) => (
+        <div
+          key={idx}
           style={{
-            color: "#ffffff",
-            fontSize: "40px",
-            maxWidth: "700px",
-            margin: "0 auto 30px",
+            padding: "26px 22px",
+            background: "#ffffff",
+            borderRadius: "20px",
+            textAlign: "center",
+            border: "1px solid rgba(0,0,0,0.05)",
+            boxShadow: "0 8px 24px rgba(0,0,0,0.08)",
+            transition: "all 0.35s ease",
+            cursor: "pointer",
+            position: "relative",
+            overflow: "hidden",
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.transform = "translateY(-6px)";
+            e.currentTarget.style.boxShadow =
+              "0 16px 40px rgba(0,0,0,0.12)";
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.transform = "translateY(0)";
+            e.currentTarget.style.boxShadow =
+              "0 8px 24px rgba(0,0,0,0.08)";
           }}
         >
-          Begin Your Journey with Yogasahasra
-        </h2>
-        <p
-          style={{
-            color: "#ffffff",
-            fontSize: "18px",
-            maxWidth: "600px",
-            margin: "0 auto 40px",
-            opacity: 0.9
-          }}
-        >
-          Yogasahasra offers a grounded yoga approach for women who want sustainable wellbeing without
-          overwhelm or pressure. Whether you are navigating weight changes, hormonal imbalance,
-          pregnancy, or recovery, the Regulate & Restore Method provides a supportive and structured path forward.
-        </p>
-        <div style={{ display: "flex", gap: "20px", justifyContent: "center", flexWrap: "wrap" }}>
-          <button
+          {/* TOP ACCENT */}
+          <div
             style={{
-              background: "#ffffff",
-              color: "#059669",
-              padding: "18px 48px",
-              borderRadius: "999px",
-              fontSize: "18px",
-              fontWeight: "700",
-              border: "none",
-              cursor: "pointer",
-              boxShadow: "0 20px 40px rgba(0,0,0,0.25)",
+              position: "absolute",
+              top: 0,
+              left: 0,
+              width: "100%",
+              height: "3px",
+              background: feature.gradient,
+            }}
+          />
+
+          {/* ICON */}
+          <div
+            style={{
+              width: "56px",
+              height: "56px",
+              background: feature.gradient,
+              borderRadius: "50%",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              margin: "0 auto 14px",
+              boxShadow: "0 6px 18px rgba(0,0,0,0.15)",
             }}
           >
-            Explore the Regulate & Restore Method
-          </button>
-          <button
+            <div style={{ filter: "brightness(0) invert(1)" }}>
+              {feature.icon}
+            </div>
+          </div>
+
+          <h3
             style={{
-              background: "transparent",
-              color: "#ffffff",
-              padding: "18px 48px",
-              borderRadius: "999px",
-              fontSize: "18px",
+              fontSize: "17px",
+              marginBottom: "8px",
               fontWeight: "700",
-              border: "2px solid #ffffff",
-              cursor: "pointer",
+              color: "#1F2937",
             }}
           >
-            Contact Yogasahasra
-          </button>
+            {feature.title}
+          </h3>
+
+          <p
+            style={{
+              color: "#6b7280",
+              lineHeight: "1.6",
+              fontSize: "14px",
+            }}
+          >
+            {feature.description}
+          </p>
         </div>
-      </section>
+      ))}
+    </div>
+  </div>
+
+  {/* RESPONSIVE GRID */}
+  <style>{`
+    @media (max-width: 1024px) {
+      .benefit-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .benefit-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  `}</style>
+</section>
+
+     
+     
+    {/* CTA */}
+<section
+  style={{
+    padding: "120px 20px",
+    background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+    textAlign: "center",
+    position: "relative",
+    overflow: "hidden",
+  }}
+>
+  {/* Animated Background Elements */}
+  <div
+    style={{
+      position: "absolute",
+      top: "20%",
+      right: "10%",
+      width: "300px",
+      height: "300px",
+      background:
+        "radial-gradient(circle, rgba(236,72,153,0.4) 0%, transparent 70%)",
+      borderRadius: "50%",
+      filter: "blur(60px)",
+    }}
+  />
+  <div
+    style={{
+      position: "absolute",
+      bottom: "20%",
+      left: "10%",
+      width: "250px",
+      height: "250px",
+      background:
+        "radial-gradient(circle, rgba(16,185,129,0.4) 0%, transparent 70%)",
+      borderRadius: "50%",
+      filter: "blur(60px)",
+    }}
+  />
+
+  <div
+    style={{
+      position: "relative",
+      zIndex: 1,
+      maxWidth: "900px",
+      margin: "0 auto",
+    }}
+  >
+    <div
+      style={{
+        display: "inline-block",
+        background: "rgba(255,255,255,0.2)",
+        backdropFilter: "blur(10px)",
+        padding: "8px 20px",
+        borderRadius: "50px",
+        marginBottom: "24px",
+        border: "1px solid rgba(255,255,255,0.3)",
+      }}
+    >
+      <span
+        style={{
+          color: "#fff",
+          fontSize: "14px",
+          fontWeight: "700",
+          letterSpacing: "1px",
+        }}
+      >
+        START YOUR JOURNEY
+      </span>
+    </div>
+
+    <h2
+      style={{
+        color: "#ffffff",
+        fontSize: "56px",
+        fontWeight: "800",
+        maxWidth: "800px",
+        margin: "0 auto 28px",
+        lineHeight: "1.2",
+        fontFamily: "'Playfair Display', serif",
+        textShadow: "0 4px 20px rgba(0,0,0,0.2)",
+      }}
+    >
+      Begin Your Journey with Yogasahasra
+    </h2>
+
+    <p
+      style={{
+        color: "rgba(255,255,255,0.95)",
+        fontSize: "19px",
+        maxWidth: "700px",
+        margin: "0 auto 50px",
+        lineHeight: "1.8",
+      }}
+    >
+      Yogasahasra offers a grounded yoga approach for women who want sustainable
+      wellbeing without overwhelm or pressure. The Regulate & Restore Method
+      provides a supportive path forward.
+    </p>
+
+    <div
+      style={{
+        display: "flex",
+        gap: "20px",
+        justifyContent: "center",
+        flexWrap: "wrap",
+      }}
+    >
+      <button
+        style={{
+          background: "#ffffff",
+          color: "#667eea",
+          padding: "20px 50px",
+          borderRadius: "50px",
+          fontSize: "17px",
+          fontWeight: "700",
+          border: "none",
+          cursor: "pointer",
+          boxShadow: "0 20px 40px rgba(0,0,0,0.3)",
+          transition: "all 0.3s ease",
+        }}
+        onMouseEnter={(e) => {
+          e.currentTarget.style.transform = "translateY(-3px)";
+          e.currentTarget.style.boxShadow =
+            "0 25px 50px rgba(0,0,0,0.4)";
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.transform = "translateY(0)";
+          e.currentTarget.style.boxShadow =
+            "0 20px 40px rgba(0,0,0,0.3)";
+        }}
+      >
+        Explore the Regulate & Restore Method
+      </button>
+
+      <button
+        style={{
+          background: "rgba(255,255,255,0.15)",
+          backdropFilter: "blur(10px)",
+          color: "#ffffff",
+          padding: "20px 50px",
+          borderRadius: "50px",
+          fontSize: "17px",
+          fontWeight: "700",
+          border: "2px solid rgba(255,255,255,0.4)",
+          cursor: "pointer",
+          transition: "all 0.3s ease",
+        }}
+        onMouseEnter={(e) => {
+          e.currentTarget.style.background =
+            "rgba(255,255,255,0.25)";
+          e.currentTarget.style.transform = "translateY(-3px)";
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.background =
+            "rgba(255,255,255,0.15)";
+          e.currentTarget.style.transform = "translateY(0)";
+        }}
+      >
+        Contact Yogasahasra
+      </button>
+    </div>
+  </div>
+</section>
     </div>
   );
 };

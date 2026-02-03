@@ -5,7 +5,7 @@ const coursesData = [
     duration: "Structured online program",
     language: "Live sessions",
     instructor: "Yogasahasra Team",
-    thumbnail: "https://via.placeholder.com/300x200?text=Weight+Loss+%26+PCOD+Yoga",
+    thumbnail: '/weightloss.jpg',
     description: "A structured online yoga program designed to support sustainable weight regulation, hormonal balance, stress reduction, and metabolic health through consistent, guided practice."
   },
   {
@@ -14,7 +14,7 @@ const coursesData = [
     duration: "Supportive program",
     language: "Live sessions",
     instructor: "Yogasahasra Team",
-    thumbnail: "https://via.placeholder.com/300x200?text=Preconception+Yoga",
+    thumbnail: '/precoonception.jpg',
     description: "A supportive program focused on preparing the body and mind for conception by improving hormonal balance, emotional wellbeing, and internal stability."
   },
   {
@@ -23,7 +23,7 @@ const coursesData = [
     duration: "Trimester-aware practices",
     language: "Live sessions",
     instructor: "Yogasahasra Team",
-    thumbnail: "https://via.placeholder.com/300x200?text=Prenatal+Yoga",
+    thumbnail: '/prental.jpg',
     description: "A pregnancy-supportive yoga program with trimester-aware practices that focus on safety, strength, breath awareness, relaxation, and emotional grounding."
   },
   {
@@ -32,7 +32,7 @@ const coursesData = [
     duration: "Restorative program",
     language: "Live sessions",
     instructor: "Yogasahasra Team",
-    thumbnail: "https://via.placeholder.com/300x200?text=Postnatal+Yoga",
+    thumbnail: '/postpontal.jpg',
     description: "A restorative yoga program supporting post-pregnancy recovery, hormonal recalibration, pelvic and core strength, and nervous system healing."
   },
 ];

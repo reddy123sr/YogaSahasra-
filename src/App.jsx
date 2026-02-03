@@ -1,26 +1,14 @@
 import './App.css'
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
-import { AuthProvider, useAuth } from './contexts/AuthContext'
+import { Routes, Route, Navigate } from 'react-router-dom'
+import { useAuth } from './contexts/AuthContext'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import HomeScreen from './screens/HomeScreen'
 import CoursesScreen from './screens/CoursesScreen'
-import LoginScreen from './screens/LoginScreen'
-import SignupScreen from './screens/SignupScreen'
 import FAQScreen from './screens/FAQScreen'
 import ContactScreen from './screens/ContactScreen'
 
 function App() {
-  return (
-    <AuthProvider>
-      <Router>
-        <AppContent />
-      </Router>
-    </AuthProvider>
-  )
-}
-
-function AppContent() {
   const { user, loading } = useAuth();
 
   if (loading) {
@@ -28,9 +16,8 @@ function AppContent() {
       <div style={{
         minHeight: '100vh',
         display: 'flex',
-        alignItems: 'center',
         justifyContent: 'center',
-        background: 'linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #bae6fd 100%)'
+        alignItems: 'center'
       }}>
         <div style={{
           border: '4px solid #e5e7eb',
@@ -39,7 +26,7 @@ function AppContent() {
           width: '3rem',
           height: '3rem',
           animation: 'spin 1s linear infinite'
-        }}></div>
+        }} />
         <style>{`
           @keyframes spin {
             0% { transform: rotate(0deg); }
@@ -51,43 +38,25 @@ function AppContent() {
   }
 
   return (
-    <div style={{
-      minHeight: '100vh',
-      display: 'flex',
-      flexDirection: 'column'
-    }}>
-      {user && <Header />}
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <Header />
+
       <div style={{ flex: 1 }}>
         <Routes>
-          <Route
-            path="/login"
-            element={user ? <Navigate to="/" /> : <LoginScreen />}
-          />
-          <Route
-            path="/signup"
-            element={user ? <Navigate to="/" /> : <SignupScreen />}
-          />
-          <Route
-            path="/"
-            element={user ? <HomeScreen /> : <Navigate to="/login" />}
-          />
+          <Route path="/" element={<HomeScreen />} />
+          <Route path="/faq" element={<FAQScreen />} />
+          <Route path="/contact" element={<ContactScreen />} />
           <Route
             path="/courses"
-            element={user ? <CoursesScreen /> : <Navigate to="/login" />}
-          />
-          <Route
-            path="/faq"
-            element={user ? <FAQScreen /> : <Navigate to="/login" />}
-          />
-          <Route
-            path="/contact"
-            element={user ? <ContactScreen /> : <Navigate to="/login" />}
+            element={user ? <CoursesScreen /> : <Navigate to="/" />}
           />
         </Routes>
       </div>
-      {user && <Footer />}
+
+      <Footer />
     </div>
   );
 }
+
 
 export default App

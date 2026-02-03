@@ -1,106 +1,239 @@
 import coursesData from "../data/coursesData";
+import { Sparkles, Clock, Users, Star } from "lucide-react";
 
 const CoursesScreen = () => {
   return (
-    <div style={{ fontFamily: "Inter, sans-serif", color: "#1f2937", padding: "20px" }}>
-      <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
-        <h1
-          style={{
-            textAlign: "center",
-            fontSize: "48px",
+    <div style={{ 
+      fontFamily: "Inter, sans-serif", 
+      color: "#1f2937", 
+      padding: "120px 20px 80px",
+      background: "linear-gradient(180deg, #faf8ff 0%, #ffffff 100%)",
+      minHeight: "100vh"
+    }}>
+      <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
+        {/* Header */}
+        <div style={{ textAlign: "center", marginBottom: "70px" }}>
+          <div style={{
+            display: "inline-block",
+            background: "linear-gradient(135deg, #8B5CF6, #EC4899)",
+            padding: "8px 24px",
+            borderRadius: "50px",
+            marginBottom: "24px"
+          }}>
+            <span style={{ color: "#fff", fontSize: "14px", fontWeight: "700", letterSpacing: "1px" }}>
+              ✨ TRANSFORM YOUR LIFE
+            </span>
+          </div>
+          
+          <h1 style={{
+            fontSize: "56px",
             fontWeight: "800",
-            marginBottom: "20px",
-            color: "#059669",
-          }}
-        >
-          Our Yoga Courses
-        </h1>
-        <p
-          style={{
-            textAlign: "center",
+            marginBottom: "24px",
+            background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+            WebkitBackgroundClip: "text",
+            WebkitTextFillColor: "transparent",
+            fontFamily: "'Playfair Display', serif",
+            lineHeight: "1.2"
+          }}>
+            Our Yoga Programs
+          </h1>
+          
+          <p style={{
             color: "#6b7280",
-            marginBottom: "60px",
-            fontSize: "18px",
-            lineHeight: "1.6",
-          }}
-        >
-          We Awaken the Shakti Within You<br />
-          At Bodhi School of Yoga, we honour every woman's journey — whether you're seeking personal transformation or a purposeful profession.
-        </p>
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(350px, 1fr))",
-            gap: "32px",
-          }}
-        >
-          {coursesData.map((course) => (
+            marginBottom: "20px",
+            fontSize: "20px",
+            lineHeight: "1.8",
+            maxWidth: "800px",
+            margin: "0 auto"
+          }}>
+            We Awaken the Shakti Within You
+          </p>
+          <p style={{
+            color: "#4b5563",
+            fontSize: "17px",
+            lineHeight: "1.7",
+            maxWidth: "720px",
+            margin: "16px auto 0"
+          }}>
+            At YogaSahasra, we honour every woman's journey — whether you're seeking personal transformation or a purposeful practice.
+          </p>
+        </div>
+
+        {/* Programs Grid */}
+        <div style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(350px, 1fr))",
+          gap: "40px",
+        }}>
+          {coursesData.map((course, idx) => (
             <div
               key={course.id}
               style={{
-                padding: "30px",
-                borderRadius: "16px",
                 background: "#ffffff",
-                boxShadow: "0 10px 20px rgba(0,0,0,0.1)",
-                transition: "transform 0.3s ease",
+                borderRadius: "28px",
+                overflow: "hidden",
+                boxShadow: "0 10px 40px rgba(0,0,0,0.08)",
+                border: "1px solid rgba(0,0,0,0.05)",
+                transition: "all 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
+                cursor: "pointer",
+                position: "relative"
               }}
-              onMouseEnter={(e) => (e.currentTarget.style.transform = "translateY(-5px)")}
-              onMouseLeave={(e) => (e.currentTarget.style.transform = "translateY(0)")}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.transform = "translateY(-12px)";
+                e.currentTarget.style.boxShadow = "0 25px 60px rgba(0,0,0,0.15)";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = "translateY(0)";
+                e.currentTarget.style.boxShadow = "0 10px 40px rgba(0,0,0,0.08)";
+              }}
             >
-              <img
-                src={course.thumbnail}
-                alt={course.title}
-                style={{
-                  width: "100%",
-                  height: "200px",
-                  objectFit: "cover",
-                  borderRadius: "8px",
-                  marginBottom: "20px",
-                }}
-              />
-              <h3
-                style={{
-                  fontSize: "20px",
-                  marginBottom: "10px",
-                  fontWeight: "600",
-                }}
-              >
-                {course.title}
-              </h3>
-              <p
-                style={{
-                  color: "#059669",
-                  fontWeight: "600",
-                  marginBottom: "8px",
-                }}
-              >
-                {course.duration} {course.language}
-              </p>
-              <p
-                style={{
-                  color: "#4b5563",
-                  marginBottom: "20px",
-                }}
-              >
-                By {course.instructor}
-              </p>
-              <button
-                style={{
-                  background: "#059669",
+              {/* Image Section */}
+              <div style={{ position: "relative", overflow: "hidden", height: "260px" }}>
+                <img
+                  src={course.thumbnail}
+                  alt={course.title}
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    transition: "transform 0.6s ease"
+                  }}
+                  onMouseEnter={(e) => e.currentTarget.style.transform = "scale(1.08)"}
+                  onMouseLeave={(e) => e.currentTarget.style.transform = "scale(1)"}
+                />
+                {/* Gradient Overlay */}
+                <div style={{
+                  position: "absolute",
+                  bottom: 0,
+                  left: 0,
+                  right: 0,
+                  height: "50%",
+                  background: "linear-gradient(to top, rgba(0,0,0,0.6), transparent)"
+                }} />
+                
+                {/* Badge */}
+                <div style={{
+                  position: "absolute",
+                  top: "20px",
+                  right: "20px",
+                  background: ["linear-gradient(135deg, #667eea, #764ba2)", "linear-gradient(135deg, #f093fb, #f5576c)", "linear-gradient(135deg, #4facfe, #00f2fe)", "linear-gradient(135deg, #fa709a, #fee140)"][idx % 4],
+                  padding: "8px 20px",
+                  borderRadius: "50px",
+                  fontSize: "13px",
+                  fontWeight: "700",
                   color: "#fff",
-                  padding: "12px 24px",
-                  borderRadius: "8px",
-                  fontSize: "14px",
-                  fontWeight: "600",
+                  boxShadow: "0 4px 15px rgba(0,0,0,0.2)"
+                }}>
+                  Program {idx + 1}
+                </div>
+              </div>
+
+              {/* Content Section */}
+              <div style={{ padding: "35px" }}>
+                <h3 style={{
+                  fontSize: "22px",
+                  marginBottom: "16px",
+                  fontWeight: "700",
+                  color: "#1F2937",
+                  lineHeight: "1.4"
+                }}>
+                  {course.title}
+                </h3>
+
+                {/* Meta Info */}
+                <div style={{
+                  display: "flex",
+                  gap: "16px",
+                  marginBottom: "20px",
+                  flexWrap: "wrap"
+                }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                    <Clock size={16} color="#8B5CF6" />
+                    <span style={{ fontSize: "13px", color: "#6b7280", fontWeight: "500" }}>
+                      {course.duration}
+                    </span>
+                  </div>
+                  <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                    <Users size={16} color="#EC4899" />
+                    <span style={{ fontSize: "13px", color: "#6b7280", fontWeight: "500" }}>
+                      {course.language}
+                    </span>
+                  </div>
+                </div>
+
+                <p style={{
+                  color: "#6b7280",
+                  marginBottom: "28px",
+                  lineHeight: "1.7",
+                  fontSize: "15px"
+                }}>
+                  {course.description}
+                </p>
+
+                {/* Instructor */}
+                <div style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "12px",
+                  paddingTop: "20px",
+                  borderTop: "1px solid rgba(0,0,0,0.08)",
+                  marginBottom: "24px"
+                }}>
+                  <div style={{
+                    width: "40px",
+                    height: "40px",
+                    borderRadius: "50%",
+                    background: "linear-gradient(135deg, #667eea, #764ba2)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    color: "#fff",
+                    fontWeight: "700",
+                    fontSize: "16px"
+                  }}>
+                    Y
+                  </div>
+                  <div>
+                    <div style={{ fontSize: "14px", fontWeight: "600", color: "#374151" }}>
+                      {course.instructor}
+                    </div>
+                    <div style={{ fontSize: "12px", color: "#9ca3af" }}>
+                      Expert Instructor
+                    </div>
+                  </div>
+                </div>
+
+                {/* CTA Button */}
+                <button style={{
+                  background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+                  color: "#fff",
+                  padding: "16px 32px",
+                  borderRadius: "50px",
+                  fontSize: "15px",
+                  fontWeight: "700",
                   border: "none",
                   cursor: "pointer",
-                  transition: "background 0.3s ease",
+                  width: "100%",
+                  transition: "all 0.3s ease",
+                  boxShadow: "0 10px 25px rgba(102,126,234,0.3)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: "8px"
                 }}
-                onMouseEnter={(e) => (e.currentTarget.style.background = "#047857")}
-                onMouseLeave={(e) => (e.currentTarget.style.background = "#059669")}
-              >
-                View Program
-              </button>
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.transform = "translateY(-2px)";
+                  e.currentTarget.style.boxShadow = "0 15px 35px rgba(102,126,234,0.4)";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.transform = "translateY(0)";
+                  e.currentTarget.style.boxShadow = "0 10px 25px rgba(102,126,234,0.3)";
+                }}
+                >
+                  <Sparkles size={18} />
+                  Explore Program
+                </button>
+              </div>
             </div>
           ))}
         </div>
