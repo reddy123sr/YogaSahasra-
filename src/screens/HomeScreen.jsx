@@ -1,7 +1,9 @@
 import { Play, Users, Heart, Zap, Target, Sparkles, Star, Award, TrendingUp } from "lucide-react";
+import { useNavigate } from 'react-router-dom';
 import coursesData from "../data/coursesData";
 
 const HomeScreen = () => {
+  const navigate = useNavigate();
   const features = [
     {
       icon: <Heart size={42} color="#8B5CF6" />,
@@ -144,6 +146,7 @@ const HomeScreen = () => {
                   alignItems: "center",
                   gap: "10px"
                 }}
+                onClick={() => navigate('/courses')}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.transform = "translateY(-3px)";
                   e.currentTarget.style.boxShadow = "0 25px 50px rgba(0,0,0,0.3)";

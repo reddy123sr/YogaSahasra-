@@ -44,12 +44,14 @@ function App() {
       <div style={{ flex: 1 }}>
         <Routes>
           <Route path="/" element={<HomeScreen />} />
+           
           <Route path="/faq" element={<FAQScreen />} />
           <Route path="/contact" element={<ContactScreen />} />
-          <Route
+          {/* <Route
             path="/courses"
             element={user ? <CoursesScreen /> : <Navigate to="/" />}
-          />
+          /> */}
+          <Route path="/courses" element={<CoursesScreen />} />
         </Routes>
       </div>
 
