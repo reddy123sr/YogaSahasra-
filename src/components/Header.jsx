@@ -71,11 +71,11 @@ const Header = () => {
 
   const navLinks = [
     { name: "Home", to: "/" },
-    {name: "About","/method"},
+    { name: "About", to: "/method" },
 
     { name: "Programs", to: "/courses" },
-    {name:"Workshop", to:"/"},
-    {name:"Blog", to: "/"},
+    { name: "Workshop", to: "/" },
+    { name: "Blog", to: "/" },
     { name: "FAQ", to: "/faq" },
     { name: "Contact", to: "/contact" },
   ];
