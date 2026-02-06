@@ -1,39 +1,39 @@
 const coursesData = [
   {
     id: 1,
-    title: "Regulate & Restore – Weight Loss & PCOD Yoga Program",
-    duration: "Structured online program",
-    language: "Live sessions",
+    title: "Regulate & Restore for PCOD + Sustainable Weight Loss",
+    duration: "8-week structured program",
+    language: "Live sessions + recordings",
     instructor: "Yogasahasra Team",
     thumbnail: '/weightloss.jpg',
-    description: "A structured online yoga program designed to support sustainable weight regulation, hormonal balance, stress reduction, and metabolic health through consistent, guided practice."
+    description: "Designed for women with PCOD/PCOS and weight challenges. Focus on regulating stress response, insulin resistance, and digestive imbalance while restoring metabolism, menstrual balance, and body confidence."
   },
   {
     id: 2,
-    title: "Regulate & Restore – Preconception Yoga Program",
-    duration: "Supportive program",
-    language: "Live sessions",
+    title: "Regulate & Restore for Couples – Heal Together",
+    duration: "Couple-focused program",
+    language: "Partner sessions",
     instructor: "Yogasahasra Team",
     thumbnail: '/precoonception.jpg',
-    description: "A supportive program focused on preparing the body and mind for conception by improving hormonal balance, emotional wellbeing, and internal stability."
+    description: "A unique program for couples experiencing stress or wanting to build healthy routines together. Focuses on shared stress patterns, lifestyle rhythm, and mutual support while restoring physical health and emotional bonding."
   },
   {
     id: 3,
-    title: "Regulate & Restore – Prenatal Yoga Program",
-    duration: "Trimester-aware practices",
-    language: "Live sessions",
+    title: "Regulate & Restore – Prenatal Yoga Care",
+    duration: "Trimester-specific practices",
+    language: "Gentle, safe sessions",
     instructor: "Yogasahasra Team",
     thumbnail: '/prental.jpg',
-    description: "A pregnancy-supportive yoga program with trimester-aware practices that focus on safety, strength, breath awareness, relaxation, and emotional grounding."
+    description: "Safe prenatal yoga for expecting mothers. Regulates stress, anxiety, and breathing while restoring physical comfort, emotional stability, and mother-baby connection throughout pregnancy."
   },
   {
     id: 4,
-    title: "Regulate & Restore – Postnatal Yoga Program",
-    duration: "Restorative program",
-    language: "Live sessions",
+    title: "Regulate & Restore – Postnatal Recovery Program",
+    duration: "Recovery-focused program",
+    language: "New mother support",
     instructor: "Yogasahasra Team",
     thumbnail: '/postpontal.jpg',
-    description: "A restorative yoga program supporting post-pregnancy recovery, hormonal recalibration, pelvic and core strength, and nervous system healing."
+    description: "Comprehensive postnatal recovery for new mothers. Regulates nervous system exhaustion and hormonal fluctuations while restoring strength, energy, and natural healing after childbirth."
   },
 ];
 

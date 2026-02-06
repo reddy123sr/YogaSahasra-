@@ -1,7 +1,9 @@
 import coursesData from "../data/coursesData";
 import { Sparkles, Clock, Users, Star } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const CoursesScreen = () => {
+  const navigate = useNavigate();
   return (
     <div style={{ 
       fontFamily: "Inter, sans-serif", 
@@ -62,8 +64,8 @@ const CoursesScreen = () => {
         {/* Programs Grid */}
         <div style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(350px, 1fr))",
-          gap: "40px",
+          gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+          gap: "30px",
         }}>
           {coursesData.map((course, idx) => (
             <div
@@ -78,6 +80,7 @@ const CoursesScreen = () => {
                 cursor: "pointer",
                 position: "relative"
               }}
+              onClick={() => navigate(`/courses/${course.id}`)}
               onMouseEnter={(e) => {
                 e.currentTarget.style.transform = "translateY(-12px)";
                 e.currentTarget.style.boxShadow = "0 25px 60px rgba(0,0,0,0.15)";
@@ -88,7 +91,7 @@ const CoursesScreen = () => {
               }}
             >
               {/* Image Section */}
-              <div style={{ position: "relative", overflow: "hidden", height: "260px" }}>
+              <div style={{ position: "relative", overflow: "hidden", height: "180px" }}>
                 <img
                   src={course.thumbnail}
                   alt={course.title}
@@ -129,10 +132,10 @@ const CoursesScreen = () => {
               </div>
 
               {/* Content Section */}
-              <div style={{ padding: "35px" }}>
+              <div style={{ padding: "24px" }}>
                 <h3 style={{
-                  fontSize: "22px",
-                  marginBottom: "16px",
+                  fontSize: "20px",
+                  marginBottom: "12px",
                   fontWeight: "700",
                   color: "#1F2937",
                   lineHeight: "1.4"
@@ -163,15 +166,15 @@ const CoursesScreen = () => {
 
                 <p style={{
                   color: "#6b7280",
-                  marginBottom: "28px",
-                  lineHeight: "1.7",
-                  fontSize: "15px"
+                  marginBottom: "20px",
+                  lineHeight: "1.6",
+                  fontSize: "14px"
                 }}>
                   {course.description}
                 </p>
 
                 {/* Instructor */}
-                <div style={{
+                {/* <div style={{
                   display: "flex",
                   alignItems: "center",
                   gap: "12px",
@@ -201,25 +204,29 @@ const CoursesScreen = () => {
                       Expert Instructor
                     </div>
                   </div>
-                </div>
+                </div> */}
 
                 {/* CTA Button */}
                 <button style={{
                   background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
                   color: "#fff",
-                  padding: "16px 32px",
+                  padding: "14px 28px",
                   borderRadius: "50px",
-                  fontSize: "15px",
+                  fontSize: "14px",
                   fontWeight: "700",
                   border: "none",
                   cursor: "pointer",
                   width: "100%",
                   transition: "all 0.3s ease",
-                  boxShadow: "0 10px 25px rgba(102,126,234,0.3)",
+                  boxShadow: "0 8px 20px rgba(102,126,234,0.3)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                   gap: "8px"
+                }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  navigate(`/courses/${course.id}`);
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.transform = "translateY(-2px)";

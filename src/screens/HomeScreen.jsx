@@ -36,13 +36,26 @@ const HomeScreen = () => {
       {/* HERO */}
       <section
         style={{
-          minHeight: "100vh",
-          padding: "140px 20px 80px",
-          background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+          minHeight: "70vh",
+          padding: "80px 20px 60px",
+          backgroundImage: "url('yoga-bg.png')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
           position: "relative",
           overflow: "hidden"
         }}
       >
+        {/* Dark overlay for better text contrast */}
+        <div style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          width: "100%",
+          height: "100%",
+          background: "rgba(0, 0, 0, 0.3)",
+          zIndex: 0
+        }} />
         {/* Animated Background Elements */}
         <div style={{
           position: "absolute",
@@ -104,7 +117,7 @@ const HomeScreen = () => {
                 fontWeight: "800",
                 marginBottom: "24px",
                 fontFamily: "'Playfair Display', serif",
-                textShadow: "0 4px 20px rgba(0,0,0,0.2)"
+                textShadow: "0 4px 20px rgba(0,0,0,0.8), 0 2px 10px rgba(0,0,0,0.6)"
               }}
             >
               Find Your Inner Peace
@@ -114,17 +127,19 @@ const HomeScreen = () => {
               color: "rgba(255,255,255,0.95)",
               marginBottom: "24px",
               fontWeight: "500",
-              fontFamily: "'Inter', sans-serif"
+              fontFamily: "'Inter', sans-serif",
+              textShadow: "0 2px 10px rgba(0,0,0,0.8), 0 1px 5px rgba(0,0,0,0.6)"
             }}>
               Regulate. Restore. Reconnect.
             </h2>
 
             <p style={{
               fontSize: "18px",
-              color: "rgba(255,255,255,0.9)",
+              color: "rgba(255,255,255,0.95)",
               lineHeight: "1.8",
               marginBottom: "40px",
-              maxWidth: "540px"
+              maxWidth: "540px",
+              textShadow: "0 2px 8px rgba(0,0,0,0.7), 0 1px 4px rgba(0,0,0,0.5)"
             }}>
               Yogasahasra is a women-centric online yoga and wellness platform guided by the Regulate & Restore Method.
             </p>
@@ -197,22 +212,22 @@ const HomeScreen = () => {
               alignItems: "center"
             }}>
               <div>
-                <div style={{ fontSize: "36px", fontWeight: "800", color: "#fff" }}>500+</div>
-                <div style={{ fontSize: "14px", color: "rgba(255,255,255,0.8)" }}>Happy Students</div>
+                <div style={{ fontSize: "36px", fontWeight: "800", color: "#fff", textShadow: "0 2px 8px rgba(0,0,0,0.8)" }}>500+</div>
+                <div style={{ fontSize: "14px", color: "rgba(255,255,255,0.9)", textShadow: "0 1px 4px rgba(0,0,0,0.7)" }}>Happy Students</div>
               </div>
               <div>
-                <div style={{ fontSize: "36px", fontWeight: "800", color: "#fff" }}>50+</div>
-                <div style={{ fontSize: "14px", color: "rgba(255,255,255,0.8)" }}>Expert Teachers</div>
+                <div style={{ fontSize: "36px", fontWeight: "800", color: "#fff", textShadow: "0 2px 8px rgba(0,0,0,0.8)" }}>50+</div>
+                <div style={{ fontSize: "14px", color: "rgba(255,255,255,0.9)", textShadow: "0 1px 4px rgba(0,0,0,0.7)" }}>Expert Teachers</div>
               </div>
               <div>
-                <div style={{ fontSize: "36px", fontWeight: "800", color: "#fff" }}>100+</div>
-                <div style={{ fontSize: "14px", color: "rgba(255,255,255,0.8)" }}>Classes</div>
+                <div style={{ fontSize: "36px", fontWeight: "800", color: "#fff", textShadow: "0 2px 8px rgba(0,0,0,0.8)" }}>100+</div>
+                <div style={{ fontSize: "14px", color: "rgba(255,255,255,0.9)", textShadow: "0 1px 4px rgba(0,0,0,0.7)" }}>Classes</div>
               </div>
             </div>
           </div>
 
           {/* RIGHT IMAGE */}
-          <div style={{ animation: "fadeInUp 1s ease-out 0.3s backwards" }}>
+          {/* <div style={{ animation: "fadeInUp 1s ease-out 0.3s backwards" }}>
             <div style={{ position: "relative" }}>
               <div style={{
                 position: "absolute",
@@ -240,7 +255,7 @@ const HomeScreen = () => {
                 }}
               />
             </div>
-          </div>
+          </div> */}
         </div>
       </section>
 
@@ -462,6 +477,39 @@ const HomeScreen = () => {
         </div>
       ))}
     </div>
+  </div>
+
+  {/* Learn More Button */}
+  <div style={{ textAlign: "center", marginTop: "48px" }}>
+    <button
+      style={{
+        background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+        color: "#ffffff",
+        padding: "16px 40px",
+        borderRadius: "50px",
+        fontSize: "16px",
+        fontWeight: "600",
+        border: "none",
+        cursor: "pointer",
+        boxShadow: "0 8px 24px rgba(102,126,234,0.3)",
+        transition: "all 0.3s ease",
+        display: "inline-flex",
+        alignItems: "center",
+        gap: "8px"
+      }}
+      onClick={() => navigate('/method')}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.transform = "translateY(-2px)";
+        e.currentTarget.style.boxShadow = "0 12px 32px rgba(102,126,234,0.4)";
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.transform = "translateY(0)";
+        e.currentTarget.style.boxShadow = "0 8px 24px rgba(102,126,234,0.3)";
+      }}
+    >
+      Learn More About Our Method
+      <span style={{ fontSize: "12px" }}>→</span>
+    </button>
   </div>
 
   {/* RESPONSIVE */}
@@ -749,6 +797,7 @@ const HomeScreen = () => {
                     transition: "all 0.3s ease",
                     boxShadow: "0 10px 20px rgba(102,126,234,0.3)"
                   }}
+                  onClick={() => navigate(`/courses/${course.id}`)}
                   onMouseEnter={(e) => {
                     e.currentTarget.style.transform = "translateY(-2px)";
                     e.currentTarget.style.boxShadow = "0 15px 30px rgba(102,126,234,0.4)";

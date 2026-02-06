@@ -5,8 +5,10 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import HomeScreen from './screens/HomeScreen'
 import CoursesScreen from './screens/CoursesScreen'
+import CourseDetailScreen from './screens/CourseDetailScreen'
 import FAQScreen from './screens/FAQScreen'
 import ContactScreen from './screens/ContactScreen'
+import RegulateRestoreMethodScreen from './screens/RegulateRestoreMethodScreen'
 
 function App() {
   const { user, loading } = useAuth();
@@ -44,7 +46,7 @@ function App() {
       <div style={{ flex: 1 }}>
         <Routes>
           <Route path="/" element={<HomeScreen />} />
-           
+          <Route path="/method" element={<RegulateRestoreMethodScreen />} />
           <Route path="/faq" element={<FAQScreen />} />
           <Route path="/contact" element={<ContactScreen />} />
           {/* <Route
@@ -52,6 +54,7 @@ function App() {
             element={user ? <CoursesScreen /> : <Navigate to="/" />}
           /> */}
           <Route path="/courses" element={<CoursesScreen />} />
+          <Route path="/courses/:id" element={<CourseDetailScreen />} />
         </Routes>
       </div>
 

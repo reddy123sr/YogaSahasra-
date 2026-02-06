@@ -71,7 +71,7 @@ const Header = () => {
 
   const navLinks = [
     { name: "Home", to: "/" },
-    {name: "About", to: ""},
+    {name: "About","/method"},
 
     { name: "Programs", to: "/courses" },
     {name:"Workshop", to:"/"},
