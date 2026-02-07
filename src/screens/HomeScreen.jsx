@@ -147,8 +147,7 @@ const HomeScreen = () => {
             <div style={{ display: "flex", gap: "20px", flexWrap: "wrap" }}>
               <button
                 style={{
-                  background: "#ffffff",
-                  color: "#667eea",
+                  color: "#ffffff",
                   padding: "18px 40px",
                   borderRadius: "50px",
                   fontSize: "16px",
@@ -180,7 +179,7 @@ const HomeScreen = () => {
                   display: "flex",
                   alignItems: "center",
                   gap: "12px",
-                  background: "rgba(255,255,255,0.15)",
+                  // background: "rgba(255,255,255,0.15)",
                   backdropFilter: "blur(10px)",
                   border: "2px solid rgba(255,255,255,0.3)",
                   padding: "16px 32px",
@@ -268,12 +267,13 @@ const HomeScreen = () => {
         <div style={{ maxWidth: "1200px", margin: "0 auto", textAlign: "center" }}>
           <div style={{
             display: "inline-block",
-            background: "linear-gradient(135deg, #8B5CF6, #EC4899)",
+            background: "fff",
+            border:"2px solid rgba(61, 122, 122, 0.867)",
             padding: "6px 18px",
             borderRadius: "50px",
             marginBottom: "20px"
           }}>
-            <span style={{ color: "#fff", fontSize: "13px", fontWeight: "700", letterSpacing: "1px" }}>
+            <span style={{ color: "rgba(61, 122, 122, 0.867)", fontSize: "13px", fontWeight: "700", letterSpacing: "1px" }}>
               OUR PHILOSOPHY
             </span>
           </div>
@@ -282,7 +282,7 @@ const HomeScreen = () => {
             fontSize: "48px",
             marginBottom: "24px",
             fontWeight: "800",
-            background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+            background: "rgba(61, 122, 122, 0.867)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
             fontFamily: "'Playfair Display', serif"
@@ -309,12 +309,12 @@ const HomeScreen = () => {
             margin: "0 auto 50px",
             lineHeight: "1.8"
           }}>
-            At Yogasahasra, we believe that <strong style={{ color: "#8B5CF6" }}>regulation comes before results</strong>. 
+            At Yogasahasra, we believe that <strong style={{ color: "rgba(61, 122, 122, 0.867)" }}>regulation comes before results</strong>. 
             When the nervous system settles and the body feels supported, healing begins naturally.
           </p>
           
           <button style={{
-            background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+            
             color: "#fff",
             padding: "18px 40px",
             borderRadius: "50px",
@@ -353,7 +353,8 @@ const HomeScreen = () => {
           fontSize: "42px",
           marginBottom: "20px",
           fontWeight: "800",
-          background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+          background:"rgba(61, 122, 122, 0.867)",
+          //background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
           WebkitBackgroundClip: "text",
           WebkitTextFillColor: "transparent",
           fontFamily: "'Playfair Display', serif",
@@ -441,7 +442,7 @@ const HomeScreen = () => {
             style={{
               width: "64px",
               height: "64px",
-              background: item.gradient,
+              background: "rgba(61, 122, 122, 0.867)",
               borderRadius: "50%",
               display: "flex",
               alignItems: "center",
@@ -483,7 +484,7 @@ const HomeScreen = () => {
   <div style={{ textAlign: "center", marginTop: "48px" }}>
     <button
       style={{
-        background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+      
         color: "#ffffff",
         padding: "16px 40px",
         borderRadius: "50px",
@@ -547,12 +548,13 @@ const HomeScreen = () => {
           <div>
             <div style={{
               display: "inline-block",
-              background: "linear-gradient(135deg, #EC4899, #8B5CF6)",
+              background: "fff",
               padding: "6px 18px",
+              border:"2px solid rgba(61, 122, 122, 0.867)",
               borderRadius: "50px",
               marginBottom: "20px"
             }}>
-              <span style={{ color: "#fff", fontSize: "13px", fontWeight: "700", letterSpacing: "1px" }}>
+              <span style={{ color: "rgba(61, 122, 122, 0.867)", fontSize: "13px", fontWeight: "700", letterSpacing: "1px" }}>
                 FOR YOU
               </span>
             </div>
@@ -561,7 +563,8 @@ const HomeScreen = () => {
               fontSize: "48px",
               marginBottom: "28px",
               fontWeight: "800",
-              background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+              background:"rgba(61, 122, 122, 0.867)",
+              //background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
               fontFamily: "'Playfair Display', serif",
@@ -576,7 +579,7 @@ const HomeScreen = () => {
               marginBottom: "24px",
               lineHeight: "1.8"
             }}>
-              Yogasahasra is created for women who are seeking a <strong style={{ color: "#8B5CF6" }}>calm, safe, and structured</strong> yoga practice that
+              Yogasahasra is created for women who are seeking a <strong style={{ color: "rgba(61, 122, 122, 0.867)" }}>calm, safe, and structured</strong> yoga practice that
               respects the body's changing needs.
             </p>
             
@@ -598,7 +601,7 @@ const HomeScreen = () => {
                     width: "24px",
                     height: "24px",
                     borderRadius: "50%",
-                    background: "linear-gradient(135deg, #10B981, #059669)",
+                    background: "rgba(61, 122, 122, 0.867)",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -612,7 +615,7 @@ const HomeScreen = () => {
             </div>
             
             <button style={{
-              background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+            
               color: "#fff",
               padding: "18px 40px",
               borderRadius: "50px",
@@ -676,12 +679,13 @@ const HomeScreen = () => {
           <div style={{ textAlign: "center", marginBottom: "70px" }}>
             <div style={{
               display: "inline-block",
-              background: "linear-gradient(135deg, #8B5CF6, #EC4899)",
+              //background: "linear-gradient(135deg, #8B5CF6, #EC4899)",
+              border:"2px solid rgba(61, 122, 122, 0.867)",
               padding: "6px 18px",
               borderRadius: "50px",
               marginBottom: "20px"
             }}>
-              <span style={{ color: "#fff", fontSize: "13px", fontWeight: "700", letterSpacing: "1px" }}>
+              <span style={{ color: "rgba(61, 122, 122, 0.867)", fontSize: "13px", fontWeight: "700", letterSpacing: "1px" }}>
                 OUR PROGRAMS
               </span>
             </div>
@@ -690,7 +694,8 @@ const HomeScreen = () => {
               fontSize: "48px",
               marginBottom: "24px",
               fontWeight: "800",
-              background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+              background:"rgba(61, 122, 122, 0.867)",
+              //background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
               fontFamily: "'Playfair Display', serif"
@@ -753,7 +758,8 @@ const HomeScreen = () => {
                     position: "absolute",
                     top: "16px",
                     right: "16px",
-                    background: ["linear-gradient(135deg, #667eea, #764ba2)", "linear-gradient(135deg, #f093fb, #f5576c)", "linear-gradient(135deg, #4facfe, #00f2fe)", "linear-gradient(135deg, #fa709a, #fee140)"][idx % 4],
+                    background:"rgba(61, 122, 122, 0.867)",
+                    //background: ["linear-gradient(135deg, #667eea, #764ba2)", "linear-gradient(135deg, #f093fb, #f5576c)", "linear-gradient(135deg, #4facfe, #00f2fe)", "linear-gradient(135deg, #fa709a, #fee140)"][idx % 4],
                     padding: "8px 16px",
                     borderRadius: "50px",
                     fontSize: "12px",
@@ -785,7 +791,7 @@ const HomeScreen = () => {
                   </p> */}
                   
                   <button style={{
-                    background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+                 
                     color: "#fff",
                     padding: "14px 28px",
                     borderRadius: "50px",
@@ -830,7 +836,8 @@ const HomeScreen = () => {
           fontSize: "42px",
           marginBottom: "20px",
           fontWeight: "800",
-          background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+          background:"rgba(61, 122, 122, 0.867)",
+          //background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
           WebkitBackgroundClip: "text",
           WebkitTextFillColor: "transparent",
           fontFamily: "'Playfair Display', serif",
@@ -883,7 +890,7 @@ const HomeScreen = () => {
               left: 0,
               width: "100%",
               height: "3px",
-              background: feature.gradient,
+              background: "rgba(61, 122, 122, 0.867)",
             }}
           />
 
@@ -892,7 +899,7 @@ const HomeScreen = () => {
             style={{
               width: "56px",
               height: "56px",
-              background: feature.gradient,
+              background: "rgba(61, 122, 122, 0.867)",
               borderRadius: "50%",
               display: "flex",
               alignItems: "center",
@@ -952,7 +959,7 @@ const HomeScreen = () => {
 <section
   style={{
     padding: "120px 20px",
-    background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+    background: "rgba(61, 122, 122, 0.867)",
     textAlign: "center",
     position: "relative",
     overflow: "hidden",
@@ -967,7 +974,7 @@ const HomeScreen = () => {
       width: "300px",
       height: "300px",
       background:
-        "radial-gradient(circle, rgba(236,72,153,0.4) 0%, transparent 70%)",
+        "rgba(61, 122, 122, 0.867)",
       borderRadius: "50%",
       filter: "blur(60px)",
     }}
@@ -979,8 +986,9 @@ const HomeScreen = () => {
       left: "10%",
       width: "250px",
       height: "250px",
-      background:
-        "radial-gradient(circle, rgba(16,185,129,0.4) 0%, transparent 70%)",
+      background:"rgba(61, 122, 122, 0.867)",
+      //background:
+       // "radial-gradient(circle, rgba(16,185,129,0.4) 0%, transparent 70%)",
       borderRadius: "50%",
       filter: "blur(60px)",
     }}
@@ -1057,7 +1065,7 @@ const HomeScreen = () => {
       <button
         style={{
           background: "#ffffff",
-          color: "#667eea",
+          color: "rgba(61, 122, 122, 0.867)",
           padding: "20px 50px",
           borderRadius: "50px",
           fontSize: "17px",

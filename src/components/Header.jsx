@@ -13,7 +13,7 @@ const Logo = () => (
         width: "44px",
         height: "44px",
         borderRadius: "50%",
-        background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+        background: "rgba(61, 122, 122, 0.867)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -25,10 +25,10 @@ const Logo = () => (
     <span
       style={{
         fontSize: "24px",
+        color:"rgba(61, 122, 122, 0.867)",
         fontWeight: 800,
-        background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-        WebkitBackgroundClip: "text",
-        WebkitTextFillColor: "transparent",
+        //background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+        
         fontFamily: "'Playfair Display', serif",
       }}
     >
@@ -207,7 +207,7 @@ const Header = () => {
                     padding: "10px 18px",
                     borderRadius: "999px",
                     background:
-                      "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+                      "rgba(61, 122, 122, 0.867)",
                     border: "none",
                     color: "#fff",
                     cursor: "pointer",
@@ -266,23 +266,23 @@ const Header = () => {
                     padding: "10px 24px",
                     borderRadius: "999px",
                     background: "transparent",
-                    border: "2px solid #667eea",
-                    color: "#667eea",
+                    border: "2px solid rgba(61, 122, 122, 0.867)",
+                    color:"rgba(61, 122, 122, 0.867)",
                     cursor: "pointer",
                     fontWeight: 600,
                     fontSize: "14px",
                     transition: "all 0.2s ease",
                   }}
                   onMouseEnter={(e) => {
-                    e.target.style.background = "#667eea";
+                    e.target.style.background = "rgba(61, 122, 122, 0.867)";
                     e.target.style.color = "#fff";
                   }}
                   onMouseLeave={(e) => {
                     e.target.style.background = "transparent";
-                    e.target.style.color = "#667eea";
+                    e.target.style.color = "rgba(61, 122, 122, 0.867)";
                   }}
                 >
-                  <LogIn size={16} style={{ display: "inline", marginRight: "6px", verticalAlign: "middle" }} />
+                  <LogIn size={16} style={{ display: "inline", marginRight: "6px", verticalAlign: "middle"}} />
                   Login
                 </button>
                 <button
@@ -290,7 +290,7 @@ const Header = () => {
                   style={{
                     padding: "10px 24px",
                     borderRadius: "999px",
-                    background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+                    background: "rgba(61, 122, 122, 0.867)",
                     border: "none",
                     color: "#fff",
                     cursor: "pointer",
@@ -404,7 +404,7 @@ const Header = () => {
                 style={{
                   width: "4rem",
                   height: "4rem",
-                  background: "linear-gradient(135deg, #667eea, #764ba2)",
+                  background: "linear-gradient(135deg, rgb(61, 122, 122) 0%, rgba(61, 122, 122, 0.867) 100%)",
                   borderRadius: "50%",
                   display: "flex",
                   alignItems: "center",
@@ -513,7 +513,7 @@ const Header = () => {
                 style={{
                   width: "100%",
                   padding: "0.875rem",
-                  background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+                  //background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
                   color: "#fff",
                   border: "none",
                   borderRadius: "0.5rem",
@@ -534,7 +534,7 @@ const Header = () => {
                   style={{
                     background: "none",
                     border: "none",
-                    color: "#667eea",
+                    color: "rgb(61, 122, 122)",
                     fontWeight: "600",
                     cursor: "pointer",
                     textDecoration: "underline",
@@ -581,7 +581,7 @@ const Header = () => {
                 style={{
                   width: "4rem",
                   height: "4rem",
-                  background: "linear-gradient(135deg, #667eea, #764ba2)",
+                  background: "linear-gradient(135deg, rgb(61, 122, 122) 0%, rgba(61, 122, 122, 0.867) 100%)",
                   borderRadius: "50%",
                   display: "flex",
                   alignItems: "center",
@@ -719,7 +719,7 @@ const Header = () => {
                 style={{
                   width: "100%",
                   padding: "0.875rem",
-                  background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+                  //background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
                   color: "#fff",
                   border: "none",
                   borderRadius: "0.5rem",
@@ -740,7 +740,7 @@ const Header = () => {
                   style={{
                     background: "none",
                     border: "none",
-                    color: "#667eea",
+                    color: "rgb(61, 122, 122)",
                     fontWeight: "600",
                     cursor: "pointer",
                     textDecoration: "underline",

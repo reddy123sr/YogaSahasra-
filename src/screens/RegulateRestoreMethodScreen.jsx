@@ -12,7 +12,7 @@ const RegulateRestoreMethodScreen = () => {
         "Improves sleep quality", 
         "Calms emotional eating and fatigue"
       ],
-      icon: <Heart size={32} color="#8B5CF6" />,
+      icon: <Heart size={32} color="rgba(61, 122, 122, 0.867)" />,
       gradient: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
     },
     {
@@ -22,7 +22,7 @@ const RegulateRestoreMethodScreen = () => {
         "Reduces inflammation",
         "Improves menstrual cycle regularity"
       ],
-      icon: <Sparkles size={32} color="#EC4899" />,
+      icon: <Sparkles size={32} color="rgba(61, 122, 122, 0.867)" />,
       gradient: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)"
     },
     {
@@ -32,7 +32,7 @@ const RegulateRestoreMethodScreen = () => {
         "Reduces bloating and cravings", 
         "Enhances nutrient absorption"
       ],
-      icon: <Target size={32} color="#10B981" />,
+      icon: <Target size={32} color="rgba(61, 122, 122, 0.867)" />,
       gradient: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)"
     },
     {
@@ -42,7 +42,7 @@ const RegulateRestoreMethodScreen = () => {
         "Meal timing",
         "Balanced movement (no over-exercising)"
       ],
-      icon: <Zap size={32} color="#F59E0B" />,
+      icon: <Zap size={32} color="rgba(61, 122, 122, 0.867)" />,
       gradient: "linear-gradient(135deg, #fa709a 0%, #fee140 100%)"
     }
   ];
@@ -55,7 +55,7 @@ const RegulateRestoreMethodScreen = () => {
         "Improved stamina and vitality",
         "Stable energy throughout the day"
       ],
-      icon: <Zap size={32} color="#F59E0B" />,
+      icon: <Zap size={32} color="rgba(61, 122, 122, 0.867)" />,
       gradient: "linear-gradient(135deg, #fa709a 0%, #fee140 100%)"
     },
     {
@@ -65,7 +65,7 @@ const RegulateRestoreMethodScreen = () => {
         "Improved reproductive health",
         "Postnatal hormonal recovery"
       ],
-      icon: <Sparkles size={32} color="#EC4899" />,
+      icon: <Sparkles size={32} color="rgba(61, 122, 122, 0.867)" />,
       gradient: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)"
     },
     {
@@ -75,7 +75,7 @@ const RegulateRestoreMethodScreen = () => {
         "Core and pelvic floor support",
         "Joint and spine health"
       ],
-      icon: <Target size={32} color="#10B981" />,
+      icon: <Target size={32} color="rgba(61, 122, 122, 0.867)" />,
       gradient: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)"
     },
     {
@@ -85,7 +85,7 @@ const RegulateRestoreMethodScreen = () => {
         "Better emotional control",
         "Healthier relationships"
       ],
-      icon: <Heart size={32} color="#8B5CF6" />,
+      icon: <Heart size={32} color="rgba(61, 122, 122, 0.867)" />,
       gradient: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
     }
   ];
@@ -112,7 +112,7 @@ const RegulateRestoreMethodScreen = () => {
       <section style={{
         minHeight: "80vh",
         padding: "120px 20px 80px",
-        background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+        background: "linear-gradient(135deg, rgba(61, 122, 122, 0.867) 0%, rgba(61, 122, 122, 0.867) 100%)",
         position: "relative",
         overflow: "hidden"
       }}>
@@ -188,7 +188,7 @@ const RegulateRestoreMethodScreen = () => {
           <button
             style={{
               background: "#ffffff",
-              color: "#667eea",
+              color: "rgba(61, 122, 122, 0.867)",
               padding: "20px 48px",
               borderRadius: "50px",
               fontSize: "18px",
@@ -236,7 +236,7 @@ const RegulateRestoreMethodScreen = () => {
               fontSize: "48px",
               marginBottom: "24px",
               fontWeight: "800",
-              background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+              background: "linear-gradient(135deg, rgba(61, 122, 122, 0.867) 0%, rgba(61, 122, 122, 0.867) 100%)",
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
               fontFamily: "'Playfair Display', serif"
@@ -320,7 +320,7 @@ const RegulateRestoreMethodScreen = () => {
           <div style={{ textAlign: "center", marginBottom: "60px" }}>
             <div style={{
               display: "inline-block",
-              background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+              background: "linear-gradient(135deg, rgba(61, 122, 122, 0.867) 0%, rgba(61, 122, 122, 0.867) 100%)",
               color: "#fff",
               padding: "12px 32px",
               borderRadius: "50px",
@@ -379,8 +379,9 @@ const RegulateRestoreMethodScreen = () => {
                 <div style={{
                   width: "64px",
                   height: "64px",
-                  background: item.gradient,
+                  background: "#fff",
                   borderRadius: "50%",
+                  color:"rgba(61, 122, 122, 0.867)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -423,7 +424,7 @@ const RegulateRestoreMethodScreen = () => {
           </div>
 
           <div style={{
-            background: "linear-gradient(135deg, #10b981 0%, #059669 100%)",
+            background: "linear-gradient(135deg, rgba(61, 122, 122, 0.867) 0%, rgba(61, 122, 122, 0.867) 100%)",
             borderRadius: "20px",
             padding: "40px",
             textAlign: "center",
@@ -453,7 +454,7 @@ const RegulateRestoreMethodScreen = () => {
           <div style={{ textAlign: "center", marginBottom: "60px" }}>
             <div style={{
               display: "inline-block",
-              background: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)",
+              background: "linear-gradient(135deg, rgba(61, 122, 122, 0.867) 0%, rgba(61, 122, 122, 0.867) 100%)",
               color: "#fff",
               padding: "12px 32px",
               borderRadius: "50px",
@@ -511,7 +512,7 @@ const RegulateRestoreMethodScreen = () => {
                 <div style={{
                   width: "64px",
                   height: "64px",
-                  background: item.gradient,
+                  background: "#fff",
                   borderRadius: "50%",
                   display: "flex",
                   alignItems: "center",
@@ -555,7 +556,7 @@ const RegulateRestoreMethodScreen = () => {
           </div>
 
           <div style={{
-            background: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)",
+            background: "linear-gradient(135deg, rgba(61, 122, 122, 0.867) 0%, rgba(61, 122, 122, 0.867) 100%)",
             borderRadius: "20px",
             padding: "40px",
             textAlign: "center",
@@ -587,7 +588,7 @@ const RegulateRestoreMethodScreen = () => {
               fontSize: "48px",
               marginBottom: "24px",
               fontWeight: "800",
-              background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+              background: "linear-gradient(135deg, rgba(61, 122, 122, 0.867) 0%, rgba(61, 122, 122, 0.867) 100%)",
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
               fontFamily: "'Playfair Display', serif"
@@ -631,7 +632,7 @@ const RegulateRestoreMethodScreen = () => {
                 </div>
 
                 {/* Arrow */}
-                <ArrowRight size={32} color="#667eea" />
+                <ArrowRight size={32} color="rgba(61, 122, 122, 0.867)" />
 
                 {/* Right Way */}
                 <div style={{
@@ -663,7 +664,7 @@ const RegulateRestoreMethodScreen = () => {
       {/* CTA SECTION */}
       <section style={{
         padding: "80px 20px",
-        background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+        background: "linear-gradient(135deg, rgba(61, 122, 122, 0.867) 0%, rgba(61, 122, 122, 0.867) 100%)",
         textAlign: "center"
       }}>
         <div style={{ maxWidth: "800px", margin: "0 auto" }}>
@@ -690,7 +691,7 @@ const RegulateRestoreMethodScreen = () => {
           <button
             style={{
               background: "#ffffff",
-              color: "#667eea",
+              color: "rgba(61, 122, 122, 0.867)",
               padding: "20px 48px",
               borderRadius: "50px",
               fontSize: "18px",

@@ -58,7 +58,7 @@ const LoginScreen = () => {
           <div style={{
             width: '4rem',
             height: '4rem',
-            background: 'linear-gradient(135deg, #10b981, #059669)',
+            background: 'rgba(61, 122, 122, 0.867)',
             borderRadius: '50%',
             display: 'flex',
             alignItems: 'center',
