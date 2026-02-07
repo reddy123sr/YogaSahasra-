@@ -16,7 +16,7 @@ const Footer = () => {
   return (
     <footer
       style={{
-        background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+        background: "#002a2add",
         color: "#ffffff",
         padding: "80px 20px 30px",
         marginTop: "auto",
@@ -251,7 +251,7 @@ const Footer = () => {
           }}
         >
           <div>
-            Made with <Heart size={14} fill="#EC4899" /> by YogaSahasra ©{" "}
+            Made with <Heart size={14} fill="rgba(61, 122, 122, 0.867)" /> by YogaSahasra ©{" "}
             {new Date().getFullYear()}
           </div>
 

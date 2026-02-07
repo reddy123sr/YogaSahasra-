@@ -17,12 +17,14 @@ const CoursesScreen = () => {
         <div style={{ textAlign: "center", marginBottom: "70px" }}>
           <div style={{
             display: "inline-block",
-            background: "linear-gradient(135deg, #8B5CF6, #EC4899)",
+            background:"#fff",
+            border:"2px solid rgba(61, 122, 122, 0.867)",
+            //background: "linear-gradient(135deg, #8B5CF6, #EC4899)",
             padding: "8px 24px",
             borderRadius: "50px",
             marginBottom: "24px"
           }}>
-            <span style={{ color: "#fff", fontSize: "14px", fontWeight: "700", letterSpacing: "1px" }}>
+            <span style={{ color: "rgba(61, 122, 122, 0.867)", fontSize: "14px", fontWeight: "700", letterSpacing: "1px" }}>
               ✨ TRANSFORM YOUR LIFE
             </span>
           </div>
@@ -31,7 +33,8 @@ const CoursesScreen = () => {
             fontSize: "56px",
             fontWeight: "800",
             marginBottom: "24px",
-            background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+            background:"rgba(61, 122, 122, 0.867)",
+            //background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
             fontFamily: "'Playfair Display', serif",
@@ -119,7 +122,8 @@ const CoursesScreen = () => {
                   position: "absolute",
                   top: "20px",
                   right: "20px",
-                  background: ["linear-gradient(135deg, #667eea, #764ba2)", "linear-gradient(135deg, #f093fb, #f5576c)", "linear-gradient(135deg, #4facfe, #00f2fe)", "linear-gradient(135deg, #fa709a, #fee140)"][idx % 4],
+                  background:"rgba(61, 122, 122, 0.867)",
+                  //background: ["linear-gradient(135deg, #667eea, #764ba2)", "linear-gradient(135deg, #f093fb, #f5576c)", "linear-gradient(135deg, #4facfe, #00f2fe)", "linear-gradient(135deg, #fa709a, #fee140)"][idx % 4],
                   padding: "8px 20px",
                   borderRadius: "50px",
                   fontSize: "13px",
@@ -208,7 +212,8 @@ const CoursesScreen = () => {
 
                 {/* CTA Button */}
                 <button style={{
-                  background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+                  background:"rgba(61, 122, 122, 0.867)",
+                  //background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
                   color: "#fff",
                   padding: "14px 28px",
                   borderRadius: "50px",

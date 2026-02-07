@@ -186,22 +186,25 @@ const CourseDetailScreen = () => {
             alignItems: "center",
             gap: "8px",
             background: "transparent",
-            border: "1px solid #e5e7eb",
+            color:"#fff",
+            border: "1px solid rgba(61, 122, 122, 0.867)",
             padding: "12px 20px",
-            borderRadius: "50px",
+            borderRadius: "10px",
             cursor: "pointer",
             transition: "all 0.3s ease",
             fontSize: "14px",
             fontWeight: "500",
-            color: "#6b7280"
+            color: "rgba(61, 122, 122, 0.867)"
           }}
           onMouseEnter={(e) => {
-            e.currentTarget.style.background = "#f9fafb";
-            e.currentTarget.style.borderColor = "#d1d5db";
+            e.currentTarget.style.background = "rgba(61, 122, 122, 0.867)";
+            e.currentTarget.style.borderColor = "#fff";
+            e.currentTarget.style.color="#fff"
           }}
           onMouseLeave={(e) => {
-            e.currentTarget.style.background = "transparent";
-            e.currentTarget.style.borderColor = "#e5e7eb";
+            e.currentTarget.style.background = "#fff";
+            e.currentTarget.style.borderColor = "rgba(61, 122, 122, 0.867)";
+            e.currentTarget.style.color="rgba(61, 122, 122, 0.867)"
           }}
         >
           <ArrowLeft size={16} />
@@ -222,12 +225,14 @@ const CourseDetailScreen = () => {
             <div>
               <div style={{
                 display: "inline-block",
-                background: "linear-gradient(135deg, #8B5CF6, #EC4899)",
+                background:"#fff",
+                //background: "linear-gradient(135deg, #8B5CF6, #EC4899)",
                 padding: "8px 20px",
+                border:"2px solid rgba(61, 122, 122, 0.867)",
                 borderRadius: "50px",
                 marginBottom: "24px"
               }}>
-                <span style={{ color: "#fff", fontSize: "13px", fontWeight: "700", letterSpacing: "1px" }}>
+                <span style={{ color: "rgba(61, 122, 122, 0.867)", fontSize: "13px", fontWeight: "700", letterSpacing: "1px" }}>
                   REGULATE & RESTORE™ PROGRAM {course.id}
                 </span>
               </div>
@@ -236,7 +241,8 @@ const CourseDetailScreen = () => {
                 fontSize: "48px",
                 fontWeight: "800",
                 marginBottom: "24px",
-                background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+                background:"rgba(61, 122, 122, 0.867)",
+                //background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
                 fontFamily: "'Playfair Display', serif",
@@ -262,19 +268,19 @@ const CourseDetailScreen = () => {
                 flexWrap: "wrap"
               }}>
                 <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                  <Clock size={20} color="#8B5CF6" />
+                  <Clock size={20} color="rgba(61, 122, 122, 0.867)" />
                   <span style={{ fontSize: "15px", color: "#374151", fontWeight: "500" }}>
                     {details.schedule}
                   </span>
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                  <Users size={20} color="#EC4899" />
+                  <Users size={20} color="rgba(61, 122, 122, 0.867)" />
                   <span style={{ fontSize: "15px", color: "#374151", fontWeight: "500" }}>
                     {details.level}
                   </span>
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                  <Star size={20} color="#F59E0B" />
+                  <Star size={20} color="rgba(61, 122, 122, 0.867)" />
                   <span style={{ fontSize: "15px", color: "#374151", fontWeight: "500" }}>
                     {details.price}
                   </span>
@@ -284,7 +290,8 @@ const CourseDetailScreen = () => {
               {/* CTA Buttons */}
               <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
                 <button style={{
-                  background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+                  background:"rgba(61, 122, 122, 0.867)",
+                  //background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
                   color: "#fff",
                   padding: "18px 40px",
                   borderRadius: "50px",
@@ -309,22 +316,22 @@ const CourseDetailScreen = () => {
                 
                 <button style={{
                   background: "transparent",
-                  color: "#667eea",
+                  color: "rgba(61, 122, 122, 0.867)",
                   padding: "18px 40px",
                   borderRadius: "50px",
                   fontSize: "16px",
                   fontWeight: "600",
-                  border: "2px solid #667eea",
+                  border: "2px solid rgba(61, 122, 122, 0.867)",
                   cursor: "pointer",
                   transition: "all 0.3s ease"
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.background = "#667eea";
+                  e.currentTarget.style.background = "rgba(61, 122, 122, 0.867)";
                   e.currentTarget.style.color = "#fff";
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.background = "transparent";
-                  e.currentTarget.style.color = "#667eea";
+                  e.currentTarget.style.color = "rgba(61, 122, 122, 0.867)";
                 }}
                 >
                   Free Trial
@@ -371,7 +378,8 @@ const CourseDetailScreen = () => {
             fontWeight: "800",
             textAlign: "center",
             marginBottom: "30px",
-            background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+            background:"rgba(61, 122, 122, 0.867)",
+            //background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent"
           }}>
@@ -400,7 +408,7 @@ const CourseDetailScreen = () => {
                   <div style={{
                     width: "8px",
                     height: "8px",
-                    background: "linear-gradient(135deg, #667eea, #764ba2)",
+                    background: "linear-gradient(135deg, rgba(61, 122, 122, 0.867), rgba(61, 122, 122, 0.867))",
                     borderRadius: "50%",
                     flexShrink: 0
                   }} />
@@ -417,7 +425,8 @@ const CourseDetailScreen = () => {
             fontWeight: "800",
             textAlign: "center",
             marginBottom: "50px",
-            background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+            background:"rgba(61, 122, 122, 0.867)",
+            //background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent"
           }}>
@@ -450,7 +459,8 @@ const CourseDetailScreen = () => {
                 <div style={{
                   width: "60px",
                   height: "60px",
-                  background: "linear-gradient(135deg, #f3f4f6, #e5e7eb)",
+                
+                  background: "linear-gradient(135deg, rgba(61, 122, 122, 0.867), #e5e7eb)",
                   borderRadius: "50%",
                   display: "flex",
                   alignItems: "center",
@@ -555,7 +565,7 @@ const CourseDetailScreen = () => {
                     <div style={{
                       width: "8px",
                       height: "8px",
-                      background: "linear-gradient(135deg, #667eea, #764ba2)",
+                      background: "linear-gradient(135deg, rgba(61, 122, 122, 0.867), rgba(61, 122, 122, 0.867))",
                       borderRadius: "50%"
                     }} />
                     <span style={{ fontSize: "15px", color: "#374151", fontWeight: "500" }}>
@@ -572,7 +582,8 @@ const CourseDetailScreen = () => {
       {/* Final CTA */}
       <section style={{
         padding: "100px 20px",
-        background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+        background:"rgba(61, 122, 122, 0.867)",
+        //background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
         textAlign: "center"
       }}>
         <div style={{ maxWidth: "800px", margin: "0 auto" }}>
@@ -599,7 +610,7 @@ const CourseDetailScreen = () => {
           <div style={{ display: "flex", gap: "20px", justifyContent: "center", flexWrap: "wrap" }}>
             <button style={{
               background: "#ffffff",
-              color: "#667eea",
+              color: "rgba(61, 122, 122, 0.867)",
               padding: "20px 50px",
               borderRadius: "50px",
               fontSize: "18px",

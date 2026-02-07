@@ -34,7 +34,8 @@ const ContactScreen = () => {
             display: 'inline-flex',
             alignItems: 'center',
             gap: '10px',
-            background: 'linear-gradient(135deg, #8B5CF6, #EC4899)',
+            background:"rgba(61, 122, 122, 0.867)",
+            //background: 'linear-gradient(135deg, #8B5CF6, #EC4899)',
             padding: '10px 24px',
             borderRadius: '50px',
             marginBottom: '24px',
@@ -49,7 +50,8 @@ const ContactScreen = () => {
           <h1 style={{
             fontSize: '56px',
             fontWeight: '800',
-            background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+            background:"rgba(61, 122, 122, 0.867)",
+            //background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
             WebkitBackgroundClip: 'text',
             WebkitTextFillColor: 'transparent',
             marginBottom: '24px',
@@ -126,7 +128,7 @@ const ContactScreen = () => {
                 <div style={{
                   width: '60px',
                   height: '60px',
-                  background: item.gradient,
+                  background: "rgba(61, 122, 122, 0.867)",
                   borderRadius: '16px',
                   display: 'flex',
                   alignItems: 'center',
@@ -149,7 +151,8 @@ const ContactScreen = () => {
 
             {/* Additional Info Card */}
             <div style={{
-              background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+              background:"rgba(61, 122, 122, 0.867)",
+              //background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
               borderRadius: '20px',
               padding: '35px',
               color: '#fff',
@@ -384,7 +387,7 @@ const ContactScreen = () => {
               <button
                 type="submit"
                 style={{
-                  background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                  //background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
                   color: '#fff',
                   padding: '18px 40px',
                   borderRadius: '50px',

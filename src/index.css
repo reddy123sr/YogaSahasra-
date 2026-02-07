@@ -11,7 +11,7 @@
   --primary-dark: #7C3AED;
   --primary-light: #A78BFA;
   --secondary: #EC4899;
-  --accent: #10B981;
+  --accent: "rgba(61, 122, 122, 0.867)";
   --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   --text-dark: #1F2937;
   --text-light: #6B7280;
@@ -34,7 +34,7 @@
 
   h1,h2,h3,h4,h5,h6 {
     font-family: 'Playfair Display', Georgia, serif;
-    color: #1F2937;
+    color:"rgba(61, 122, 122, 0.867)";
     font-weight: 700;
   }
 
@@ -43,10 +43,14 @@
     text-decoration: none;
     transition: all 0.3s ease;
   }
+  button{
+    background: linear-gradient(135deg, rgb(61, 122, 122) 0%, rgba(61, 122, 122, 0.867) 100%);
+  }
 
   * {
     box-sizing: border-box;
   }
+
 }
 
 @keyframes fadeInUp {
