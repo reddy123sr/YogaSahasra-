@@ -67,8 +67,8 @@ const CoursesScreen = () => {
         {/* Programs Grid */}
         <div style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-          gap: "30px",
+          gridTemplateColumns: "repeat(4, 1fr)",
+          gap: "20px",
         }}>
           {coursesData.map((course, idx) => (
             <div
@@ -94,7 +94,7 @@ const CoursesScreen = () => {
               }}
             >
               {/* Image Section */}
-              <div style={{ position: "relative", overflow: "hidden", height: "180px" }}>
+              <div style={{ position: "relative", overflow: "hidden", height: "120px" }}>
                 <img
                   src={course.thumbnail}
                   alt={course.title}
@@ -136,10 +136,10 @@ const CoursesScreen = () => {
               </div>
 
               {/* Content Section */}
-              <div style={{ padding: "24px" }}>
+              <div style={{ padding: "16px" }}>
                 <h3 style={{
-                  fontSize: "20px",
-                  marginBottom: "12px",
+                  fontSize: "16px",
+                  marginBottom: "8px",
                   fontWeight: "700",
                   color: "#1F2937",
                   lineHeight: "1.4"
@@ -150,8 +150,8 @@ const CoursesScreen = () => {
                 {/* Meta Info */}
                 <div style={{
                   display: "flex",
-                  gap: "16px",
-                  marginBottom: "20px",
+                  gap: "12px",
+                  marginBottom: "12px",
                   flexWrap: "wrap"
                 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
@@ -170,9 +170,9 @@ const CoursesScreen = () => {
 
                 <p style={{
                   color: "#6b7280",
-                  marginBottom: "20px",
+                  marginBottom: "16px",
                   lineHeight: "1.6",
-                  fontSize: "14px"
+                  fontSize: "12px"
                 }}>
                   {course.description}
                 </p>
@@ -215,9 +215,9 @@ const CoursesScreen = () => {
                   background:"rgba(61, 122, 122, 0.867)",
                   //background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
                   color: "#fff",
-                  padding: "14px 28px",
+                  padding: "10px 20px",
                   borderRadius: "50px",
-                  fontSize: "14px",
+                  fontSize: "12px",
                   fontWeight: "700",
                   border: "none",
                   cursor: "pointer",
@@ -227,7 +227,7 @@ const CoursesScreen = () => {
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  gap: "8px"
+                  gap: "6px"
                 }}
                 onClick={(e) => {
                   e.stopPropagation();
@@ -242,7 +242,7 @@ const CoursesScreen = () => {
                   e.currentTarget.style.boxShadow = "0 10px 25px rgba(102,126,234,0.3)";
                 }}
                 >
-                  <Sparkles size={18} />
+                  <Sparkles size={14} />
                   Explore Program
                 </button>
               </div>

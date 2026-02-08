@@ -109,19 +109,6 @@ const HomeScreen = () => {
               </span>
             </div>
             
-            <h1
-              style={{
-                fontSize: "64px",
-                color: "#ffffff",
-                lineHeight: "1.1",
-                fontWeight: "800",
-                marginBottom: "24px",
-                fontFamily: "'Playfair Display', serif",
-                textShadow: "0 4px 20px rgba(0,0,0,0.8), 0 2px 10px rgba(0,0,0,0.6)"
-              }}
-            >
-              Find Your Inner Peace
-            </h1>
             <h2 style={{
               fontSize: "36px",
               color: "rgba(255,255,255,0.95)",
@@ -190,6 +177,7 @@ const HomeScreen = () => {
                   cursor: "pointer",
                   transition: "all 0.3s ease"
                 }}
+                onClick={() => navigate('/method')}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.background = "rgba(255,255,255,0.25)";
                   e.currentTarget.style.transform = "translateY(-3px)";
@@ -200,7 +188,7 @@ const HomeScreen = () => {
                 }}
               >
                 <Play size={20} fill="white" />
-                View Schedule
+                Learn the Regulate & Restore Method
               </button>
             </div>
 
@@ -212,15 +200,15 @@ const HomeScreen = () => {
             }}>
               <div>
                 <div style={{ fontSize: "36px", fontWeight: "800", color: "#fff", textShadow: "0 2px 8px rgba(0,0,0,0.8)" }}>500+</div>
-                <div style={{ fontSize: "14px", color: "rgba(255,255,255,0.9)", textShadow: "0 1px 4px rgba(0,0,0,0.7)" }}>Happy Students</div>
+                <div style={{ fontSize: "14px", color: "rgba(255,255,255,0.9)", textShadow: "0 1px 4px rgba(0,0,0,0.7)" }}>Women Helped</div>
               </div>
               <div>
-                <div style={{ fontSize: "36px", fontWeight: "800", color: "#fff", textShadow: "0 2px 8px rgba(0,0,0,0.8)" }}>50+</div>
-                <div style={{ fontSize: "14px", color: "rgba(255,255,255,0.9)", textShadow: "0 1px 4px rgba(0,0,0,0.7)" }}>Expert Teachers</div>
+                <div style={{ fontSize: "36px", fontWeight: "800", color: "#fff", textShadow: "0 2px 8px rgba(0,0,0,0.8)" }}>95 %</div>
+                <div style={{ fontSize: "14px", color: "rgba(255,255,255,0.9)", textShadow: "0 1px 4px rgba(0,0,0,0.7)" }}>Success Rate</div>
               </div>
               <div>
-                <div style={{ fontSize: "36px", fontWeight: "800", color: "#fff", textShadow: "0 2px 8px rgba(0,0,0,0.8)" }}>100+</div>
-                <div style={{ fontSize: "14px", color: "rgba(255,255,255,0.9)", textShadow: "0 1px 4px rgba(0,0,0,0.7)" }}>Classes</div>
+                <div style={{ fontSize: "36px", fontWeight: "800", color: "#fff", textShadow: "0 2px 8px rgba(0,0,0,0.8)" }}>8+</div>
+                <div style={{ fontSize: "14px", color: "rgba(255,255,255,0.9)", textShadow: "0 1px 4px rgba(0,0,0,0.7)" }}>Years Of Experience</div>
               </div>
             </div>
           </div>
@@ -1075,6 +1063,7 @@ const HomeScreen = () => {
           boxShadow: "0 20px 40px rgba(0,0,0,0.3)",
           transition: "all 0.3s ease",
         }}
+        onClick={() => navigate('/method')}
         onMouseEnter={(e) => {
           e.currentTarget.style.transform = "translateY(-3px)";
           e.currentTarget.style.boxShadow =
@@ -1102,6 +1091,7 @@ const HomeScreen = () => {
           cursor: "pointer",
           transition: "all 0.3s ease",
         }}
+        onClick={() => navigate('/contact')}
         onMouseEnter={(e) => {
           e.currentTarget.style.background =
             "rgba(255,255,255,0.25)";
