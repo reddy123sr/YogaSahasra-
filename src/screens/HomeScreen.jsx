@@ -262,7 +262,7 @@ const HomeScreen = () => {
             marginBottom: "20px"
           }}>
             <span style={{ color: "rgba(61, 122, 122, 0.867)", fontSize: "13px", fontWeight: "700", letterSpacing: "1px" }}>
-              OUR PHILOSOPHY
+              Our Signature Approach
             </span>
           </div>
           
@@ -275,7 +275,7 @@ const HomeScreen = () => {
             WebkitTextFillColor: "transparent",
             fontFamily: "'Playfair Display', serif"
           }}>
-            Yoga That Begins with Regulation
+            The Regulate & Restore™ Method
           </h2>
           
           <p style={{
@@ -285,9 +285,7 @@ const HomeScreen = () => {
             margin: "0 auto 30px",
             lineHeight: "1.8"
           }}>
-            Modern women often follow routines that push the body without addressing internal imbalance.
-            Chronic stress, hormonal fluctuations, irregular lifestyle rhythms, and nervous system overload are
-            common root causes behind weight challenges, PCOD symptoms, fertility concerns, and postnatal fatigue.
+            A two-phase approach that honors your body's innate wisdom and healing capacity.
           </p>
           
           <p style={{

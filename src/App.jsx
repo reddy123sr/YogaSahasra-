@@ -8,6 +8,7 @@ import CoursesScreen from './screens/CoursesScreen'
 import CourseDetailScreen from './screens/CourseDetailScreen'
 import FAQScreen from './screens/FAQScreen'
 import ContactScreen from './screens/ContactScreen'
+import BlogScreen from './screens/BlogScreen'
 import RegulateRestoreMethodScreen from './screens/RegulateRestoreMethodScreen'
 
 function App() {
@@ -47,6 +48,7 @@ function App() {
         <Routes>
           <Route path="/" element={<HomeScreen />} />
           <Route path="/method" element={<RegulateRestoreMethodScreen />} />
+          <Route path="/blog" element={<BlogScreen />} />
           <Route path="/faq" element={<FAQScreen />} />
           <Route path="/contact" element={<ContactScreen />} />
           {/* <Route
@@ -55,6 +57,7 @@ function App() {
           /> */}
           <Route path="/courses" element={<CoursesScreen />} />
           <Route path="/courses/:id" element={<CourseDetailScreen />} />
+           <Route path="/blog" element={<BlogScreen />} />
         </Routes>
       </div>
 

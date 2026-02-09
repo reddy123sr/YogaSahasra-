@@ -74,8 +74,7 @@ const Header = () => {
     { name: "About", to: "/method" },
 
     { name: "Programs", to: "/courses" },
-    { name: "Workshop", to: "/" },
-    { name: "Blog", to: "/" },
+    { name: "Blog", to: "/blog" },
     { name: "FAQ", to: "/faq" },
     { name: "Contact", to: "/contact" },
   ];
