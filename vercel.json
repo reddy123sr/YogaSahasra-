@@ -1,0 +1,9 @@
+{
+  "functions": {
+    "src/**": {
+      "runtime": "nodejs20.x"
+    }
+  },
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist"
+}
