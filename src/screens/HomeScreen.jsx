@@ -444,6 +444,7 @@ const HomeScreen = () => {
       >
         <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: "60px" }}>
+            <h3>The Real Problem</h3>
             <h2
               style={{
                 fontSize: "42px",
@@ -452,7 +453,7 @@ const HomeScreen = () => {
                 color: "var(--primary)",
               }}
             >
-              The Regulate & Restore Method
+              Why Diets, Workouts & Random Yoga Often Don't Work
             </h2>
             <p
               style={{
@@ -463,8 +464,7 @@ const HomeScreen = () => {
                 lineHeight: "1.7",
               }}
             >
-              Yogasahasra's signature framework for women's health and long-term
-              wellbeing — built on consistency, awareness, and internal safety.
+              When your nervous system is dysregulated, your body stays in survival mode. No amount of calorie counting, intense workouts, or generic yoga can override the stress response that's keeping you stuck in inflammation, hormonal chaos, and weight resistance.
             </p>
           </div>
 
@@ -479,32 +479,32 @@ const HomeScreen = () => {
           >
             {[
               {
-                title: "Regulate the Nervous System",
+                title: "Chronic Stress Response",
                 description:
-                  "Calm chronic stress and create internal safety for healing.",
+                  "Your body perceives diets as another stressor, triggering cortisol spikes that worsen hormonal imbalance.",
 
-                icon: "🧘‍♀️",
+                icon: "🧠",
               },
               {
-                title: "Hormonal Communication",
+                title: "Ignores Root Cause",
                 description:
-                  "Support hormonal balance and metabolic efficiency.",
+                  "Generic approaches treat symptoms, not the nervous system dysregulation driving your PCOD and weight issues.",
                 gradient: "linear-gradient(135deg, #f093fb, #f5576c)",
                 icon: "✨",
               },
               {
-                title: "Strength & Mobility",
+                title: "Unsustainable Pace",
                 description:
-                  "Build sustainable strength with safety and awareness.",
+                  "Intense workouts exhaust already depleted systems, leading to burnout and eventual weight regain.",
                 gradient: "linear-gradient(135deg, #4facfe, #00f2fe)",
-                icon: "💪",
+                icon: "🔋",
               },
               {
-                title: "Daily Rhythm",
+                title: "Missing Mind-Body Link",
                 description:
-                  "Create consistent practices for long-term wellbeing.",
+                  "Without addressing stored trauma and emotional patterns, physical changes remain temporary.",
                 gradient: "linear-gradient(135deg, #fa709a, #fee140)",
-                icon: "☀️",
+                icon: "🔄",
               },
             ].map((item, idx) => (
               <div
@@ -718,6 +718,8 @@ const HomeScreen = () => {
               transition: "all 0.3s ease",
               marginTop: "16px"
             }}
+            onClick={() => navigate('/courses')}
+               
               onMouseEnter={(e) => {
                 e.currentTarget.style.transform = "translateY(-3px)";
                 e.currentTarget.style.background = "var(--accent-dark)";
