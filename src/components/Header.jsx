@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Menu, X, User, LogOut, ChevronDown, Sparkles, LogIn, UserPlus } from "lucide-react";
+import { Menu, X, User, LogOut, ChevronDown, Sparkles, LogIn, UserPlus, Mail, Lock } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from 'firebase/auth';

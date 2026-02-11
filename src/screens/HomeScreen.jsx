@@ -660,7 +660,7 @@ const HomeScreen = () => {
               color: "var(--primary)",
               lineHeight: "1.2"
             }}>
-              Who Is Yogasahasra For?
+             Is Yogasahasra Right for You?
             </h2>
 
             <p style={{
@@ -670,17 +670,16 @@ const HomeScreen = () => {
               lineHeight: "1.8",
               fontWeight: "300"
             }}>
-              Yogasahasra is created for women who are seeking a <strong style={{ color: "var(--primary)", fontWeight: "600" }}>calm, safe, and structured</strong> yoga practice that
-              respects the body's changing needs.
+             Our approach resonates deeply with women who are ready to heal differently. You might be perfect for our programs if...
             </p>
 
             <div style={{ marginBottom: "24px" }}>
               {[
-                "Women seeking weight loss through yoga",
-                "Managing PCOD or PCOS naturally",
-                "Preparing for a healthy pregnancy",
-                "Prenatal & postnatal care",
-                "Recovering from stress & anxiety"
+                "You've tried multiple diets, workouts, and supplements but nothing seems to stick long-term",
+                "You're dealing with PCOD, irregular cycles, or unexplained weight resistance",
+                "You're planning pregnancy, currently pregnant, or recovering postpartum",
+                "You want a gentle, sustainable approach rather than quick fixes that don't last",
+                "You're ready to understand and heal the root cause, not just manage symptoms"
               ].map((item, idx) => (
                 <div key={idx} style={{
                   display: "flex",
@@ -1148,7 +1147,7 @@ const HomeScreen = () => {
               textShadow: "0 4px 20px rgba(0,0,0,0.2)",
             }}
           >
-            Begin Your Journey with Yogasahasra
+          Ready to Regulate First — and Restore Naturally?
           </h2>
 
           <p
@@ -1160,9 +1159,7 @@ const HomeScreen = () => {
               lineHeight: "1.8",
             }}
           >
-            Yogasahasra offers a grounded yoga approach for women who want sustainable
-            wellbeing without overwhelm or pressure. The Regulate & Restore Method
-            provides a supportive path forward.
+            Your body knows how to heal. Let us help you create the conditions for that healing to unfold.
           </p>
 
           <div
