@@ -8,7 +8,7 @@ const BlogScreen = () => {
       name: "Priya Sharma",
       program: "PCOD Program Graduate",
       initial: "P",
-      icon: <Heart size={24} color="rgba(61, 122, 122, 0.867)" />
+      icon: <Heart size={20} color="var(--primary)" />
     },
     {
       id: 2,
@@ -16,7 +16,7 @@ const BlogScreen = () => {
       name: "Ananya & Rahul Mehta",
       program: "Couples Program",
       initial: "A",
-      icon: <Users size={24} color="rgba(61, 122, 122, 0.867)" />
+      icon: <Users size={20} color="var(--primary)" />
     },
     {
       id: 3,
@@ -24,15 +24,14 @@ const BlogScreen = () => {
       name: "Sneha Krishnan",
       program: "Postnatal Recovery",
       initial: "S",
-      icon: <Baby size={24} color="rgba(61, 122, 122, 0.867)" />
+      icon: <Baby size={20} color="var(--primary)" />
     }
   ];
 
   return (
-    <div style={{ 
-      fontFamily: "Inter, sans-serif", 
-      color: "#1f2937", 
-      background: "linear-gradient(180deg, #faf8ff 0%, #ffffff 100%)",
+    <div style={{
+      color: "var(--text-dark)",
+      background: "#ffffff",
       minHeight: "100vh"
     }}>
       {/* HEADER SECTION */}
@@ -44,107 +43,110 @@ const BlogScreen = () => {
           <div style={{
             display: "inline-flex",
             alignItems: "center",
-            gap: "10px",
-            background: "rgba(61, 122, 122, 0.867)",
-            padding: "10px 24px",
+            gap: "12px",
+            background: "rgba(61, 122, 122, 0.05)",
+            padding: "12px 28px",
             borderRadius: "50px",
-            marginBottom: "24px",
-            boxShadow: "0 10px 30px rgba(61, 122, 122, 0.3)"
+            marginBottom: "32px",
+            border: "1px solid rgba(61, 122, 122, 0.1)"
           }}>
-            <Sparkles size={18} color="#fff" />
-            <span style={{ 
-              color: "#fff", 
-              fontSize: "14px", 
-              fontWeight: "700", 
-              letterSpacing: "1px" 
+            <Sparkles size={18} color="var(--primary)" />
+            <span style={{
+              color: "var(--primary)",
+              fontSize: "14px",
+              fontWeight: "700",
+              letterSpacing: "1.5px"
             }}>
               SUCCESS STORIES
             </span>
           </div>
-          
+
           <h1 style={{
-            fontSize: "56px",
+            fontSize: "64px",
             fontWeight: "800",
-            background: "rgba(61, 122, 122, 0.867)",
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-            marginBottom: "24px",
-            fontFamily: "'Playfair Display', serif",
+            color: "var(--primary)",
+            marginBottom: "28px",
             lineHeight: "1.2"
           }}>
             Real Transformations, Real Women
           </h1>
-          
+
           <p style={{
-            fontSize: "19px",
-            color: "#6B7280",
+            fontSize: "20px",
+            color: "var(--text-light)",
             maxWidth: "760px",
             margin: "0 auto",
-            lineHeight: "1.8"
+            lineHeight: "1.8",
+            fontWeight: "300"
           }}>
-            Every story inspires us to keep doing this work. These are real women who 
-            have transformed their lives through the Regulate & Restore Method.
+            Every story inspires us to keep doing this work. These are real women who
+            have transformed their lives through the Regulate & Restore™ Method.
           </p>
         </div>
       </section>
 
       {/* SUCCESS STORIES SECTION */}
       <section style={{
-        padding: "80px 20px",
+        padding: "80px 20px 120px",
         background: "#ffffff"
       }}>
         <div style={{
-          maxWidth: "1200px",
+          maxWidth: "1280px",
           margin: "0 auto"
         }}>
           <div style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(350px, 1fr))",
-            gap: "30px"
+            gridTemplateColumns: "repeat(auto-fit, minmax(380px, 1fr))",
+            gap: "40px"
           }}>
             {stories.map((story) => (
               <div
                 key={story.id}
                 style={{
                   background: "#ffffff",
-                  padding: "40px 32px",
-                  borderRadius: "28px",
-                  boxShadow: "0 10px 40px rgba(0,0,0,0.08)",
-                  border: "1px solid rgba(0,0,0,0.05)",
+                  padding: "50px 48px",
+                  borderRadius: "32px",
+                  boxShadow: "0 20px 60px rgba(0,0,0,0.03)",
+                  border: "1px solid rgba(0,0,0,0.02)",
                   position: "relative",
                   overflow: "hidden",
                   transition: "all 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
                   cursor: "default"
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = "translateY(-8px)";
-                  e.currentTarget.style.boxShadow = "0 25px 60px rgba(0,0,0,0.15)";
+                  e.currentTarget.style.transform = "translateY(-10px)";
+                  e.currentTarget.style.boxShadow = "0 30px 70px rgba(61, 122, 122, 0.12)";
+                  e.currentTarget.style.borderColor = "rgba(61, 122, 122, 0.1)";
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.transform = "translateY(0)";
-                  e.currentTarget.style.boxShadow = "0 10px 40px rgba(0,0,0,0.08)";
+                  e.currentTarget.style.boxShadow = "0 20px 60px rgba(0,0,0,0.03)";
+                  e.currentTarget.style.borderColor = "rgba(0,0,0,0.02)";
                 }}
               >
                 {/* Quote icon */}
                 <div style={{
                   position: "absolute",
-                  top: "24px",
-                  right: "24px",
-                  opacity: "0.08"
+                  top: "32px",
+                  right: "32px",
+                  opacity: "0.1"
                 }}>
-                  <Quote size={48} color="rgba(61, 122, 122, 0.867)" />
+                  <Quote size={56} color="var(--primary)" />
                 </div>
 
                 {/* Testimonial */}
                 <div style={{
-                  marginBottom: "32px"
+                  marginBottom: "40px",
+                  position: "relative",
+                  zIndex: 1
                 }}>
                   <p style={{
-                    fontSize: "17px",
-                    lineHeight: "1.7",
-                    color: "#374151",
+                    fontSize: "18px",
+                    lineHeight: "1.8",
+                    color: "var(--text-dark)",
                     fontStyle: "italic",
-                    margin: "0"
+                    margin: "0",
+                    fontWeight: "400"
                   }}>
                     "{story.testimonial}"
                   </p>
@@ -154,21 +156,22 @@ const BlogScreen = () => {
                 <div style={{
                   display: "flex",
                   alignItems: "center",
-                  gap: "16px"
+                  gap: "20px"
                 }}>
                   {/* Avatar with initial */}
                   <div style={{
-                    width: "56px",
-                    height: "56px",
-                    background: "rgba(61, 122, 122, 0.867)",
-                    borderRadius: "50%",
+                    width: "60px",
+                    height: "60px",
+                    background: "var(--primary)",
+                    borderRadius: "20px",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
                     color: "white",
-                    fontSize: "20px",
-                    fontWeight: "700",
-                    flexShrink: 0
+                    fontSize: "22px",
+                    fontWeight: "800",
+                    flexShrink: 0,
+                    boxShadow: "0 10px 20px rgba(61, 122, 122, 0.2)"
                   }}>
                     {story.initial}
                   </div>
@@ -176,9 +179,9 @@ const BlogScreen = () => {
                   {/* Name and program */}
                   <div style={{ flex: 1 }}>
                     <h4 style={{
-                      fontSize: "18px",
+                      fontSize: "20px",
                       fontWeight: "700",
-                      color: "#1f2937",
+                      color: "var(--primary)",
                       margin: "0 0 6px 0"
                     }}>
                       {story.name}
@@ -186,14 +189,15 @@ const BlogScreen = () => {
                     <div style={{
                       display: "flex",
                       alignItems: "center",
-                      gap: "8px"
+                      gap: "10px"
                     }}>
-                      {story.icon}
+                      <div style={{ color: "var(--accent)" }}>{story.icon}</div>
                       <p style={{
-                        fontSize: "15px",
-                        color: "#6B7280",
+                        fontSize: "14px",
+                        color: "var(--text-light)",
                         margin: "0",
-                        fontWeight: "600"
+                        fontWeight: "600",
+                        letterSpacing: "0.5px"
                       }}>
                         {story.program}
                       </p>
@@ -207,8 +211,8 @@ const BlogScreen = () => {
                   bottom: "0",
                   left: "0",
                   right: "0",
-                  height: "4px",
-                  background: "rgba(61, 122, 122, 0.867)"
+                  height: "6px",
+                  background: "var(--accent)"
                 }} />
               </div>
             ))}
@@ -218,63 +222,78 @@ const BlogScreen = () => {
 
       {/* CTA SECTION */}
       <section style={{
-        padding: "80px 20px",
-        background: "linear-gradient(180deg, #f0fdf9 0%, #ffffff 100%)",
-        textAlign: "center"
+        padding: "120px 20px",
+        background: "var(--primary)",
+        textAlign: "center",
+        position: "relative",
+        overflow: "hidden"
       }}>
+        {/* Decorative Elements */}
+        <div style={{
+          position: "absolute",
+          top: "-100px",
+          left: "-100px",
+          width: "400px",
+          height: "400px",
+          background: "rgba(255,255,255,0.03)",
+          borderRadius: "50%"
+        }} />
+
         <div style={{
           maxWidth: "800px",
-          margin: "0 auto"
+          margin: "0 auto",
+          position: "relative",
+          zIndex: 1
         }}>
           <h2 style={{
-            fontSize: "48px",
+            fontSize: "52px",
             fontWeight: "800",
-            background: "rgba(61, 122, 122, 0.867)",
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-            marginBottom: "24px",
-            fontFamily: "'Playfair Display', serif",
-            lineHeight: "1.3"
+            color: "#ffffff",
+            marginBottom: "28px",
+            lineHeight: "1.2"
           }}>
             Ready to Write Your Success Story?
           </h2>
           <p style={{
-            fontSize: "18px",
-            color: "#6B7280",
-            marginBottom: "40px",
-            lineHeight: "1.7",
+            fontSize: "20px",
+            color: "rgba(255,255,255,0.9)",
+            marginBottom: "48px",
+            lineHeight: "1.8",
             maxWidth: "600px",
-            margin: "0 auto 40px"
+            margin: "0 auto 48px",
+            fontWeight: "300"
           }}>
-            Join thousands of women who have transformed their lives through our gentle, 
+            Join thousands of women who have transformed their lives through our gentle,
             science-backed approach to wellness and healing.
           </p>
           <button
             style={{
-              background: "rgba(61, 122, 122, 0.867)",
+              background: "var(--accent)",
               color: "white",
               border: "none",
               borderRadius: "50px",
-              padding: "18px 40px",
-              fontSize: "16px",
+              padding: "22px 60px",
+              fontSize: "18px",
               fontWeight: "700",
               cursor: "pointer",
               transition: "all 0.3s ease",
-              boxShadow: "0 10px 30px rgba(61, 122, 122, 0.3)",
+              boxShadow: "0 15px 35px rgba(0,0,0,0.2)",
               display: "inline-flex",
               alignItems: "center",
-              gap: "10px"
+              gap: "12px"
             }}
             onMouseEnter={(e) => {
-              e.target.style.transform = "translateY(-3px)";
-              e.target.style.boxShadow = "0 15px 50px rgba(61, 122, 122, 0.4)";
+              e.currentTarget.style.transform = "translateY(-3px)";
+              e.currentTarget.style.background = "var(--accent-dark)";
+              e.currentTarget.style.boxShadow = "0 20px 50px rgba(0,0,0,0.3)";
             }}
             onMouseLeave={(e) => {
-              e.target.style.transform = "translateY(0)";
-              e.target.style.boxShadow = "0 10px 30px rgba(61, 122, 122, 0.3)";
+              e.currentTarget.style.transform = "translateY(0)";
+              e.currentTarget.style.background = "var(--accent)";
+              e.currentTarget.style.boxShadow = "0 15px 35px rgba(0,0,0,0.2)";
             }}
           >
-            <Sparkles size={18} />
+            <Sparkles size={20} />
             Explore Our Programs
           </button>
         </div>

@@ -16,7 +16,7 @@ const Footer = () => {
   return (
     <footer
       style={{
-        background: "#002a2add",
+        background: "var(--primary)",
         color: "#ffffff",
         padding: "80px 20px 30px",
         marginTop: "auto",
@@ -33,20 +33,7 @@ const Footer = () => {
           width: "300px",
           height: "300px",
           background:
-            "radial-gradient(circle, rgba(236,72,153,0.3) 0%, transparent 70%)",
-          borderRadius: "50%",
-          filter: "blur(60px)",
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          bottom: "-50px",
-          left: "-50px",
-          width: "250px",
-          height: "250px",
-          background:
-            "radial-gradient(circle, rgba(16,185,129,0.3) 0%, transparent 70%)",
+            "radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%)",
           borderRadius: "50%",
           filter: "blur(60px)",
         }}
@@ -99,7 +86,6 @@ const Footer = () => {
                 style={{
                   fontSize: "28px",
                   fontWeight: "800",
-                  fontFamily: "'Playfair Display', serif",
                 }}
               >
                 YogaSahasra
@@ -112,6 +98,7 @@ const Footer = () => {
                 lineHeight: "1.8",
                 marginBottom: "24px",
                 fontSize: "15px",
+                fontWeight: "300"
               }}
             >
               Embark on your wellness journey with yoga programs and holistic
@@ -133,6 +120,8 @@ const Footer = () => {
                     justifyContent: "center",
                     transition: "all 0.3s",
                   }}
+                  onMouseEnter={(e) => e.currentTarget.style.background = "rgba(255,255,255,0.25)"}
+                  onMouseLeave={(e) => e.currentTarget.style.background = "rgba(255,255,255,0.15)"}
                 >
                   <Icon size={20} color="#fff" />
                 </a>
@@ -147,7 +136,7 @@ const Footer = () => {
                 fontSize: "20px",
                 fontWeight: "700",
                 marginBottom: "24px",
-                fontFamily: "'Playfair Display', serif",
+                color: "#fff"
               }}
             >
               Quick Links
@@ -166,7 +155,11 @@ const Footer = () => {
                   color: "rgba(255,255,255,0.85)",
                   marginBottom: "14px",
                   textDecoration: "none",
+                  fontSize: "15px",
+                  transition: "color 0.2s"
                 }}
+                onMouseEnter={(e) => e.target.style.color = "#fff"}
+                onMouseLeave={(e) => e.target.style.color = "rgba(255,255,255,0.85)"}
               >
                 {link.name}
               </Link>
@@ -180,7 +173,7 @@ const Footer = () => {
                 fontSize: "20px",
                 fontWeight: "700",
                 marginBottom: "24px",
-                fontFamily: "'Playfair Display', serif",
+                color: "#fff"
               }}
             >
               Our Programs
@@ -197,6 +190,7 @@ const Footer = () => {
                   color: "rgba(255,255,255,0.85)",
                   marginBottom: "14px",
                   fontSize: "15px",
+                  fontWeight: "400"
                 }}
               >
                 {program}
@@ -211,7 +205,7 @@ const Footer = () => {
                 fontSize: "20px",
                 fontWeight: "700",
                 marginBottom: "24px",
-                fontFamily: "'Playfair Display', serif",
+                color: "#fff"
               }}
             >
               Get In Touch
@@ -232,7 +226,7 @@ const Footer = () => {
                 }}
               >
                 <item.icon size={18} color="#fff" />
-                <span style={{ fontSize: "14px" }}>{item.text}</span>
+                <span style={{ fontSize: "14px", color: "rgba(255,255,255,0.9)" }}>{item.text}</span>
               </div>
             ))}
           </div>
@@ -242,16 +236,17 @@ const Footer = () => {
         <div
           style={{
             paddingTop: "40px",
-            borderTop: "1px solid rgba(255,255,255,0.2)",
+            borderTop: "1px solid rgba(255,255,255,0.1)",
             display: "flex",
             justifyContent: "space-between",
             flexWrap: "wrap",
             gap: "20px",
             fontSize: "14px",
+            color: "rgba(255,255,255,0.7)"
           }}
         >
           <div>
-            Made with <Heart size={14} fill="rgba(61, 122, 122, 0.867)" /> by YogaSahasra ©{" "}
+            Made with <Heart size={14} fill="var(--accent)" style={{ color: "var(--accent)" }} /> by YogaSahasra ©{" "}
             {new Date().getFullYear()}
           </div>
 

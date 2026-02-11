@@ -3,6 +3,7 @@ import { createUserWithEmailAndPassword } from 'firebase/auth';
 import { doc, setDoc } from 'firebase/firestore';
 import { auth, db } from '../config/firebaseCongfig';
 import { Link, useNavigate } from 'react-router-dom';
+import { Sparkles, Mail, Lock, UserPlus } from 'lucide-react';
 
 const SignupScreen = () => {
   const [formData, setFormData] = useState({
@@ -55,245 +56,262 @@ const SignupScreen = () => {
   return (
     <div style={{
       minHeight: '100vh',
-      background: 'linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #bae6fd 100%)',
+      background: '#ffffff',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      padding: '3rem 1rem',
-      fontFamily: "'Inter', 'Segoe UI', 'Roboto', sans-serif"
+      padding: '140px 20px 80px',
     }}>
       <div style={{
-        maxWidth: '28rem',
+        maxWidth: '480px',
         width: '100%',
-        backgroundColor: 'rgba(255, 255, 255, 0.95)',
-        borderRadius: '1rem',
-        boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
-        padding: '2.5rem',
-        backdropFilter: 'blur(10px)',
-        border: '1px solid rgba(255, 255, 255, 0.2)'
+        backgroundColor: '#ffffff',
+        borderRadius: '32px',
+        boxShadow: '0 20px 60px rgba(0, 0, 0, 0.05)',
+        padding: '60px',
+        border: '1px solid rgba(0, 0, 0, 0.02)',
       }}>
-        <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
+        <div style={{ textAlign: 'center', marginBottom: '48px' }}>
           <div style={{
-            width: '4rem',
-            height: '4rem',
-            background: 'linear-gradient(135deg, #10b981, #059669)',
-            borderRadius: '50%',
+            width: '72px',
+            height: '72px',
+            background: 'rgba(61, 122, 122, 0.05)',
+            borderRadius: '24px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            margin: '0 auto 1rem',
-            boxShadow: '0 10px 15px -3px rgba(16, 185, 129, 0.3)'
+            margin: '0 auto 24px',
           }}>
-            <span style={{ fontSize: '1.5rem', color: 'white' }}>🧘‍♀️</span>
+            <Sparkles size={32} color="var(--primary)" />
           </div>
           <h2 style={{
-            margin: '0 0 0.5rem 0',
-            fontSize: '1.875rem',
-            fontWeight: '700',
-            color: '#065f46',
-            fontFamily: "'Playfair Display', serif"
+            margin: '0 0 12px 0',
+            fontSize: '36px',
+            fontWeight: '800',
+            color: 'var(--primary)',
           }}>
             Begin Your Journey
           </h2>
           <p style={{
             margin: '0',
-            fontSize: '0.875rem',
-            color: '#6b7280',
-            lineHeight: '1.5'
+            fontSize: '16px',
+            color: 'var(--text-light)',
+            fontWeight: '300'
           }}>
             Join our yoga community and discover inner peace
           </p>
         </div>
-        <form style={{ marginTop: '2rem' }} onSubmit={handleSubmit}>
+
+        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
           {error && (
             <div style={{
-              backgroundColor: '#fef2f2',
-              border: '1px solid #fecaca',
+              backgroundColor: '#fff4f4',
+              border: '1px solid rgba(220, 38, 38, 0.1)',
               color: '#dc2626',
-              padding: '1rem',
-              borderRadius: '0.5rem',
-              marginBottom: '1.5rem',
-              fontSize: '0.875rem',
-              textAlign: 'center'
+              padding: '16px',
+              borderRadius: '16px',
+              fontSize: '14px',
+              textAlign: 'center',
+              fontWeight: '500'
             }}>
               {error}
             </div>
           )}
 
-          <div style={{ marginBottom: '1.25rem' }}>
-            <label htmlFor="email" style={{
+          <div>
+            <label style={{
               display: 'block',
-              fontSize: '0.875rem',
-              fontWeight: '600',
-              color: '#374151',
-              marginBottom: '0.5rem'
+              fontSize: '14px',
+              fontWeight: '700',
+              color: 'var(--text-dark)',
+              marginBottom: '10px',
+              letterSpacing: '0.5px'
             }}>
-              Email address
+              EMAIL ADDRESS
             </label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              autoComplete="email"
-              required
-              value={formData.email}
-              onChange={handleChange}
-              style={{
-                display: 'block',
-                width: '100%',
-                padding: '0.75rem 1rem',
-                border: '2px solid #e5e7eb',
-                borderRadius: '0.5rem',
-                fontSize: '0.875rem',
-                color: '#374151',
-                backgroundColor: '#ffffff',
-                outline: 'none',
-                transition: 'all 0.2s ease',
-                boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.1)'
-              }}
-              onFocus={(e) => {
-                e.target.style.borderColor = '#10b981';
-                e.target.style.boxShadow = '0 0 0 3px rgba(16, 185, 129, 0.1)';
-              }}
-              onBlur={(e) => {
-                e.target.style.borderColor = '#e5e7eb';
-                e.target.style.boxShadow = '0 1px 3px 0 rgba(0, 0, 0, 0.1)';
-              }}
-            />
+            <div style={{ position: 'relative' }}>
+              <Mail size={18} color="var(--text-light)" style={{ position: 'absolute', left: '20px', top: '50%', transform: 'translateY(-50%)', opacity: 0.5 }} />
+              <input
+                name="email"
+                type="email"
+                placeholder="you@example.com"
+                required
+                value={formData.email}
+                onChange={handleChange}
+                style={{
+                  width: '100%',
+                  padding: '18px 20px 18px 52px',
+                  border: '1.5px solid #f0f0f5',
+                  borderRadius: '16px',
+                  fontSize: '15px',
+                  color: 'var(--text-dark)',
+                  outline: 'none',
+                  transition: 'all 0.3s ease',
+                  background: '#fafafc'
+                }}
+                onFocus={(e) => {
+                  e.target.style.borderColor = 'var(--primary)';
+                  e.target.style.background = '#fff';
+                  e.target.style.boxShadow = '0 0 0 4px rgba(61, 122, 122, 0.05)';
+                }}
+                onBlur={(e) => {
+                  e.target.style.borderColor = '#f0f0f5';
+                  e.target.style.background = '#fafafc';
+                  e.target.style.boxShadow = 'none';
+                }}
+              />
+            </div>
           </div>
 
-          <div style={{ marginBottom: '1.25rem' }}>
-            <label htmlFor="password" style={{
+          <div>
+            <label style={{
               display: 'block',
-              fontSize: '0.875rem',
-              fontWeight: '600',
-              color: '#374151',
-              marginBottom: '0.5rem'
+              fontSize: '14px',
+              fontWeight: '700',
+              color: 'var(--text-dark)',
+              marginBottom: '10px',
+              letterSpacing: '0.5px'
             }}>
-              Password
+              PASSWORD
             </label>
-            <input
-              id="password"
-              name="password"
-              type="password"
-              required
-              value={formData.password}
-              onChange={handleChange}
-              style={{
-                display: 'block',
-                width: '100%',
-                padding: '0.75rem 1rem',
-                border: '2px solid #e5e7eb',
-                borderRadius: '0.5rem',
-                fontSize: '0.875rem',
-                color: '#374151',
-                backgroundColor: '#ffffff',
-                outline: 'none',
-                transition: 'all 0.2s ease',
-                boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.1)'
-              }}
-              onFocus={(e) => {
-                e.target.style.borderColor = '#10b981';
-                e.target.style.boxShadow = '0 0 0 3px rgba(16, 185, 129, 0.1)';
-              }}
-              onBlur={(e) => {
-                e.target.style.borderColor = '#e5e7eb';
-                e.target.style.boxShadow = '0 1px 3px 0 rgba(0, 0, 0, 0.1)';
-              }}
-            />
+            <div style={{ position: 'relative' }}>
+              <Lock size={18} color="var(--text-light)" style={{ position: 'absolute', left: '20px', top: '50%', transform: 'translateY(-50%)', opacity: 0.5 }} />
+              <input
+                name="password"
+                type="password"
+                placeholder="••••••••"
+                required
+                value={formData.password}
+                onChange={handleChange}
+                style={{
+                  width: '100%',
+                  padding: '18px 20px 18px 52px',
+                  border: '1.5px solid #f0f0f5',
+                  borderRadius: '16px',
+                  fontSize: '15px',
+                  color: 'var(--text-dark)',
+                  outline: 'none',
+                  transition: 'all 0.3s ease',
+                  background: '#fafafc'
+                }}
+                onFocus={(e) => {
+                  e.target.style.borderColor = 'var(--primary)';
+                  e.target.style.background = '#fff';
+                  e.target.style.boxShadow = '0 0 0 4px rgba(61, 122, 122, 0.05)';
+                }}
+                onBlur={(e) => {
+                  e.target.style.borderColor = '#f0f0f5';
+                  e.target.style.background = '#fafafc';
+                  e.target.style.boxShadow = 'none';
+                }}
+              />
+            </div>
           </div>
 
-          <div style={{ marginBottom: '2rem' }}>
-            <label htmlFor="confirmPassword" style={{
+          <div>
+            <label style={{
               display: 'block',
-              fontSize: '0.875rem',
-              fontWeight: '600',
-              color: '#374151',
-              marginBottom: '0.5rem'
+              fontSize: '14px',
+              fontWeight: '700',
+              color: 'var(--text-dark)',
+              marginBottom: '10px',
+              letterSpacing: '0.5px'
             }}>
-              Confirm Password
+              CONFIRM PASSWORD
             </label>
-            <input
-              id="confirmPassword"
-              name="confirmPassword"
-              type="password"
-              required
-              value={formData.confirmPassword}
-              onChange={handleChange}
-              style={{
-                display: 'block',
-                width: '100%',
-                padding: '0.75rem 1rem',
-                border: '2px solid #e5e7eb',
-                borderRadius: '0.5rem',
-                fontSize: '0.875rem',
-                color: '#374151',
-                backgroundColor: '#ffffff',
-                outline: 'none',
-                transition: 'all 0.2s ease',
-                boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.1)'
-              }}
-              onFocus={(e) => {
-                e.target.style.borderColor = '#10b981';
-                e.target.style.boxShadow = '0 0 0 3px rgba(16, 185, 129, 0.1)';
-              }}
-              onBlur={(e) => {
-                e.target.style.borderColor = '#e5e7eb';
-                e.target.style.boxShadow = '0 1px 3px 0 rgba(0, 0, 0, 0.1)';
-              }}
-            />
+            <div style={{ position: 'relative' }}>
+              <Lock size={18} color="var(--text-light)" style={{ position: 'absolute', left: '20px', top: '50%', transform: 'translateY(-50%)', opacity: 0.5 }} />
+              <input
+                name="confirmPassword"
+                type="password"
+                placeholder="••••••••"
+                required
+                value={formData.confirmPassword}
+                onChange={handleChange}
+                style={{
+                  width: '100%',
+                  padding: '18px 20px 18px 52px',
+                  border: '1.5px solid #f0f0f5',
+                  borderRadius: '16px',
+                  fontSize: '15px',
+                  color: 'var(--text-dark)',
+                  outline: 'none',
+                  transition: 'all 0.3s ease',
+                  background: '#fafafc'
+                }}
+                onFocus={(e) => {
+                  e.target.style.borderColor = 'var(--primary)';
+                  e.target.style.background = '#fff';
+                  e.target.style.boxShadow = '0 0 0 4px rgba(61, 122, 122, 0.05)';
+                }}
+                onBlur={(e) => {
+                  e.target.style.borderColor = '#f0f0f5';
+                  e.target.style.background = '#fafafc';
+                  e.target.style.boxShadow = 'none';
+                }}
+              />
+            </div>
           </div>
 
-          <div style={{ marginBottom: '1.5rem' }}>
-            <button
-              type="submit"
-              disabled={loading}
-              style={{
-                width: '100%',
-                padding: '0.75rem 1.5rem',
-                background: loading ? '#9ca3af' : 'linear-gradient(135deg, #10b981, #059669)',
-                color: '#ffffff',
-                border: 'none',
-                borderRadius: '0.5rem',
-                fontSize: '0.875rem',
-                fontWeight: '600',
-                cursor: loading ? 'not-allowed' : 'pointer',
-                outline: 'none',
-                transition: 'all 0.2s ease',
-                boxShadow: loading ? 'none' : '0 4px 14px 0 rgba(16, 185, 129, 0.3)',
-                transform: 'translateY(0)'
-              }}
-              onMouseEnter={(e) => {
-                if (!loading) {
-                  e.target.style.transform = 'translateY(-1px)';
-                  e.target.style.boxShadow = '0 6px 20px 0 rgba(16, 185, 129, 0.4)';
-                }
-              }}
-              onMouseLeave={(e) => {
-                if (!loading) {
-                  e.target.style.transform = 'translateY(0)';
-                  e.target.style.boxShadow = '0 4px 14px 0 rgba(16, 185, 129, 0.3)';
-                }
-              }}
-            >
-              {loading ? 'Creating Account...' : '🌱 Begin Your Journey'}
-            </button>
-          </div>
+          <button
+            type="submit"
+            disabled={loading}
+            style={{
+              width: '100%',
+              padding: '20px',
+              background: loading ? '#e5e7eb' : 'var(--accent)',
+              color: '#ffffff',
+              border: 'none',
+              borderRadius: '50px',
+              fontSize: '17px',
+              fontWeight: '700',
+              cursor: loading ? 'not-allowed' : 'pointer',
+              transition: 'all 0.3s ease',
+              boxShadow: loading ? 'none' : '0 10px 30px rgba(0, 0, 0, 0.15)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '12px',
+              marginTop: '12px'
+            }}
+            onMouseEnter={(e) => {
+              if (!loading) {
+                e.currentTarget.style.transform = 'translateY(-2px)';
+                e.currentTarget.style.background = 'var(--accent-dark)';
+                e.currentTarget.style.boxShadow = '0 15px 40px rgba(0, 0, 0, 0.25)';
+              }
+            }}
+            onMouseLeave={(e) => {
+              if (!loading) {
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.background = 'var(--accent)';
+                e.currentTarget.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.15)';
+              }
+            }}
+          >
+            {loading ? 'Creating Account...' : (
+              <>
+                <UserPlus size={20} />
+                Begin Your Journey
+              </>
+            )}
+          </button>
 
-          <div style={{ textAlign: 'center' }}>
+          <div style={{ textAlign: 'center', marginTop: '12px' }}>
             <span style={{
-              fontSize: '0.875rem',
-              color: '#6b7280'
+              fontSize: '15px',
+              color: 'var(--text-light)',
+              fontWeight: '300'
             }}>
               Already part of our community?{' '}
               <Link to="/login" style={{
-                fontWeight: '600',
-                color: '#10b981',
+                fontWeight: '700',
+                color: 'var(--primary)',
                 textDecoration: 'none',
-                transition: 'color 0.2s ease'
+                transition: 'all 0.2s ease',
               }}
-              onMouseEnter={(e) => e.target.style.color = '#059669'}
-              onMouseLeave={(e) => e.target.style.color = '#10b981'}
+                onMouseEnter={(e) => e.target.style.color = 'var(--primary-dark)'}
+                onMouseLeave={(e) => e.target.style.color = 'var(--primary)'}
               >
                 Sign in
               </Link>

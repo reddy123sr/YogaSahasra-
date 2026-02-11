@@ -25,10 +25,10 @@ const Logo = () => (
     <span
       style={{
         fontSize: "24px",
-        color:"rgba(61, 122, 122, 0.867)",
+        color: "rgba(61, 122, 122, 0.867)",
         fontWeight: 800,
         //background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-        
+
         fontFamily: "'Playfair Display', serif",
       }}
     >
@@ -186,7 +186,7 @@ const Header = () => {
                 to={link.to}
                 style={{
                   fontSize: "15px",
-                  fontWeight: 600,
+                  fontWeight: 500,
                   color: "#374151",
                   textDecoration: "none",
                 }}
@@ -203,14 +203,15 @@ const Header = () => {
                     display: "flex",
                     alignItems: "center",
                     gap: "8px",
-                    padding: "10px 18px",
+                    padding: "10px 22px",
                     borderRadius: "999px",
-                    background:
-                      "rgba(61, 122, 122, 0.867)",
+                    background: "var(--primary)",
                     border: "none",
                     color: "#fff",
                     cursor: "pointer",
                     fontWeight: 600,
+                    fontSize: "14px",
+                    boxShadow: "0 4px 12px rgba(61, 122, 122, 0.2)"
                   }}
                 >
                   <User size={16} />
@@ -222,23 +223,24 @@ const Header = () => {
                   <div
                     style={{
                       position: "absolute",
-                      top: "110%",
+                      top: "116%",
                       right: 0,
                       width: "220px",
                       background: "#fff",
                       borderRadius: "16px",
-                      boxShadow: "0 20px 50px rgba(0,0,0,0.15)",
+                      boxShadow: "0 20px 50px rgba(0,0,0,0.1)",
                       overflow: "hidden",
+                      border: "1px solid rgba(0,0,0,0.05)"
                     }}
                   >
-                    <div style={{ padding: "14px 18px", fontSize: "13px" }}>
+                    <div style={{ padding: "16px 20px", fontSize: "13px", color: "#6b7280", borderBottom: "1px solid #f3f4f6" }}>
                       {userProfile?.email || user.email}
                     </div>
                     <button
                       onClick={handleLogout}
                       style={{
                         width: "100%",
-                        padding: "14px 18px",
+                        padding: "14px 20px",
                         background: "none",
                         border: "none",
                         cursor: "pointer",
@@ -247,7 +249,11 @@ const Header = () => {
                         alignItems: "center",
                         gap: "10px",
                         fontWeight: 600,
+                        fontSize: "14px",
+                        transition: "background 0.2s"
                       }}
+                      onMouseEnter={(e) => e.target.style.background = "#fef2f2"}
+                      onMouseLeave={(e) => e.target.style.background = "none"}
                     >
                       <LogOut size={16} />
                       Logout
@@ -258,30 +264,30 @@ const Header = () => {
             )}
 
             {!user && (
-              <div style={{ display: "flex", gap: "12px", alignItems: "center" }}>
+              <div style={{ display: "flex", gap: "16px", alignItems: "center" }}>
                 <button
                   onClick={openLoginModal}
                   style={{
                     padding: "10px 24px",
                     borderRadius: "999px",
                     background: "transparent",
-                    border: "2px solid rgba(61, 122, 122, 0.867)",
-                    color:"rgba(61, 122, 122, 0.867)",
+                    border: "2px solid var(--primary)",
+                    color: "var(--primary)",
                     cursor: "pointer",
                     fontWeight: 600,
                     fontSize: "14px",
-                    transition: "all 0.2s ease",
+                    transition: "all 0.3s ease",
                   }}
                   onMouseEnter={(e) => {
-                    e.target.style.background = "rgba(61, 122, 122, 0.867)";
+                    e.target.style.background = "var(--primary)";
                     e.target.style.color = "#fff";
                   }}
                   onMouseLeave={(e) => {
                     e.target.style.background = "transparent";
-                    e.target.style.color = "rgba(61, 122, 122, 0.867)";
+                    e.target.style.color = "var(--primary)";
                   }}
                 >
-                  <LogIn size={16} style={{ display: "inline", marginRight: "6px", verticalAlign: "middle"}} />
+                  <LogIn size={16} style={{ display: "inline", marginRight: "6px", verticalAlign: "middle" }} />
                   Login
                 </button>
                 <button
@@ -289,12 +295,22 @@ const Header = () => {
                   style={{
                     padding: "10px 24px",
                     borderRadius: "999px",
-                    background: "rgba(61, 122, 122, 0.867)",
+                    background: "var(--accent)",
                     border: "none",
                     color: "#fff",
                     cursor: "pointer",
                     fontWeight: 600,
                     fontSize: "14px",
+                    boxShadow: "0 4px 12px rgba(234, 179, 8, 0.2)",
+                    transition: "all 0.3s ease"
+                  }}
+                  onMouseEnter={(e) => {
+                    e.target.style.background = "var(--accent-dark)";
+                    e.target.style.transform = "translateY(-1px)";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.target.style.background = "var(--accent)";
+                    e.target.style.transform = "translateY(0)";
                   }}
                 >
                   <UserPlus size={16} style={{ display: "inline", marginRight: "6px", verticalAlign: "middle" }} />
@@ -377,133 +393,165 @@ const Header = () => {
           style={{
             position: "fixed",
             inset: 0,
-            background: "rgba(0,0,0,0.5)",
+            background: "rgba(0,0,0,0.4)",
             zIndex: 3000,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
             padding: "20px",
+            backdropFilter: "blur(4px)"
           }}
         >
           <div
             onClick={(e) => e.stopPropagation()}
             style={{
-              maxWidth: "28rem",
+              maxWidth: "460px",
               width: "100%",
-              backgroundColor: "rgba(255, 255, 255, 0.95)",
-              borderRadius: "1rem",
-              boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.1)",
-              padding: "2.5rem",
-              backdropFilter: "blur(10px)",
-              border: "1px solid rgba(255, 255, 255, 0.2)",
+              backgroundColor: "#ffffff",
+              borderRadius: "32px",
+              boxShadow: "0 25px 70px rgba(0, 0, 0, 0.15)",
+              padding: "50px",
+              border: "1px solid rgba(0, 0, 0, 0.05)",
             }}
           >
-            <div style={{ textAlign: "center", marginBottom: "2rem" }}>
+            <div style={{ textAlign: "center", marginBottom: "40px" }}>
               <div
                 style={{
-                  width: "4rem",
-                  height: "4rem",
-                  background: "linear-gradient(135deg, rgb(61, 122, 122) 0%, rgba(61, 122, 122, 0.867) 100%)",
-                  borderRadius: "50%",
+                  width: "64px",
+                  height: "64px",
+                  background: "rgba(61, 122, 122, 0.05)",
+                  borderRadius: "20px",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  margin: "0 auto 1rem",
-                  boxShadow: "0 10px 15px -3px rgba(102, 126, 234, 0.3)",
+                  margin: "0 auto 24px",
                 }}
               >
-                <LogIn size={24} color="#fff" />
+                <LogIn size={28} color="var(--primary)" />
               </div>
               <h2
                 style={{
-                  margin: "0 0 0.5rem 0",
-                  fontSize: "1.875rem",
-                  fontWeight: "700",
-                  color: "#1f2937",
-                  fontFamily: "'Playfair Display', serif",
+                  margin: "0 0 12px 0",
+                  fontSize: "32px",
+                  fontWeight: "800",
+                  color: "var(--primary)",
                 }}
               >
                 Welcome Back
               </h2>
-              <p style={{ margin: "0", fontSize: "0.875rem", color: "#6b7280" }}>
+              <p style={{ margin: "0", fontSize: "16px", color: "var(--text-light)", fontWeight: "300" }}>
                 Continue your wellness journey with us
               </p>
             </div>
 
-            <form onSubmit={handleLogin}>
+            <form onSubmit={handleLogin} style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
               {loginError && (
                 <div
                   style={{
-                    backgroundColor: "#fef2f2",
-                    border: "1px solid #fecaca",
+                    backgroundColor: "#fff4f4",
+                    border: "1px solid rgba(220, 38, 38, 0.1)",
                     color: "#dc2626",
-                    padding: "1rem",
-                    borderRadius: "0.5rem",
-                    marginBottom: "1.5rem",
-                    fontSize: "0.875rem",
+                    padding: "16px",
+                    borderRadius: "16px",
+                    fontSize: "14px",
                     textAlign: "center",
+                    fontWeight: "500"
                   }}
                 >
                   {loginError}
                 </div>
               )}
 
-              <div style={{ marginBottom: "1.25rem" }}>
+              <div>
                 <label
                   style={{
                     display: "block",
-                    fontSize: "0.875rem",
-                    fontWeight: "600",
-                    color: "#374151",
-                    marginBottom: "0.5rem",
+                    fontSize: "14px",
+                    fontWeight: "700",
+                    color: "var(--text-dark)",
+                    marginBottom: "10px",
+                    letterSpacing: "0.5px"
                   }}
                 >
-                  Email address
+                  EMAIL ADDRESS
                 </label>
-                <input
-                  type="email"
-                  required
-                  value={loginData.email}
-                  onChange={(e) => setLoginData({ ...loginData, email: e.target.value })}
-                  style={{
-                    display: "block",
-                    width: "100%",
-                    padding: "0.75rem 1rem",
-                    border: "2px solid #e5e7eb",
-                    borderRadius: "0.5rem",
-                    fontSize: "0.875rem",
-                    outline: "none",
-                  }}
-                />
+                <div style={{ position: 'relative' }}>
+                  <Mail size={18} color="var(--text-light)" style={{ position: 'absolute', left: '18px', top: '50%', transform: 'translateY(-50%)', opacity: 0.5 }} />
+                  <input
+                    type="email"
+                    required
+                    placeholder="you@example.com"
+                    value={loginData.email}
+                    onChange={(e) => setLoginData({ ...loginData, email: e.target.value })}
+                    style={{
+                      display: "block",
+                      width: "100%",
+                      padding: "16px 20px 16px 50px",
+                      border: "1.5px solid #f0f0f5",
+                      borderRadius: "14px",
+                      fontSize: "15px",
+                      outline: "none",
+                      background: "#fafafc",
+                      transition: "all 0.3s ease"
+                    }}
+                    onFocus={(e) => {
+                      e.target.style.borderColor = 'var(--primary)';
+                      e.target.style.background = '#fff';
+                      e.target.style.boxShadow = '0 0 0 4px rgba(61, 122, 122, 0.05)';
+                    }}
+                    onBlur={(e) => {
+                      e.target.style.borderColor = '#f0f0f5';
+                      e.target.style.background = '#fafafc';
+                      e.target.style.boxShadow = 'none';
+                    }}
+                  />
+                </div>
               </div>
 
-              <div style={{ marginBottom: "2rem" }}>
+              <div>
                 <label
                   style={{
                     display: "block",
-                    fontSize: "0.875rem",
-                    fontWeight: "600",
-                    color: "#374151",
-                    marginBottom: "0.5rem",
+                    fontSize: "14px",
+                    fontWeight: "700",
+                    color: "var(--text-dark)",
+                    marginBottom: "10px",
+                    letterSpacing: "0.5px"
                   }}
                 >
-                  Password
+                  PASSWORD
                 </label>
-                <input
-                  type="password"
-                  required
-                  value={loginData.password}
-                  onChange={(e) => setLoginData({ ...loginData, password: e.target.value })}
-                  style={{
-                    display: "block",
-                    width: "100%",
-                    padding: "0.75rem 1rem",
-                    border: "2px solid #e5e7eb",
-                    borderRadius: "0.5rem",
-                    fontSize: "0.875rem",
-                    outline: "none",
-                  }}
-                />
+                <div style={{ position: 'relative' }}>
+                  <Lock size={18} color="var(--text-light)" style={{ position: 'absolute', left: '18px', top: '50%', transform: 'translateY(-50%)', opacity: 0.5 }} />
+                  <input
+                    type="password"
+                    required
+                    placeholder="••••••••"
+                    value={loginData.password}
+                    onChange={(e) => setLoginData({ ...loginData, password: e.target.value })}
+                    style={{
+                      display: "block",
+                      width: "100%",
+                      padding: "16px 20px 16px 50px",
+                      border: "1.5px solid #f0f0f5",
+                      borderRadius: "14px",
+                      fontSize: "15px",
+                      outline: "none",
+                      background: "#fafafc",
+                      transition: "all 0.3s ease"
+                    }}
+                    onFocus={(e) => {
+                      e.target.style.borderColor = 'var(--primary)';
+                      e.target.style.background = '#fff';
+                      e.target.style.boxShadow = '0 0 0 4px rgba(61, 122, 122, 0.05)';
+                    }}
+                    onBlur={(e) => {
+                      e.target.style.borderColor = '#f0f0f5';
+                      e.target.style.background = '#fafafc';
+                      e.target.style.boxShadow = 'none';
+                    }}
+                  />
+                </div>
               </div>
 
               <button
@@ -511,21 +559,37 @@ const Header = () => {
                 disabled={loginLoading}
                 style={{
                   width: "100%",
-                  padding: "0.875rem",
-                  //background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+                  padding: "18px",
+                  background: loginLoading ? "#e5e7eb" : "var(--primary)",
                   color: "#fff",
                   border: "none",
-                  borderRadius: "0.5rem",
-                  fontWeight: "600",
-                  fontSize: "0.9375rem",
+                  borderRadius: "50px",
+                  fontWeight: "700",
+                  fontSize: "16px",
                   cursor: loginLoading ? "not-allowed" : "pointer",
-                  opacity: loginLoading ? 0.6 : 1,
+                  transition: "all 0.3s ease",
+                  boxShadow: loginLoading ? "none" : "0 10px 25px rgba(61, 122, 122, 0.15)",
+                  marginTop: "10px"
+                }}
+                onMouseEnter={(e) => {
+                  if (!loginLoading) {
+                    e.currentTarget.style.transform = 'translateY(-2px)';
+                    e.currentTarget.style.background = 'var(--primary-dark)';
+                    e.currentTarget.style.boxShadow = '0 15px 35px rgba(61, 122, 122, 0.25)';
+                  }
+                }}
+                onMouseLeave={(e) => {
+                  if (!loginLoading) {
+                    e.currentTarget.style.transform = 'translateY(0)';
+                    e.currentTarget.style.background = 'var(--primary)';
+                    e.currentTarget.style.boxShadow = '0 10px 25px rgba(61, 122, 122, 0.15)';
+                  }
                 }}
               >
                 {loginLoading ? "Logging in..." : "Login"}
               </button>
 
-              <p style={{ marginTop: "1.5rem", textAlign: "center", fontSize: "0.875rem", color: "#6b7280" }}>
+              <p style={{ marginTop: "12px", textAlign: "center", fontSize: "15px", color: "var(--text-light)", fontWeight: "300" }}>
                 Don't have an account?{" "}
                 <button
                   type="button"
@@ -533,11 +597,13 @@ const Header = () => {
                   style={{
                     background: "none",
                     border: "none",
-                    color: "rgb(61, 122, 122)",
-                    fontWeight: "600",
+                    color: "var(--accent)",
+                    fontWeight: "700",
                     cursor: "pointer",
-                    textDecoration: "underline",
+                    textDecoration: "none",
                   }}
+                  onMouseEnter={(e) => e.target.style.color = 'var(--accent-dark)'}
+                  onMouseLeave={(e) => e.target.style.color = 'var(--accent)'}
                 >
                   Sign up
                 </button>
@@ -554,162 +620,211 @@ const Header = () => {
           style={{
             position: "fixed",
             inset: 0,
-            background: "rgba(0,0,0,0.5)",
+            background: "rgba(0,0,0,0.4)",
             zIndex: 3000,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
             padding: "20px",
+            backdropFilter: "blur(4px)"
           }}
         >
           <div
             onClick={(e) => e.stopPropagation()}
             style={{
-              maxWidth: "28rem",
+              maxWidth: "460px",
               width: "100%",
-              backgroundColor: "rgba(255, 255, 255, 0.95)",
-              borderRadius: "1rem",
-              boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.1)",
-              padding: "2.5rem",
-              backdropFilter: "blur(10px)",
-              border: "1px solid rgba(255, 255, 255, 0.2)",
+              backgroundColor: "#ffffff",
+              borderRadius: "32px",
+              boxShadow: "0 25px 70px rgba(0, 0, 0, 0.15)",
+              padding: "50px",
+              border: "1px solid rgba(0, 0, 0, 0.05)",
             }}
           >
-            <div style={{ textAlign: "center", marginBottom: "2rem" }}>
+            <div style={{ textAlign: "center", marginBottom: "40px" }}>
               <div
                 style={{
-                  width: "4rem",
-                  height: "4rem",
-                  background: "linear-gradient(135deg, rgb(61, 122, 122) 0%, rgba(61, 122, 122, 0.867) 100%)",
-                  borderRadius: "50%",
+                  width: "64px",
+                  height: "64px",
+                  background: "rgba(61, 122, 122, 0.05)",
+                  borderRadius: "20px",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  margin: "0 auto 1rem",
-                  boxShadow: "0 10px 15px -3px rgba(102, 126, 234, 0.3)",
+                  margin: "0 auto 24px",
                 }}
               >
-                <UserPlus size={24} color="#fff" />
+                <UserPlus size={28} color="var(--primary)" />
               </div>
               <h2
                 style={{
-                  margin: "0 0 0.5rem 0",
-                  fontSize: "1.875rem",
-                  fontWeight: "700",
-                  color: "#1f2937",
-                  fontFamily: "'Playfair Display', serif",
+                  margin: "0 0 12px 0",
+                  fontSize: "32px",
+                  fontWeight: "800",
+                  color: "var(--primary)",
                 }}
               >
                 Begin Your Journey
               </h2>
-              <p style={{ margin: "0", fontSize: "0.875rem", color: "#6b7280" }}>
+              <p style={{ margin: "0", fontSize: "16px", color: "var(--text-light)", fontWeight: "300" }}>
                 Join our yoga community and discover inner peace
               </p>
             </div>
 
-            <form onSubmit={handleSignup}>
+            <form onSubmit={handleSignup} style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
               {signupError && (
                 <div
                   style={{
-                    backgroundColor: "#fef2f2",
-                    border: "1px solid #fecaca",
+                    backgroundColor: "#fff4f4",
+                    border: "1px solid rgba(220, 38, 38, 0.1)",
                     color: "#dc2626",
-                    padding: "1rem",
-                    borderRadius: "0.5rem",
-                    marginBottom: "1.5rem",
-                    fontSize: "0.875rem",
+                    padding: "16px",
+                    borderRadius: "16px",
+                    fontSize: "14px",
                     textAlign: "center",
+                    fontWeight: "500"
                   }}
                 >
                   {signupError}
                 </div>
               )}
 
-              <div style={{ marginBottom: "1.25rem" }}>
+              <div>
                 <label
                   style={{
                     display: "block",
-                    fontSize: "0.875rem",
-                    fontWeight: "600",
-                    color: "#374151",
-                    marginBottom: "0.5rem",
+                    fontSize: "14px",
+                    fontWeight: "700",
+                    color: "var(--text-dark)",
+                    marginBottom: "8px",
+                    letterSpacing: "0.5px"
                   }}
                 >
-                  Email address
+                  EMAIL ADDRESS
                 </label>
-                <input
-                  type="email"
-                  required
-                  value={signupData.email}
-                  onChange={(e) => setSignupData({ ...signupData, email: e.target.value })}
-                  style={{
-                    display: "block",
-                    width: "100%",
-                    padding: "0.75rem 1rem",
-                    border: "2px solid #e5e7eb",
-                    borderRadius: "0.5rem",
-                    fontSize: "0.875rem",
-                    outline: "none",
-                  }}
-                />
+                <div style={{ position: 'relative' }}>
+                  <Mail size={18} color="var(--text-light)" style={{ position: 'absolute', left: '18px', top: '50%', transform: 'translateY(-50%)', opacity: 0.5 }} />
+                  <input
+                    type="email"
+                    required
+                    placeholder="you@example.com"
+                    value={signupData.email}
+                    onChange={(e) => setSignupData({ ...signupData, email: e.target.value })}
+                    style={{
+                      display: "block",
+                      width: "100%",
+                      padding: "14px 20px 14px 50px",
+                      border: "1.5px solid #f0f0f5",
+                      borderRadius: "14px",
+                      fontSize: "15px",
+                      outline: "none",
+                      background: "#fafafc",
+                      transition: "all 0.3s ease"
+                    }}
+                    onFocus={(e) => {
+                      e.target.style.borderColor = 'var(--primary)';
+                      e.target.style.background = '#fff';
+                      e.target.style.boxShadow = '0 0 0 4px rgba(61, 122, 122, 0.05)';
+                    }}
+                    onBlur={(e) => {
+                      e.target.style.borderColor = '#f0f0f5';
+                      e.target.style.background = '#fafafc';
+                      e.target.style.boxShadow = 'none';
+                    }}
+                  />
+                </div>
               </div>
 
-              <div style={{ marginBottom: "1.25rem" }}>
+              <div>
                 <label
                   style={{
                     display: "block",
-                    fontSize: "0.875rem",
-                    fontWeight: "600",
-                    color: "#374151",
-                    marginBottom: "0.5rem",
+                    fontSize: "14px",
+                    fontWeight: "700",
+                    color: "var(--text-dark)",
+                    marginBottom: "8px",
+                    letterSpacing: "0.5px"
                   }}
                 >
-                  Password
+                  PASSWORD
                 </label>
-                <input
-                  type="password"
-                  required
-                  value={signupData.password}
-                  onChange={(e) => setSignupData({ ...signupData, password: e.target.value })}
-                  style={{
-                    display: "block",
-                    width: "100%",
-                    padding: "0.75rem 1rem",
-                    border: "2px solid #e5e7eb",
-                    borderRadius: "0.5rem",
-                    fontSize: "0.875rem",
-                    outline: "none",
-                  }}
-                />
+                <div style={{ position: 'relative' }}>
+                  <Lock size={18} color="var(--text-light)" style={{ position: 'absolute', left: '18px', top: '50%', transform: 'translateY(-50%)', opacity: 0.5 }} />
+                  <input
+                    type="password"
+                    required
+                    placeholder="••••••••"
+                    value={signupData.password}
+                    onChange={(e) => setSignupData({ ...signupData, password: e.target.value })}
+                    style={{
+                      display: "block",
+                      width: "100%",
+                      padding: "14px 20px 14px 50px",
+                      border: "1.5px solid #f0f0f5",
+                      borderRadius: "14px",
+                      fontSize: "15px",
+                      outline: "none",
+                      background: "#fafafc",
+                      transition: "all 0.3s ease"
+                    }}
+                    onFocus={(e) => {
+                      e.target.style.borderColor = 'var(--primary)';
+                      e.target.style.background = '#fff';
+                      e.target.style.boxShadow = '0 0 0 4px rgba(61, 122, 122, 0.05)';
+                    }}
+                    onBlur={(e) => {
+                      e.target.style.borderColor = '#f0f0f5';
+                      e.target.style.background = '#fafafc';
+                      e.target.style.boxShadow = 'none';
+                    }}
+                  />
+                </div>
               </div>
 
-              <div style={{ marginBottom: "2rem" }}>
+              <div>
                 <label
                   style={{
                     display: "block",
-                    fontSize: "0.875rem",
-                    fontWeight: "600",
-                    color: "#374151",
-                    marginBottom: "0.5rem",
+                    fontSize: "14px",
+                    fontWeight: "700",
+                    color: "var(--text-dark)",
+                    marginBottom: "8px",
+                    letterSpacing: "0.5px"
                   }}
                 >
-                  Confirm Password
+                  CONFIRM PASSWORD
                 </label>
-                <input
-                  type="password"
-                  required
-                  value={signupData.confirmPassword}
-                  onChange={(e) => setSignupData({ ...signupData, confirmPassword: e.target.value })}
-                  style={{
-                    display: "block",
-                    width: "100%",
-                    padding: "0.75rem 1rem",
-                    border: "2px solid #e5e7eb",
-                    borderRadius: "0.5rem",
-                    fontSize: "0.875rem",
-                    outline: "none",
-                  }}
-                />
+                <div style={{ position: 'relative' }}>
+                  <Lock size={18} color="var(--text-light)" style={{ position: 'absolute', left: '18px', top: '50%', transform: 'translateY(-50%)', opacity: 0.5 }} />
+                  <input
+                    type="password"
+                    required
+                    placeholder="••••••••"
+                    value={signupData.confirmPassword}
+                    onChange={(e) => setSignupData({ ...signupData, confirmPassword: e.target.value })}
+                    style={{
+                      display: "block",
+                      width: "100%",
+                      padding: "14px 20px 14px 50px",
+                      border: "1.5px solid #f0f0f5",
+                      borderRadius: "14px",
+                      fontSize: "15px",
+                      outline: "none",
+                      background: "#fafafc",
+                      transition: "all 0.3s ease"
+                    }}
+                    onFocus={(e) => {
+                      e.target.style.borderColor = 'var(--primary)';
+                      e.target.style.background = '#fff';
+                      e.target.style.boxShadow = '0 0 0 4px rgba(61, 122, 122, 0.05)';
+                    }}
+                    onBlur={(e) => {
+                      e.target.style.borderColor = '#f0f0f5';
+                      e.target.style.background = '#fafafc';
+                      e.target.style.boxShadow = 'none';
+                    }}
+                  />
+                </div>
               </div>
 
               <button
@@ -717,21 +832,37 @@ const Header = () => {
                 disabled={signupLoading}
                 style={{
                   width: "100%",
-                  padding: "0.875rem",
-                  //background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+                  padding: "18px",
+                  background: signupLoading ? "#e5e7eb" : "var(--accent)",
                   color: "#fff",
                   border: "none",
-                  borderRadius: "0.5rem",
-                  fontWeight: "600",
-                  fontSize: "0.9375rem",
+                  borderRadius: "50px",
+                  fontWeight: "700",
+                  fontSize: "16px",
                   cursor: signupLoading ? "not-allowed" : "pointer",
-                  opacity: signupLoading ? 0.6 : 1,
+                  transition: "all 0.3s ease",
+                  boxShadow: signupLoading ? "none" : "0 10px 25px rgba(0, 0, 0, 0.15)",
+                  marginTop: "10px"
+                }}
+                onMouseEnter={(e) => {
+                  if (!signupLoading) {
+                    e.currentTarget.style.transform = 'translateY(-2px)';
+                    e.currentTarget.style.background = 'var(--accent-dark)';
+                    e.currentTarget.style.boxShadow = '0 15px 35px rgba(0, 0, 0, 0.25)';
+                  }
+                }}
+                onMouseLeave={(e) => {
+                  if (!signupLoading) {
+                    e.currentTarget.style.transform = 'translateY(0)';
+                    e.currentTarget.style.background = 'var(--accent)';
+                    e.currentTarget.style.boxShadow = '0 10px 25px rgba(0, 0, 0, 0.15)';
+                  }
                 }}
               >
                 {signupLoading ? "Creating account..." : "Sign Up"}
               </button>
 
-              <p style={{ marginTop: "1.5rem", textAlign: "center", fontSize: "0.875rem", color: "#6b7280" }}>
+              <p style={{ marginTop: "12px", textAlign: "center", fontSize: "15px", color: "var(--text-light)", fontWeight: "300" }}>
                 Already have an account?{" "}
                 <button
                   type="button"
@@ -739,11 +870,13 @@ const Header = () => {
                   style={{
                     background: "none",
                     border: "none",
-                    color: "rgb(61, 122, 122)",
-                    fontWeight: "600",
+                    color: "var(--primary)",
+                    fontWeight: "700",
                     cursor: "pointer",
-                    textDecoration: "underline",
+                    textDecoration: "none",
                   }}
+                  onMouseEnter={(e) => e.target.style.color = 'var(--primary-dark)'}
+                  onMouseLeave={(e) => e.target.style.color = 'var(--primary)'}
                 >
                   Login
                 </button>

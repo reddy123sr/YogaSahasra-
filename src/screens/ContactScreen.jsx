@@ -23,50 +23,45 @@ const ContactScreen = () => {
   return (
     <div style={{
       minHeight: '100vh',
-      background: 'linear-gradient(180deg, #faf8ff 0%, #f0fdf9 100%)',
-      padding: '140px 20px 80px',
-      fontFamily: "'Inter', sans-serif"
+      background: '#ffffff',
+      padding: '140px 20px 100px',
     }}>
       <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
         {/* Header */}
-        <div style={{ textAlign: 'center', marginBottom: '70px' }}>
+        <div style={{ textAlign: 'center', marginBottom: '80px' }}>
           <div style={{
             display: 'inline-flex',
             alignItems: 'center',
-            gap: '10px',
-            background:"rgba(61, 122, 122, 0.867)",
-            //background: 'linear-gradient(135deg, #8B5CF6, #EC4899)',
-            padding: '10px 24px',
+            gap: '12px',
+            background: "rgba(61, 122, 122, 0.05)",
+            padding: '12px 28px',
             borderRadius: '50px',
             marginBottom: '24px',
-            boxShadow: '0 10px 30px rgba(139,92,246,0.3)'
+            border: '1px solid rgba(61, 122, 122, 0.1)'
           }}>
-            <Sparkles size={18} color='#fff' />
-            <span style={{ color: '#fff', fontSize: '14px', fontWeight: '700', letterSpacing: '1px' }}>
+            <Sparkles size={18} color='var(--primary)' />
+            <span style={{ color: 'var(--primary)', fontSize: '14px', fontWeight: '700', letterSpacing: '1.5px' }}>
               GET IN TOUCH
             </span>
           </div>
-          
+
           <h1 style={{
             fontSize: '56px',
             fontWeight: '800',
-            background:"rgba(61, 122, 122, 0.867)",
-            //background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-            marginBottom: '24px',
-            fontFamily: "'Playfair Display', serif",
+            color: 'var(--primary)',
+            marginBottom: '28px',
             lineHeight: '1.2'
           }}>
             Connect with Yogasahasra
           </h1>
-          
+
           <p style={{
-            fontSize: '19px',
-            color: '#6B7280',
+            fontSize: '20px',
+            color: 'var(--text-light)',
             maxWidth: '760px',
             margin: '0 auto',
-            lineHeight: '1.8'
+            lineHeight: '1.8',
+            fontWeight: '300'
           }}>
             A gentle space to begin your journey toward balance, regulation, and
             sustainable wellbeing. We're here to support you every step of the way.
@@ -77,72 +72,74 @@ const ContactScreen = () => {
         <div style={{
           display: 'grid',
           gridTemplateColumns: '1fr 1.2fr',
-          gap: '50px',
+          gap: '60px',
           alignItems: 'start'
         }}>
           {/* Contact Info Cards */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '30px' }}>
             {[
-              { 
-                icon: Mail, 
-                title: 'Email Us', 
+              {
+                icon: Mail,
+                title: 'Email Us',
                 text: 'info@yogasahasra.com',
-                gradient: 'linear-gradient(135deg, #667eea, #764ba2)'
+                color: 'var(--primary)'
               },
-              { 
-                icon: Phone, 
-                title: 'Call Us', 
+              {
+                icon: Phone,
+                title: 'Call Us',
                 text: '+1 (555) 123-YOGA',
-                gradient: 'linear-gradient(135deg, #f093fb, #f5576c)'
+                color: 'var(--primary)'
               },
-              { 
-                icon: MapPin, 
-                title: 'Visit Us', 
+              {
+                icon: MapPin,
+                title: 'Visit Us',
                 text: 'Serenity Lane, Wellness City',
-                gradient: 'linear-gradient(135deg, #4facfe, #00f2fe)'
+                color: 'var(--primary)'
               }
             ].map((item, idx) => (
               <div
                 key={idx}
                 style={{
                   background: '#ffffff',
-                  borderRadius: '20px',
-                  padding: '30px',
-                  boxShadow: '0 10px 40px rgba(0,0,0,0.08)',
-                  border: '1px solid rgba(0,0,0,0.05)',
+                  borderRadius: '24px',
+                  padding: '32px',
+                  boxShadow: '0 10px 40px rgba(0,0,0,0.03)',
+                  border: '1px solid rgba(0,0,0,0.03)',
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '20px',
-                  transition: 'all 0.3s ease',
+                  gap: '24px',
+                  transition: 'all 0.4s ease',
                   cursor: 'pointer'
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.transform = 'translateY(-5px)';
-                  e.currentTarget.style.boxShadow = '0 20px 50px rgba(0,0,0,0.12)';
+                  e.currentTarget.style.boxShadow = '0 20px 50px rgba(61, 122, 122, 0.08)';
+                  e.currentTarget.style.borderColor = 'rgba(61, 122, 122, 0.1)';
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.boxShadow = '0 10px 40px rgba(0,0,0,0.08)';
+                  e.currentTarget.style.boxShadow = '0 10px 40px rgba(0,0,0,0.03)';
+                  e.currentTarget.style.borderColor = 'rgba(0,0,0,0.03)';
                 }}
               >
                 <div style={{
-                  width: '60px',
-                  height: '60px',
-                  background: "rgba(61, 122, 122, 0.867)",
-                  borderRadius: '16px',
+                  width: '64px',
+                  height: '64px',
+                  background: 'rgba(61, 122, 122, 0.05)',
+                  borderRadius: '18px',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   flexShrink: 0,
-                  boxShadow: '0 10px 25px rgba(0,0,0,0.15)'
+                  transition: 'all 0.3s ease'
                 }}>
-                  <item.icon size={28} color='#fff' />
+                  <item.icon size={28} color='var(--primary)' />
                 </div>
                 <div>
-                  <div style={{ fontSize: '15px', color: '#9ca3af', fontWeight: '600', marginBottom: '4px' }}>
+                  <div style={{ fontSize: '14px', color: 'var(--text-light)', fontWeight: '600', marginBottom: '6px', opacity: 0.7 }}>
                     {item.title}
                   </div>
-                  <div style={{ color: '#1F2937', fontSize: '17px', fontWeight: '700' }}>
+                  <div style={{ color: 'var(--text-dark)', fontSize: '18px', fontWeight: '700' }}>
                     {item.text}
                   </div>
                 </div>
@@ -151,48 +148,63 @@ const ContactScreen = () => {
 
             {/* Additional Info Card */}
             <div style={{
-              background:"rgba(61, 122, 122, 0.867)",
-              //background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-              borderRadius: '20px',
-              padding: '35px',
+              background: 'var(--primary)',
+              borderRadius: '32px',
+              padding: '48px',
               color: '#fff',
-              marginTop: '20px'
+              marginTop: '10px',
+              boxShadow: '0 20px 50px rgba(61, 122, 122, 0.2)',
+              position: 'relative',
+              overflow: 'hidden'
             }}>
-              <MessageCircle size={40} style={{ marginBottom: '16px' }} />
+              <div style={{
+                position: 'absolute',
+                top: '-20px',
+                right: '-20px',
+                width: '120px',
+                height: '120px',
+                background: 'rgba(255,255,255,0.05)',
+                borderRadius: '50%'
+              }} />
+
+              <MessageCircle size={48} style={{ marginBottom: '24px', color: 'var(--accent)' }} />
               <h3 style={{
-                fontSize: '22px',
+                fontSize: '26px',
                 fontWeight: '700',
-                marginBottom: '12px',
+                marginBottom: '16px',
                 fontFamily: "'Playfair Display', serif"
               }}>
                 Need Immediate Help?
               </h3>
               <p style={{
-                fontSize: '15px',
-                lineHeight: '1.7',
-                color: 'rgba(255,255,255,0.9)',
-                marginBottom: '20px'
+                fontSize: '16px',
+                lineHeight: '1.8',
+                color: 'rgba(255,255,255,0.85)',
+                marginBottom: '32px',
+                fontWeight: '300'
               }}>
-                Our support team is available Monday through Friday, 9 AM - 6 PM EST.
+                Our support team is available Monday through Friday, 9 AM - 6 PM EST to assist you with any questions.
               </p>
               <button style={{
-                background: 'rgba(255,255,255,0.2)',
-                backdropFilter: 'blur(10px)',
+                background: 'var(--accent)',
                 color: '#fff',
-                padding: '14px 28px',
+                padding: '16px 36px',
                 borderRadius: '50px',
-                fontSize: '14px',
+                fontSize: '15px',
                 fontWeight: '700',
-                border: '1px solid rgba(255,255,255,0.3)',
+                border: 'none',
                 cursor: 'pointer',
-                transition: 'all 0.3s ease'
+                transition: 'all 0.3s ease',
+                boxShadow: '0 10px 20px rgba(0,0,0,0.1)'
               }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background = 'rgba(255,255,255,0.3)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = 'rgba(255,255,255,0.2)';
-              }}>
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = 'var(--accent-dark)';
+                  e.currentTarget.style.transform = 'translateY(-2px)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = 'var(--accent)';
+                  e.currentTarget.style.transform = 'translateY(0)';
+                }}>
                 Chat with Us
               </button>
             </div>
@@ -201,117 +213,124 @@ const ContactScreen = () => {
           {/* Contact Form */}
           <div style={{
             background: '#ffffff',
-            borderRadius: '28px',
-            padding: '50px',
-            boxShadow: '0 20px 60px rgba(0,0,0,0.1)',
-            border: '1px solid rgba(0,0,0,0.05)'
+            borderRadius: '32px',
+            padding: '60px',
+            boxShadow: '0 20px 60px rgba(0,0,0,0.05)',
+            border: '1px solid rgba(0,0,0,0.02)'
           }}>
             <h3 style={{
-              fontSize: '32px',
+              fontSize: '36px',
               fontWeight: '800',
-              color: '#1F2937',
-              marginBottom: '12px',
-              fontFamily: "'Playfair Display', serif"
+              color: 'var(--primary)',
+              marginBottom: '16px'
             }}>
               Send us a Message
             </h3>
             <p style={{
-              fontSize: '15px',
-              color: '#6b7280',
-              marginBottom: '36px'
+              fontSize: '16px',
+              color: 'var(--text-light)',
+              marginBottom: '40px',
+              fontWeight: '300'
             }}>
               Fill out the form below and we'll get back to you within 24 hours.
             </p>
 
-            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-              <div>
-                <label style={{
-                  display: 'block',
-                  fontSize: '14px',
-                  fontWeight: '600',
-                  color: '#374151',
-                  marginBottom: '10px'
-                }}>
-                  Your Name *
-                </label>
-                <input
-                  name="name"
-                  placeholder="Enter your full name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  required
-                  style={{
-                    width: '100%',
-                    padding: '16px 20px',
-                    border: '2px solid #e5e7eb',
-                    borderRadius: '14px',
-                    fontSize: '15px',
-                    fontWeight: '500',
-                    color: '#1f2937',
-                    outline: 'none',
-                    transition: 'all 0.3s ease',
-                    fontFamily: "'Inter', sans-serif"
-                  }}
-                  onFocus={(e) => {
-                    e.target.style.borderColor = '#8B5CF6';
-                    e.target.style.boxShadow = '0 0 0 4px rgba(139,92,246,0.1)';
-                  }}
-                  onBlur={(e) => {
-                    e.target.style.borderColor = '#e5e7eb';
-                    e.target.style.boxShadow = 'none';
-                  }}
-                />
+            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px' }}>
+                <div>
+                  <label style={{
+                    display: 'block',
+                    fontSize: '14px',
+                    fontWeight: '700',
+                    color: 'var(--text-dark)',
+                    marginBottom: '12px',
+                    letterSpacing: '0.5px'
+                  }}>
+                    YOUR NAME
+                  </label>
+                  <input
+                    name="name"
+                    placeholder="Jane Doe"
+                    value={formData.name}
+                    onChange={handleChange}
+                    required
+                    style={{
+                      width: '100%',
+                      padding: '18px 24px',
+                      border: '1.5px solid #f0f0f5',
+                      borderRadius: '16px',
+                      fontSize: '15px',
+                      color: 'var(--text-dark)',
+                      outline: 'none',
+                      transition: 'all 0.3s ease',
+                      background: '#fafafc'
+                    }}
+                    onFocus={(e) => {
+                      e.target.style.borderColor = 'var(--primary)';
+                      e.target.style.background = '#fff';
+                      e.target.style.boxShadow = '0 0 0 4px rgba(61, 122, 122, 0.05)';
+                    }}
+                    onBlur={(e) => {
+                      e.target.style.borderColor = '#f0f0f5';
+                      e.target.style.background = '#fafafc';
+                      e.target.style.boxShadow = 'none';
+                    }}
+                  />
+                </div>
+
+                <div>
+                  <label style={{
+                    display: 'block',
+                    fontSize: '14px',
+                    fontWeight: '700',
+                    color: 'var(--text-dark)',
+                    marginBottom: '12px',
+                    letterSpacing: '0.5px'
+                  }}>
+                    EMAIL ADDRESS
+                  </label>
+                  <input
+                    name="email"
+                    type="email"
+                    placeholder="jane@example.com"
+                    value={formData.email}
+                    onChange={handleChange}
+                    required
+                    style={{
+                      width: '100%',
+                      padding: '18px 24px',
+                      border: '1.5px solid #f0f0f5',
+                      borderRadius: '16px',
+                      fontSize: '15px',
+                      color: 'var(--text-dark)',
+                      outline: 'none',
+                      transition: 'all 0.3s ease',
+                      background: '#fafafc'
+                    }}
+                    onFocus={(e) => {
+                      e.target.style.borderColor = 'var(--primary)';
+                      e.target.style.background = '#fff';
+                      e.target.style.boxShadow = '0 0 0 4px rgba(61, 122, 122, 0.05)';
+                    }}
+                    onBlur={(e) => {
+                      e.target.style.borderColor = '#f0f0f5';
+                      e.target.style.background = '#fafafc';
+                      e.target.style.boxShadow = 'none';
+                    }}
+                  />
+                </div>
               </div>
 
               <div>
                 <label style={{
                   display: 'block',
                   fontSize: '14px',
-                  fontWeight: '600',
-                  color: '#374151',
-                  marginBottom: '10px'
+                  fontWeight: '700',
+                  color: 'var(--text-dark)',
+                  marginBottom: '12px',
+                  letterSpacing: '0.5px'
                 }}>
-                  Email Address *
-                </label>
-                <input
-                  name="email"
-                  type="email"
-                  placeholder="your@email.com"
-                  value={formData.email}
-                  onChange={handleChange}
-                  required
-                  style={{
-                    width: '100%',
-                    padding: '16px 20px',
-                    border: '2px solid #e5e7eb',
-                    borderRadius: '14px',
-                    fontSize: '15px',
-                    fontWeight: '500',
-                    color: '#1f2937',
-                    outline: 'none',
-                    transition: 'all 0.3s ease',
-                    fontFamily: "'Inter', sans-serif"
-                  }}
-                  onFocus={(e) => {
-                    e.target.style.borderColor = '#8B5CF6';
-                    e.target.style.boxShadow = '0 0 0 4px rgba(139,92,246,0.1)';
-                  }}
-                  onBlur={(e) => {
-                    e.target.style.borderColor = '#e5e7eb';
-                    e.target.style.boxShadow = 'none';
-                  }}
-                />
-              </div>
-
-              <div>
-                <label style={{
-                  display: 'block',
-                  fontSize: '14px',
-                  fontWeight: '600',
-                  color: '#374151',
-                  marginBottom: '10px'
-                }}>
-                  Subject *
+                  SUBJECT
                 </label>
                 <input
                   name="subject"
@@ -321,22 +340,23 @@ const ContactScreen = () => {
                   required
                   style={{
                     width: '100%',
-                    padding: '16px 20px',
-                    border: '2px solid #e5e7eb',
-                    borderRadius: '14px',
+                    padding: '18px 24px',
+                    border: '1.5px solid #f0f0f5',
+                    borderRadius: '16px',
                     fontSize: '15px',
-                    fontWeight: '500',
-                    color: '#1f2937',
+                    color: 'var(--text-dark)',
                     outline: 'none',
                     transition: 'all 0.3s ease',
-                    fontFamily: "'Inter', sans-serif"
+                    background: '#fafafc'
                   }}
                   onFocus={(e) => {
-                    e.target.style.borderColor = '#8B5CF6';
-                    e.target.style.boxShadow = '0 0 0 4px rgba(139,92,246,0.1)';
+                    e.target.style.borderColor = 'var(--primary)';
+                    e.target.style.background = '#fff';
+                    e.target.style.boxShadow = '0 0 0 4px rgba(61, 122, 122, 0.05)';
                   }}
                   onBlur={(e) => {
-                    e.target.style.borderColor = '#e5e7eb';
+                    e.target.style.borderColor = '#f0f0f5';
+                    e.target.style.background = '#fafafc';
                     e.target.style.boxShadow = 'none';
                   }}
                 />
@@ -346,11 +366,12 @@ const ContactScreen = () => {
                 <label style={{
                   display: 'block',
                   fontSize: '14px',
-                  fontWeight: '600',
-                  color: '#374151',
-                  marginBottom: '10px'
+                  fontWeight: '700',
+                  color: 'var(--text-dark)',
+                  marginBottom: '12px',
+                  letterSpacing: '0.5px'
                 }}>
-                  Message *
+                  YOUR MESSAGE
                 </label>
                 <textarea
                   name="message"
@@ -361,24 +382,25 @@ const ContactScreen = () => {
                   required
                   style={{
                     width: '100%',
-                    padding: '16px 20px',
-                    border: '2px solid #e5e7eb',
-                    borderRadius: '14px',
+                    padding: '18px 24px',
+                    border: '1.5px solid #f0f0f5',
+                    borderRadius: '16px',
                     fontSize: '15px',
-                    fontWeight: '500',
-                    color: '#1f2937',
+                    color: 'var(--text-dark)',
                     outline: 'none',
                     transition: 'all 0.3s ease',
-                    fontFamily: "'Inter', sans-serif",
+                    background: '#fafafc',
                     resize: 'vertical',
-                    minHeight: '140px'
+                    minHeight: '160px'
                   }}
                   onFocus={(e) => {
-                    e.target.style.borderColor = '#8B5CF6';
-                    e.target.style.boxShadow = '0 0 0 4px rgba(139,92,246,0.1)';
+                    e.target.style.borderColor = 'var(--primary)';
+                    e.target.style.background = '#fff';
+                    e.target.style.boxShadow = '0 0 0 4px rgba(61, 122, 122, 0.05)';
                   }}
                   onBlur={(e) => {
-                    e.target.style.borderColor = '#e5e7eb';
+                    e.target.style.borderColor = '#f0f0f5';
+                    e.target.style.background = '#fafafc';
                     e.target.style.boxShadow = 'none';
                   }}
                 />
@@ -387,29 +409,31 @@ const ContactScreen = () => {
               <button
                 type="submit"
                 style={{
-                  //background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                  background: 'var(--primary)',
                   color: '#fff',
-                  padding: '18px 40px',
+                  padding: '20px 48px',
                   borderRadius: '50px',
-                  fontSize: '16px',
+                  fontSize: '17px',
                   fontWeight: '700',
                   border: 'none',
                   cursor: 'pointer',
                   transition: 'all 0.3s ease',
-                  boxShadow: '0 15px 35px rgba(102,126,234,0.4)',
+                  boxShadow: '0 10px 30px rgba(61, 122, 122, 0.15)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  gap: '10px',
+                  gap: '12px',
                   marginTop: '12px'
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.transform = 'translateY(-3px)';
-                  e.currentTarget.style.boxShadow = '0 20px 45px rgba(102,126,234,0.5)';
+                  e.currentTarget.style.background = 'var(--primary-dark)';
+                  e.currentTarget.style.boxShadow = '0 15px 40px rgba(61, 122, 122, 0.25)';
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.boxShadow = '0 15px 35px rgba(102,126,234,0.4)';
+                  e.currentTarget.style.background = 'var(--primary)';
+                  e.currentTarget.style.boxShadow = '0 10px 30px rgba(61, 122, 122, 0.15)';
                 }}
               >
                 <Send size={20} />
@@ -423,18 +447,4 @@ const ContactScreen = () => {
   );
 };
 
-const inputStyle = {
-  width: '100%',
-  padding: '14px 18px',
-  border: '2px solid #e0e0e0',
-  borderRadius: '12px',
-  fontSize: '15px',
-  fontWeight: '500',
-  color: '#3F4A44',
-  outline: 'none',
-  transition: 'border 0.3s ease',
-  fontFamily: "'Segoe UI', sans-serif"
-};
-
 export default ContactScreen;
-             

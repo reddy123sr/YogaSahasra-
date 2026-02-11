@@ -23,12 +23,12 @@ function App() {
         alignItems: 'center'
       }}>
         <div style={{
-          border: '4px solid #e5e7eb',
-          borderTop: '4px solid #10b981',
+          border: '4px solid rgba(61, 122, 122, 0.1)',
+          borderTop: '4px solid var(--primary)',
           borderRadius: '50%',
-          width: '3rem',
-          height: '3rem',
-          animation: 'spin 1s linear infinite'
+          width: '3.5rem',
+          height: '3.5rem',
+          animation: 'spin 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite'
         }} />
         <style>{`
           @keyframes spin {
@@ -57,7 +57,6 @@ function App() {
           /> */}
           <Route path="/courses" element={<CoursesScreen />} />
           <Route path="/courses/:id" element={<CourseDetailScreen />} />
-           <Route path="/blog" element={<BlogScreen />} />
         </Routes>
       </div>
 

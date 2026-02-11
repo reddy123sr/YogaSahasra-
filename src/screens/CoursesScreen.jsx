@@ -5,11 +5,10 @@ import { useNavigate } from "react-router-dom";
 const CoursesScreen = () => {
   const navigate = useNavigate();
   return (
-    <div style={{ 
-      fontFamily: "Inter, sans-serif", 
-      color: "#1f2937", 
+    <div style={{
+      color: "#1f2937",
       padding: "120px 20px 80px",
-      background: "linear-gradient(180deg, #faf8ff 0%, #ffffff 100%)",
+      background: "#ffffff",
       minHeight: "100vh"
     }}>
       <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
@@ -17,32 +16,27 @@ const CoursesScreen = () => {
         <div style={{ textAlign: "center", marginBottom: "70px" }}>
           <div style={{
             display: "inline-block",
-            background:"#fff",
-            border:"2px solid rgba(61, 122, 122, 0.867)",
-            //background: "linear-gradient(135deg, #8B5CF6, #EC4899)",
+            background: "#fff",
+            border: "2px solid var(--primary)",
             padding: "8px 24px",
             borderRadius: "50px",
             marginBottom: "24px"
           }}>
-            <span style={{ color: "rgba(61, 122, 122, 0.867)", fontSize: "14px", fontWeight: "700", letterSpacing: "1px" }}>
+            <span style={{ color: "var(--primary)", fontSize: "14px", fontWeight: "700", letterSpacing: "1px" }}>
               ✨ TRANSFORM YOUR LIFE
             </span>
           </div>
-          
+
           <h1 style={{
             fontSize: "56px",
             fontWeight: "800",
             marginBottom: "24px",
-            background:"rgba(61, 122, 122, 0.867)",
-            //background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-            fontFamily: "'Playfair Display', serif",
+            color: "var(--primary)",
             lineHeight: "1.2"
           }}>
             Our Yoga Programs
           </h1>
-          
+
           <p style={{
             color: "#6b7280",
             marginBottom: "20px",
@@ -58,7 +52,8 @@ const CoursesScreen = () => {
             fontSize: "17px",
             lineHeight: "1.7",
             maxWidth: "720px",
-            margin: "16px auto 0"
+            margin: "16px auto 0",
+            fontWeight: "300"
           }}>
             At YogaSahasra, we honour every woman's journey — whether you're seeking personal transformation or a purposeful practice.
           </p>
@@ -67,34 +62,123 @@ const CoursesScreen = () => {
         {/* Programs Grid */}
         <div style={{
           display: "grid",
-          gridTemplateColumns: "repeat(4, 1fr)",
-          gap: "20px",
+          gridTemplateColumns: "1fr",
+          gap: "40px",
         }}>
           {coursesData.map((course, idx) => (
             <div
               key={course.id}
               style={{
                 background: "#ffffff",
-                borderRadius: "28px",
+                borderRadius: "32px",
                 overflow: "hidden",
-                boxShadow: "0 10px 40px rgba(0,0,0,0.08)",
-                border: "1px solid rgba(0,0,0,0.05)",
-                transition: "all 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
+                boxShadow: "0 10px 40px rgba(0,0,0,0.05)",
+                border: "1px solid rgba(0,0,0,0.04)",
+                transition: "all 0.4s ease",
                 cursor: "pointer",
-                position: "relative"
+                display: "flex",
+                alignItems: "stretch",
+                minHeight: "300px",
+                flexDirection: window.innerWidth < 768 ? "column-reverse" : "row"
               }}
               onClick={() => navigate(`/courses/${course.id}`)}
               onMouseEnter={(e) => {
-                e.currentTarget.style.transform = "translateY(-12px)";
-                e.currentTarget.style.boxShadow = "0 25px 60px rgba(0,0,0,0.15)";
+                e.currentTarget.style.transform = "translateY(-8px)";
+                e.currentTarget.style.boxShadow = "0 25px 60px rgba(61, 122, 122, 0.12)";
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.transform = "translateY(0)";
-                e.currentTarget.style.boxShadow = "0 10px 40px rgba(0,0,0,0.08)";
+                e.currentTarget.style.boxShadow = "0 10px 40px rgba(0,0,0,0.05)";
               }}
             >
-              {/* Image Section */}
-              <div style={{ position: "relative", overflow: "hidden", height: "120px" }}>
+              {/* Content Left */}
+              <div style={{ padding: "40px", flex: "1.5", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+                <div style={{
+                  display: "inline-block",
+                  background: "rgba(234, 179, 8, 0.1)",
+                  color: "var(--accent-dark)",
+                  padding: "6px 16px",
+                  borderRadius: "50px",
+                  fontSize: "12px",
+                  fontWeight: "800",
+                  marginBottom: "16px",
+                  alignSelf: "start"
+                }}>
+                  PROGRAM {idx + 1}
+                </div>
+
+                <h3 style={{
+                  fontSize: "26px",
+                  marginBottom: "12px",
+                  fontWeight: "700",
+                  color: "var(--primary)",
+                  lineHeight: "1.3"
+                }}>
+                  {course.title}
+                </h3>
+
+                <div style={{
+                  display: "flex",
+                  gap: "20px",
+                  marginBottom: "20px"
+                }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                    <Clock size={16} color="var(--accent)" />
+                    <span style={{ fontSize: "14px", color: "#6b7280", fontWeight: "500" }}>{course.duration}</span>
+                  </div>
+                  <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                    <Users size={16} color="var(--accent)" />
+                    <span style={{ fontSize: "14px", color: "#6b7280", fontWeight: "500" }}>{course.language}</span>
+                  </div>
+                </div>
+
+                <p style={{
+                  color: "#4b5563",
+                  marginBottom: "24px",
+                  lineHeight: "1.7",
+                  fontSize: "15px",
+                  maxWidth: "600px",
+                  fontWeight: "300"
+                }}>
+                  {course.description}
+                </p>
+
+                <button style={{
+                  background: "var(--accent)",
+                  color: "#fff",
+                  padding: "12px 32px",
+                  borderRadius: "50px",
+                  fontSize: "14px",
+                  fontWeight: "700",
+                  border: "none",
+                  cursor: "pointer",
+                  width: "fit-content",
+                  transition: "all 0.3s ease",
+                  boxShadow: "0 8px 15px rgba(234, 179, 8, 0.2)",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "8px"
+                }}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    navigate(`/courses/${course.id}`);
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.background = "var(--accent-dark)";
+                    e.currentTarget.style.transform = "translateY(-1px)";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.background = "var(--accent)";
+                    e.currentTarget.style.transform = "translateY(0)";
+                  }}
+                >
+                  <Sparkles size={16} />
+                  Explore Program
+                </button>
+              </div>
+
+              {/* Image Right */}
+              <div style={{ flex: "1", position: "relative", overflow: "hidden", minHeight: "250px" }}>
                 <img
                   src={course.thumbnail}
                   alt={course.title}
@@ -104,147 +188,12 @@ const CoursesScreen = () => {
                     objectFit: "cover",
                     transition: "transform 0.6s ease"
                   }}
-                  onMouseEnter={(e) => e.currentTarget.style.transform = "scale(1.08)"}
-                  onMouseLeave={(e) => e.currentTarget.style.transform = "scale(1)"}
                 />
-                {/* Gradient Overlay */}
                 <div style={{
                   position: "absolute",
-                  bottom: 0,
-                  left: 0,
-                  right: 0,
-                  height: "50%",
-                  background: "linear-gradient(to top, rgba(0,0,0,0.6), transparent)"
+                  inset: 0,
+                  background: "linear-gradient(to right, #fff 0%, transparent 15%)"
                 }} />
-                
-                {/* Badge */}
-                <div style={{
-                  position: "absolute",
-                  top: "20px",
-                  right: "20px",
-                  background:"rgba(61, 122, 122, 0.867)",
-                  //background: ["linear-gradient(135deg, #667eea, #764ba2)", "linear-gradient(135deg, #f093fb, #f5576c)", "linear-gradient(135deg, #4facfe, #00f2fe)", "linear-gradient(135deg, #fa709a, #fee140)"][idx % 4],
-                  padding: "8px 20px",
-                  borderRadius: "50px",
-                  fontSize: "13px",
-                  fontWeight: "700",
-                  color: "#fff",
-                  boxShadow: "0 4px 15px rgba(0,0,0,0.2)"
-                }}>
-                  Program {idx + 1}
-                </div>
-              </div>
-
-              {/* Content Section */}
-              <div style={{ padding: "16px" }}>
-                <h3 style={{
-                  fontSize: "16px",
-                  marginBottom: "8px",
-                  fontWeight: "700",
-                  color: "#1F2937",
-                  lineHeight: "1.4"
-                }}>
-                  {course.title}
-                </h3>
-
-                {/* Meta Info */}
-                <div style={{
-                  display: "flex",
-                  gap: "12px",
-                  marginBottom: "12px",
-                  flexWrap: "wrap"
-                }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                    <Clock size={16} color="#8B5CF6" />
-                    <span style={{ fontSize: "13px", color: "#6b7280", fontWeight: "500" }}>
-                      {course.duration}
-                    </span>
-                  </div>
-                  <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                    <Users size={16} color="#EC4899" />
-                    <span style={{ fontSize: "13px", color: "#6b7280", fontWeight: "500" }}>
-                      {course.language}
-                    </span>
-                  </div>
-                </div>
-
-                <p style={{
-                  color: "#6b7280",
-                  marginBottom: "16px",
-                  lineHeight: "1.6",
-                  fontSize: "12px"
-                }}>
-                  {course.description}
-                </p>
-
-                {/* Instructor */}
-                {/* <div style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "12px",
-                  paddingTop: "20px",
-                  borderTop: "1px solid rgba(0,0,0,0.08)",
-                  marginBottom: "24px"
-                }}>
-                  <div style={{
-                    width: "40px",
-                    height: "40px",
-                    borderRadius: "50%",
-                    background: "linear-gradient(135deg, #667eea, #764ba2)",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    color: "#fff",
-                    fontWeight: "700",
-                    fontSize: "16px"
-                  }}>
-                    Y
-                  </div>
-                  <div>
-                    <div style={{ fontSize: "14px", fontWeight: "600", color: "#374151" }}>
-                      {course.instructor}
-                    </div>
-                    <div style={{ fontSize: "12px", color: "#9ca3af" }}>
-                      Expert Instructor
-                    </div>
-                  </div>
-                </div> */}
-
-                {/* CTA Button */}
-                <button style={{
-                  background:"rgba(61, 122, 122, 0.867)",
-                  //background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-                  color: "#fff",
-                  padding: "10px 20px",
-                  borderRadius: "50px",
-                  fontSize: "12px",
-                  fontWeight: "700",
-                  border: "none",
-                  cursor: "pointer",
-                  width: "100%",
-                  transition: "all 0.3s ease",
-                  boxShadow: "0 8px 20px rgba(102,126,234,0.3)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: "6px"
-                }}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  navigate(`/courses/${course.id}`);
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = "translateY(-2px)";
-                  e.currentTarget.style.boxShadow = "0 15px 35px rgba(102,126,234,0.4)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = "translateY(0)";
-                  e.currentTarget.style.boxShadow = "0 10px 25px rgba(102,126,234,0.3)";
-                }}
-                >
-                  <Sparkles size={14} />
-                  Explore Program
-                </button>
               </div>
             </div>
           ))}
