@@ -50,7 +50,7 @@ const BlogScreen = () => {
             marginBottom: "32px",
             border: "1px solid rgba(61, 122, 122, 0.1)"
           }}>
-            <Sparkles size={18} color="var(--primary)" />
+            <Sparkles size={18} color="var(--accent)" />
             <span style={{
               color: "var(--primary)",
               fontSize: "14px",

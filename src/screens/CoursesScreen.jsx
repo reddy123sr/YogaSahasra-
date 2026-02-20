@@ -22,7 +22,8 @@ const CoursesScreen = () => {
             borderRadius: "50px",
             marginBottom: "24px"
           }}>
-            <span style={{ color: "var(--primary)", fontSize: "14px", fontWeight: "700", letterSpacing: "1px" }}>
+            <span style={{fontFamily:"Plus Jakarta Sans,Plus Jakarta Sans Placeholder,sans-serif",
+              color: "var(--primary)", fontSize: "14px", fontWeight: "700", letterSpacing: "1px" }}>
               ✨ TRANSFORM YOUR LIFE
             </span>
           </div>
@@ -143,7 +144,7 @@ const CoursesScreen = () => {
                   fontWeight: "800",
                   color: "var(--primary)",
                   lineHeight: "1.2",
-                  fontFamily: "'Playfair Display', serif"
+                  //fontFamily: "'Playfair Display', serif"
                 }}>
                   {course.title}
                 </h3>

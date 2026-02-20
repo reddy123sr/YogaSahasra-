@@ -39,7 +39,7 @@ const ContactScreen = () => {
             marginBottom: '24px',
             border: '1px solid rgba(61, 122, 122, 0.1)'
           }}>
-            <Sparkles size={18} color='var(--primary)' />
+            <Sparkles size={18} color='var(--accent)' />
             <span style={{ color: 'var(--primary)', fontSize: '14px', fontWeight: '700', letterSpacing: '1.5px' }}>
               GET IN TOUCH
             </span>
@@ -170,9 +170,11 @@ const ContactScreen = () => {
               <MessageCircle size={48} style={{ marginBottom: '24px', color: 'var(--accent)' }} />
               <h3 style={{
                 fontSize: '26px',
+                color:"white",
                 fontWeight: '700',
                 marginBottom: '16px',
-                fontFamily: "'Playfair Display', serif"
+                letterSpacing:"1px"
+                //fontFamily: "'Playfair Display', serif"
               }}>
                 Need Immediate Help?
               </h3>

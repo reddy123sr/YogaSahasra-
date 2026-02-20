@@ -109,7 +109,7 @@ const NaturalFertilityWebinarScreen = () => {
                         lineHeight: "1.2",
                         marginBottom: "24px",
                         color: "var(--primary)",
-                        fontFamily: "'Playfair Display', serif"
+                        //fontFamily: "'Playfair Display', serif"
                     }}>
                         Boost Your Natural Fertility - The Holistic Way
                     </h1>
@@ -183,7 +183,7 @@ const NaturalFertilityWebinarScreen = () => {
                         textAlign: "center",
                         fontSize: "36px",
                         marginBottom: "50px",
-                        fontFamily: "'Playfair Display', serif"
+                        //fontFamily: "'Playfair Display', serif"
                     }}>What Couples Say</h2>
 
                     <div style={{
@@ -223,7 +223,9 @@ const NaturalFertilityWebinarScreen = () => {
             <section style={{ padding: "80px 20px", backgroundColor: "#fdfcf7" }}>
                 <div style={{ maxWidth: "1000px", margin: "0 auto" }}>
                     <div style={{ textAlign: "center", marginBottom: "50px" }}>
-                        <h2 style={{ fontSize: "36px", marginBottom: "20px", fontFamily: "'Playfair Display', serif" }}>
+                        <h2 style={{ fontSize: "36px", marginBottom: "20px", 
+                            //fontFamily: "'Playfair Display', serif" 
+                            }}>
                             What you will learn in this 60‑minute session
                         </h2>
                         <p style={{ color: "var(--text-light)", fontSize: "18px" }}>In this gentle and informative session, you will learn:</p>
@@ -259,7 +261,7 @@ const NaturalFertilityWebinarScreen = () => {
                         textAlign: "center",
                         fontSize: "36px",
                         marginBottom: "50px",
-                        fontFamily: "'Playfair Display', serif"
+                        //fontFamily: "'Playfair Display', serif"
                     }}>Who this helps</h2>
 
                     <p style={{
@@ -350,7 +352,9 @@ const NaturalFertilityWebinarScreen = () => {
                             }}>
                                 MEET YOUR EXPERT
                             </div>
-                            <h2 style={{ fontSize: "42px", marginBottom: "20px", fontFamily: "'Playfair Display', serif" }}>Rachna</h2>
+                            <h2 style={{ fontSize: "42px", marginBottom: "20px", 
+                                //fontFamily: "'Playfair Display', serif"
+                                 }}>Rachna</h2>
                             <p style={{ fontSize: "18px", lineHeight: "1.8", color: "var(--text-dark)", marginBottom: "24px" }}>
                                 Rachna is a US‑trained Naturopathic Doctor specialising in women’s wellness and reproductive health,
                                 offering a balanced approach that blends science with holistic healing in a calm, relatable and modern way.
@@ -382,7 +386,7 @@ const NaturalFertilityWebinarScreen = () => {
                         textAlign: "center",
                         fontSize: "36px",
                         marginBottom: "50px",
-                        fontFamily: "'Playfair Display', serif"
+                       // fontFamily: "'Playfair Display', serif"
                     }}>Common Questions</h2>
 
                     <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
@@ -423,7 +427,9 @@ const NaturalFertilityWebinarScreen = () => {
                 color: "#fff"
             }}>
                 <div style={{ maxWidth: "700px", margin: "0 auto" }}>
-                    <h2 style={{ color: "#fff", fontSize: "40px", marginBottom: "24px", fontFamily: "'Playfair Display', serif" }}>
+                    <h2 style={{ color: "#fff", fontSize: "40px", marginBottom: "24px",
+                        //fontFamily: "'Playfair Display', serif"
+                          }}>
                         Begin Your Journey with Clarity
                     </h2>
                     <p style={{

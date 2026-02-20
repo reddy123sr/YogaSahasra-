@@ -78,14 +78,17 @@ const Footer = () => {
                   alignItems: "center",
                   justifyContent: "center",
                   border: "2px solid rgba(255,255,255,0.3)",
+
                 }}
               >
                 <Sparkles size={24} color="#fff" />
               </div>
               <span
                 style={{
+                  fontFamily:"Hedvig Letters Serif, sans-serif",
                   fontSize: "28px",
-                  fontWeight: "800",
+                  fontWeight: "400",
+                  letterSpacing:"1px"
                 }}
               >
                 YogaSahasra

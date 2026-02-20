@@ -10,8 +10,8 @@
   --primary: #3D7A7A; /* Deep Teal */
   --primary-dark: #2A5454;
   --primary-light: #5A9A9A;
-  --accent: #EAB308; /* Mustard Yellow */
-  --accent-dark: #CA8A04;
+  --accent: #A16207; /* Mustard Yellow */
+  --accent-dark: #854d0e;
   --text-dark: #1F2937;
   --text-light: #4B5563;
   --bg: #FFFFFF;
@@ -24,7 +24,8 @@
     scroll-behavior: smooth;
   }
   body {
-    font-family: 'Poppins', sans-serif;
+    /* font-family: 'Poppins', sans-serif; */
+    font-family: "Plus Jakarta Sans", sans-serif !important;
     color: var(--text-dark);
     background: #ffffff;
     -webkit-font-smoothing: antialiased;
@@ -32,10 +33,15 @@
   }
 
   h1,h2,h3,h4,h5,h6 {
-    font-family: 'Playfair Display', serif;
+    /* font-family: 'Playfair Display', serif; */
+    font-family: "Hedvig Letters Serif", serif;
+
     color: var(--primary);
-    font-weight: 700;
+    font-weight: 500;
   }
+  p {
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
 
   a {
     color: var(--primary);
@@ -44,7 +50,9 @@
   }
 
   button {
-    font-family: 'Poppins', sans-serif;
+    /* font-family: 'Poppins', sans-serif; */
+    font-family: "Plus Jakarta Sans", sans-serif;
+   
   }
 
   * {

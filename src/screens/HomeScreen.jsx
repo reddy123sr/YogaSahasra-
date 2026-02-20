@@ -107,6 +107,7 @@ const HomeScreen = () => {
               display: "inline-flex",
               alignItems: "center",
               gap: "8px",
+             
               background: "linear-gradient(135deg, rgba(161, 98, 7, 0.95) 0%, rgba(133, 77, 14, 0.95) 100%)",
               backdropFilter: "blur(10px)",
               padding: "10px 28px",
@@ -117,6 +118,7 @@ const HomeScreen = () => {
             }}>
               <Sparkles size={18} color="#fff" />
               <span style={{ 
+                //fontFamily:"Plus Jakarta Sans,Plus Jakarta Sans Placeholder,sans-serif",
                 color: "#fff", 
                 fontSize: "15px", 
                 fontWeight: "700", 
@@ -125,15 +127,16 @@ const HomeScreen = () => {
               }}>
                 Transform Your Wellness Journey
               </span>
-              <Sparkles size={18} color="#fff" />
+              <Sparkles size={18} color="#CA8A04" />
             </div>
 
             {/* Main Heading */}
             <h1 style={{
-              fontSize: "62px",
+              //fontFamily:"Hedvig Letters Serif, Hedvig Letters Serif Placeholder, serif",
+              fontSize: "50px",
               color: "#ffffff",
               marginBottom: "28px",
-              fontWeight: "800",
+              fontWeight: "200",
               lineHeight: "1.15",
               textShadow: "0 4px 20px rgba(0,0,0,0.5)",
               letterSpacing: "-0.5px"
@@ -160,8 +163,9 @@ const HomeScreen = () => {
 
             {/* Subtitle */}
             <p style={{
-              fontSize: "20px",
-              color: "rgba(255,255,255,0.95)",
+              //fontFamily:"Plus Jakarta Sans,Plus Jakarta Sans Placeholder,sans-serif",
+              fontSize: "18px",
+              color: "rgba(255,255,255,0.75)",
               lineHeight: "1.7",
               marginBottom: "45px",
               maxWidth: "700px",
@@ -182,7 +186,7 @@ const HomeScreen = () => {
             }}>
               <button
                 style={{
-                  background: "#A16207",
+                  background: "var(--accent)",
                   color: "#ffffff",
                   padding: "20px 45px",
                   borderRadius: "50px",
@@ -200,12 +204,12 @@ const HomeScreen = () => {
                 onMouseEnter={(e) => {
                   e.currentTarget.style.transform = "translateY(-4px)";
                   e.currentTarget.style.boxShadow = "0 25px 50px rgba(161, 98, 7, 0.4)";
-                  e.currentTarget.style.background = "#854d0e";
+                  e.currentTarget.style.background = "var(--accent-dark)";
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.transform = "translateY(0)";
                   e.currentTarget.style.boxShadow = "0 20px 40px rgba(161, 98, 7, 0.3)";
-                  e.currentTarget.style.background = "#A16207";
+                  e.currentTarget.style.background = "var(--accent)";
                 }}
               >
                 <Sparkles size={22} />
@@ -497,7 +501,7 @@ const HomeScreen = () => {
         <div style={{ textAlign: "center", marginTop: "48px" }}>
           <button
             style={{
-              background: "#A16207",
+              background: "var(--accent)",
               color: "#ffffff",
               padding: "16px 40px",
               borderRadius: "50px",
@@ -515,12 +519,12 @@ const HomeScreen = () => {
             onMouseEnter={(e) => {
               e.currentTarget.style.transform = "translateY(-2px)";
               e.currentTarget.style.boxShadow = "0 12px 32px rgba(133, 77, 14, 0.3)";
-              e.currentTarget.style.background = "#854d0e";
+              e.currentTarget.style.background = "var(--accent-dark)";
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.transform = "translateY(0)";
               e.currentTarget.style.boxShadow = "0 8px 24px rgba(161, 98, 7, 0.2)";
-              e.currentTarget.style.background = "#A16207";
+              e.currentTarget.style.background = "var(--accent)";
             }}
           >
             Learn More 
@@ -571,7 +575,7 @@ const HomeScreen = () => {
             background: "rgba(61, 122, 122, 0.867)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
-            fontFamily: "'Playfair Display', serif"
+            //fontFamily: "'Playfair Display', serif"
           }}>
             The Regulate & Restore™ Method
           </h2>
@@ -672,7 +676,7 @@ const HomeScreen = () => {
               <div style={{
                 width: "56px",
                 height: "56px",
-                background: "#A16207",
+                background: "var(--accent)",
                 borderRadius: "16px",
                 display: "flex",
                 alignItems: "center",
@@ -682,7 +686,7 @@ const HomeScreen = () => {
               }}>
                 <Zap size={30} />
               </div>
-              <h3 style={{ fontSize: "24px", fontWeight: "700", marginBottom: "16px", color: "#A16207" }}>Phase 2: Restore</h3>
+              <h3 style={{ fontSize: "24px", fontWeight: "700", marginBottom: "16px", color: "var(--accent)" }}>Phase 2: Restore</h3>
               <p style={{ fontSize: "16px", color: "#4b5563", marginBottom: "24px", fontWeight: "300" }}>
                 Then, we rebuild. Your regulated system now responds to healing interventions.
               </p>
@@ -693,7 +697,7 @@ const HomeScreen = () => {
                   "Lifestyle rhythm optimization"
                 ].map((item, i) => (
                   <li key={i} style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "12px", color: "#4b5563" }}>
-                    <div style={{ width: "6px", height: "6px", background: "#A16207", borderRadius: "50%" }} />
+                    <div style={{ width: "6px", height: "6px", background: "var(--accent)", borderRadius: "50%" }} />
                     <span style={{ fontWeight: "300" }}>{item}</span>
                   </li>
                 ))}
@@ -702,7 +706,7 @@ const HomeScreen = () => {
           </div>
 
           <button style={{
-            background: "#A16207",
+            background: "var(--accent)",
             color: "#fff",
             padding: "18px 40px",
             borderRadius: "50px",
@@ -716,12 +720,12 @@ const HomeScreen = () => {
             onMouseEnter={(e) => {
               e.currentTarget.style.transform = "translateY(-3px)";
               e.currentTarget.style.boxShadow = "0 15px 35px rgba(133, 77, 14, 0.4)";
-              e.currentTarget.style.background = "#854d0e";
+              e.currentTarget.style.background = "var(--accent-dark)";
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.transform = "translateY(0)";
               e.currentTarget.style.boxShadow = "0 10px 25px rgba(161, 98, 7, 0.3)";
-              e.currentTarget.style.background = "#A16207";
+              e.currentTarget.style.background = "var(--accent)";
             }}
           >
             Discover
@@ -762,7 +766,7 @@ const HomeScreen = () => {
               //background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
-              fontFamily: "'Playfair Display', serif"
+              //fontFamily: "'Playfair Display', serif"
             }}>
               Programs Guided by Regulate & Restore
             </h2>
@@ -861,7 +865,7 @@ const HomeScreen = () => {
                     fontWeight: "800",
                     color: "var(--primary)",
                     lineHeight: "1.2",
-                    fontFamily: "'Playfair Display', serif"
+                    //fontFamily: "'Playfair Display', serif"
                   }}>
                     {course.title}
                   </h3>
@@ -880,7 +884,7 @@ const HomeScreen = () => {
                     {course.description || "A transformative journey designed to restore vitality, support hormonal health, and cultivate sustainable wellbeing."}
                   </p>
 
-                  <div style={{ display: "flex", alignItems: "center", gap: "10px", color: "#A16207", fontWeight: "700" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "10px", color: "var(--accent)", fontWeight: "700" }}>
                     <span>Learn More</span>
                     <ArrowRight size={20} />
                   </div>
@@ -993,7 +997,7 @@ const HomeScreen = () => {
             </div>
 
             <button style={{
-              background: "#A16207",
+              background: "var(--accent)",
               color: "#fff",
               padding: "18px 40px",
               borderRadius: "50px",
@@ -1009,16 +1013,16 @@ const HomeScreen = () => {
 
               onMouseEnter={(e) => {
                 e.currentTarget.style.transform = "translateY(-3px)";
-                e.currentTarget.style.background = "#854d0e";
+                e.currentTarget.style.background = "var(--accent-dark)";
                 e.currentTarget.style.boxShadow = "0 15px 35px rgba(133, 77, 14, 0.4)";
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.transform = "translateY(0)";
-                e.currentTarget.style.background = "#A16207";
+                e.currentTarget.style.background = "var(--accent)";
                 e.currentTarget.style.boxShadow = "0 10px 25px rgba(161, 98, 7, 0.3)";
               }}
             >
-              See How Yogasahasra Can Support You
+              Explore Support
             </button>
           </div>
 
@@ -1166,7 +1170,7 @@ const HomeScreen = () => {
                     position: "absolute",
                     top: "16px",
                     left: "16px",
-                    background: "#A16207",
+                    background: "var(--accent)",
                     color: "#fff",
                     padding: "6px 14px",
                     borderRadius: "20px",
@@ -1232,24 +1236,24 @@ const HomeScreen = () => {
             <button
               style={{
                 background: "transparent",
-                color: "#A16207",
+                color: "var(--accent)",
                 padding: "16px 40px",
                 borderRadius: "50px",
                 fontSize: "16px",
                 fontWeight: "700",
-                border: "2px solid #A16207",
+                border: "2px solid var(--accent)",
                 cursor: "pointer",
                 transition: "all 0.3s ease"
               }}
               onClick={() => navigate('/blog')}
               onMouseEnter={(e) => {
-                e.currentTarget.style.background = "#A16207";
+                e.currentTarget.style.background = "var(--accent)";
                 e.currentTarget.style.color = "#fff";
                 e.currentTarget.style.transform = "translateY(-3px)";
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.background = "transparent";
-                e.currentTarget.style.color = "#A16207";
+                e.currentTarget.style.color = "var(--accent)";
                 e.currentTarget.style.transform = "translateY(0)";
               }}
             >
@@ -1428,25 +1432,25 @@ const HomeScreen = () => {
             <button
               style={{
                 background: "transparent",
-                color: "#A16207",
+                color: "var(--accent)",
                 padding: "16px 40px",
                 borderRadius: "50px",
                 fontSize: "16px",
                 fontWeight: "700",
-                border: "2px solid #A16207",
+                border: "2px solid var(--accent)",
                 cursor: "pointer",
                 transition: "all 0.3s ease"
               }}
               onClick={() => navigate('/faq')}
               onMouseEnter={(e) => {
-                e.currentTarget.style.background = "#A16207";
+                e.currentTarget.style.background = "var(--accent)";
                 e.currentTarget.style.color = "#fff";
                 e.currentTarget.style.transform = "translateY(-3px)";
                 e.currentTarget.style.boxShadow = "0 8px 20px rgba(161, 98, 7, 0.25)";
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.background = "transparent";
-                e.currentTarget.style.color = "#A16207";
+                e.currentTarget.style.color = "var(--accent)";
                 e.currentTarget.style.transform = "translateY(0)";
                 e.currentTarget.style.boxShadow = "none";
               }}
@@ -1521,6 +1525,7 @@ const HomeScreen = () => {
                 fontSize: "14px",
                 fontWeight: "700",
                 letterSpacing: "1px",
+    
               }}
             >
               START YOUR JOURNEY
@@ -1563,7 +1568,7 @@ const HomeScreen = () => {
           >
             <button
               style={{
-                background: "#A16207",
+                background: "var(--accent)",
                 color: "white",
                 padding: "20px 50px",
                 borderRadius: "50px",
@@ -1577,13 +1582,13 @@ const HomeScreen = () => {
               onClick={() => navigate('/method')}
               onMouseEnter={(e) => {
                 e.currentTarget.style.transform = "translateY(-3px)";
-                e.currentTarget.style.background = "#854d0e";
+                e.currentTarget.style.background = "var(--accent-dark)";
                 e.currentTarget.style.boxShadow =
                   "0 20px 45px rgba(0,0,0,0.3)";
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.transform = "translateY(0)";
-                e.currentTarget.style.background = "#A16207";
+                e.currentTarget.style.background = "var(--accent)";
                 e.currentTarget.style.boxShadow =
                   "0 15px 35px rgba(0,0,0,0.2)";
               }}
@@ -1593,7 +1598,7 @@ const HomeScreen = () => {
 
             <button
               style={{
-                background: "#A16207",
+                background: "transparent",
                 backdropFilter: "blur(10px)",
                 color: "#ffffff",
                 padding: "20px 50px",

@@ -136,7 +136,7 @@ const RegulateRestoreMethodScreen = () => {
             marginBottom: "32px",
             border: "1px solid rgba(255,255,255,0.2)"
           }}>
-            <span style={{ color: "var(--accent)", fontSize: "14px", fontWeight: "700", letterSpacing: "1px" }}>
+            <span style={{ color: "#fff", fontSize: "14px", fontWeight: "700", letterSpacing: "1px" }}>
               ✨ YOGASAHASRA'S SIGNATURE METHOD
             </span>
           </div>

@@ -26,10 +26,10 @@ const Logo = () => (
       style={{
         fontSize: "24px",
         color: "rgba(61, 122, 122, 0.867)",
-        fontWeight: 800,
+        fontWeight: 400,
         //background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
 
-        fontFamily: "'Playfair Display', serif",
+        fontFamily:"Hedvig Letters Serif, Hedvig Letters Serif Placeholder, serif",
       }}
     >
       YogaSahasra
@@ -162,6 +162,8 @@ const Header = () => {
             : "none",
           borderBottom: "1px solid rgba(0,0,0,0.08)",
           transition: "all 0.3s ease",
+          //fontFamily:"Hedvig Letters Serif, Hedvig Letters Serif Placeholder, serif",
+
         }}
       >
         <div
