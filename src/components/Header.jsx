@@ -295,21 +295,21 @@ const Header = () => {
                   style={{
                     padding: "10px 24px",
                     borderRadius: "999px",
-                    background: "var(--accent)",
+                    background: "#A16207",
                     border: "none",
                     color: "#fff",
                     cursor: "pointer",
                     fontWeight: 600,
                     fontSize: "14px",
-                    boxShadow: "0 4px 12px rgba(234, 179, 8, 0.2)",
+                    boxShadow: "0 4px 12px rgba(161, 98, 7, 0.2)",
                     transition: "all 0.3s ease"
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.background = "var(--accent-dark)";
+                    e.currentTarget.style.background = "#854d0e";
                     e.currentTarget.style.transform = "translateY(-1px)";
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.background = "var(--accent)";
+                    e.currentTarget.style.background = "#A16207";
                     e.currentTarget.style.transform = "translateY(0)";
                   }}
                 >
@@ -390,7 +390,7 @@ const Header = () => {
                   width: "100%",
                   padding: "14px",
                   borderRadius: "12px",
-                  background: "var(--accent)",
+                  background: "#A16207",
                   border: "none",
                   color: "#fff",
                   fontWeight: 700,
@@ -649,13 +649,13 @@ const Header = () => {
                   style={{
                     background: "none",
                     border: "none",
-                    color: "var(--accent)",
+                    color: "#A16207",
                     fontWeight: "700",
                     cursor: "pointer",
                     textDecoration: "none",
                   }}
-                  onMouseEnter={(e) => e.target.style.color = 'var(--accent-dark)'}
-                  onMouseLeave={(e) => e.target.style.color = 'var(--accent)'}
+                  onMouseEnter={(e) => e.target.style.color = '#854d0e'}
+                  onMouseLeave={(e) => e.target.style.color = '#A16207'}
                 >
                   Sign up
                 </button>
@@ -885,7 +885,7 @@ const Header = () => {
                 style={{
                   width: "100%",
                   padding: "18px",
-                  background: signupLoading ? "#e5e7eb" : "var(--accent)",
+                  background: signupLoading ? "#e5e7eb" : "#A16207",
                   color: "#fff",
                   border: "none",
                   borderRadius: "50px",
@@ -893,21 +893,21 @@ const Header = () => {
                   fontSize: "16px",
                   cursor: signupLoading ? "not-allowed" : "pointer",
                   transition: "all 0.3s ease",
-                  boxShadow: signupLoading ? "none" : "0 10px 25px rgba(0, 0, 0, 0.15)",
+                  boxShadow: signupLoading ? "none" : "0 10px 25px rgba(161, 98, 7, 0.15)",
                   marginTop: "10px"
                 }}
                 onMouseEnter={(e) => {
                   if (!signupLoading) {
                     e.currentTarget.style.transform = 'translateY(-2px)';
-                    e.currentTarget.style.background = 'var(--accent-dark)';
-                    e.currentTarget.style.boxShadow = '0 15px 35px rgba(0, 0, 0, 0.25)';
+                    e.currentTarget.style.background = '#854d0e';
+                    e.currentTarget.style.boxShadow = '0 15px 35px rgba(133, 77, 14, 0.25)';
                   }
                 }}
                 onMouseLeave={(e) => {
                   if (!signupLoading) {
                     e.currentTarget.style.transform = 'translateY(0)';
-                    e.currentTarget.style.background = 'var(--accent)';
-                    e.currentTarget.style.boxShadow = '0 10px 25px rgba(0, 0, 0, 0.15)';
+                    e.currentTarget.style.background = '#A16207';
+                    e.currentTarget.style.boxShadow = '0 10px 25px rgba(161, 98, 7, 0.15)';
                   }
                 }}
               >
