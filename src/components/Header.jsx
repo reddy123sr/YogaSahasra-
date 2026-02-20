@@ -291,7 +291,7 @@ const Header = () => {
                   Login
                 </button>
                 <button
-                  onClick={openSignupModal}
+                  onClick={() => navigate('/webinar-natural-fertility')}
                   style={{
                     padding: "10px 24px",
                     borderRadius: "999px",
@@ -305,16 +305,16 @@ const Header = () => {
                     transition: "all 0.3s ease"
                   }}
                   onMouseEnter={(e) => {
-                    e.target.style.background = "var(--accent-dark)";
-                    e.target.style.transform = "translateY(-1px)";
+                    e.currentTarget.style.background = "var(--accent-dark)";
+                    e.currentTarget.style.transform = "translateY(-1px)";
                   }}
                   onMouseLeave={(e) => {
-                    e.target.style.background = "var(--accent)";
-                    e.target.style.transform = "translateY(0)";
+                    e.currentTarget.style.background = "var(--accent)";
+                    e.currentTarget.style.transform = "translateY(0)";
                   }}
                 >
-                  <UserPlus size={16} style={{ display: "inline", marginRight: "6px", verticalAlign: "middle" }} />
-                  Sign Up
+                  <Sparkles size={16} style={{ display: "inline", marginRight: "6px", verticalAlign: "middle" }} />
+                  Join our Webinar
                 </button>
               </div>
             )}
@@ -379,6 +379,58 @@ const Header = () => {
                 {l.name}
               </Link>
             ))}
+
+            <div style={{ marginTop: "20px", display: "flex", flexDirection: "column", gap: "12px" }}>
+              <button
+                onClick={() => {
+                  navigate('/webinar-natural-fertility');
+                  setOpen(false);
+                }}
+                style={{
+                  width: "100%",
+                  padding: "14px",
+                  borderRadius: "12px",
+                  background: "var(--accent)",
+                  border: "none",
+                  color: "#fff",
+                  fontWeight: 700,
+                  fontSize: "15px",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: "10px"
+                }}
+              >
+                <Sparkles size={18} />
+                Join our Masterclass
+              </button>
+
+              {!user && (
+                <button
+                  onClick={() => {
+                    openLoginModal();
+                    setOpen(false);
+                  }}
+                  style={{
+                    width: "100%",
+                    padding: "14px",
+                    borderRadius: "12px",
+                    background: "#f3f4f6",
+                    border: "none",
+                    color: "var(--primary)",
+                    fontWeight: 700,
+                    fontSize: "15px",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: "10px"
+                  }}
+                >
+                  <LogIn size={18} />
+                  Login
+                </button>
+              )}
+            </div>
           </div>
         </div>
       )}

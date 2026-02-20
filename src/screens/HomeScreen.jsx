@@ -117,10 +117,10 @@ const HomeScreen = () => {
               lineHeight: "1.2",
               textShadow: "0 2px 10px rgba(0,0,0,0.3)"
             }}>
-              Holistic Yoga & Lifestyle Healing for Women
+              Holistic Yoga & Lifestyle Healing for PCOD, Weight Loss & Hormonal Balance
             </h1>
 
-            {/* <p style={{
+            <p style={{
               fontSize: "18px",
               color: "rgba(255,255,255,0.95)",
               lineHeight: "1.8",
@@ -128,8 +128,8 @@ const HomeScreen = () => {
               maxWidth: "540px",
               fontWeight: "400"
             }}>
-              Yogasahasra is a dedicated online wellness platform guided by the Regulate & Restore Method, helping you find balance and vitality.
-            </p> */}
+              A nervous system–first approach using the Regulate & Restore™ Method — designed for women, couples, and mothers at every life stage.
+            </p>
 
             <div style={{ display: "flex", gap: "20px", flexWrap: "wrap" }}>
               <button
@@ -660,7 +660,7 @@ const HomeScreen = () => {
               color: "var(--primary)",
               lineHeight: "1.2"
             }}>
-             Is Yogasahasra Right for You?
+              Is Yogasahasra Right for You?
             </h2>
 
             <p style={{
@@ -670,7 +670,7 @@ const HomeScreen = () => {
               lineHeight: "1.8",
               fontWeight: "300"
             }}>
-             Our approach resonates deeply with women who are ready to heal differently. You might be perfect for our programs if...
+              Our approach resonates deeply with women who are ready to heal differently. You might be perfect for our programs if...
             </p>
 
             <div style={{ marginBottom: "24px" }}>
@@ -717,8 +717,8 @@ const HomeScreen = () => {
               transition: "all 0.3s ease",
               marginTop: "16px"
             }}
-            onClick={() => navigate('/courses')}
-               
+              onClick={() => navigate('/courses')}
+
               onMouseEnter={(e) => {
                 e.currentTarget.style.transform = "translateY(-3px)";
                 e.currentTarget.style.background = "var(--accent-dark)";
@@ -747,7 +747,7 @@ const HomeScreen = () => {
               filter: "blur(40px)"
             }} />
             <img
-              src="yoga.png"
+              src="hero-yoga.jpg"
               alt="Women practicing yoga"
               style={{
                 width: "100%",
@@ -809,38 +809,40 @@ const HomeScreen = () => {
             </p>
           </div>
 
-          <div className="programs-grid" style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(3, 1fr)",
-            gap: "30px",
+          <div className="programs-list" style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "60px",
           }}>
-            {coursesData.slice(0, 3).map((course, idx) => (
+            {coursesData.map((course, idx) => (
               <div
                 key={course.id}
                 style={{
                   background: "#ffffff",
-                  borderRadius: "32px",
+                  borderRadius: "40px",
                   overflow: "hidden",
-                  boxShadow: "0 10px 40px rgba(0,0,0,0.06)",
+                  boxShadow: "0 15px 45px rgba(0,0,0,0.06)",
                   border: "1px solid rgba(0,0,0,0.05)",
                   transition: "all 0.4s ease",
                   cursor: "pointer",
                   display: "flex",
-                  flexDirection: "column",
-                  minHeight: "500px",
+                  flexDirection: idx % 2 === 1 ? "row-reverse" : "row",
+                  minHeight: "350px",
+                  height: "400px",
                 }}
+                className="program-row"
                 onClick={() => navigate(`/courses/${course.id}`)}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = "translateY(-8px)";
-                  e.currentTarget.style.boxShadow = "0 25px 60px rgba(0,0,0,0.12)";
+                  e.currentTarget.style.transform = "translateY(-5px)";
+                  e.currentTarget.style.boxShadow = "0 30px 70px rgba(0,0,0,0.12)";
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.transform = "translateY(0)";
-                  e.currentTarget.style.boxShadow = "0 10px 40px rgba(0,0,0,0.06)";
+                  e.currentTarget.style.boxShadow = "0 15px 45px rgba(0,0,0,0.06)";
                 }}
               >
-                {/* Image Top */}
-                <div style={{ height: "220px", position: "relative", overflow: "hidden", flexShrink: 0 }}>
+                {/* Image Side */}
+                <div style={{ width: "50%", position: "relative", overflow: "hidden", flexShrink: 0 }} className="program-image-container">
                   <img
                     src={course.thumbnail}
                     alt={course.title}
@@ -851,29 +853,45 @@ const HomeScreen = () => {
                       transition: "transform 0.6s ease"
                     }}
                   />
+                  <div style={{
+                    position: "absolute",
+                    inset: 0,
+                    background: idx % 2 === 0
+                      ? "linear-gradient(to right, rgba(255,255,255,0.05), transparent)"
+                      : "linear-gradient(to left, rgba(255,255,255,0.05), transparent)"
+                  }} />
                 </div>
 
-                {/* Content Case */}
-                <div style={{ padding: "32px", display: "flex", flexDirection: "column", flex: 1 }}>
+                {/* Content Side */}
+                <div style={{
+                  width: "50%",
+                  padding: "40px",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "center",
+                  background: idx % 2 === 1 ? "#fafcfe" : "#fff"
+                }} className="program-content">
                   <div style={{
                     display: "inline-block",
-                    background: "rgba(234, 179, 8, 0.1)",
+                    background: "rgba(234, 179, 8, 0.12)",
                     color: "#CA8A04",
                     padding: "6px 16px",
                     borderRadius: "50px",
                     fontSize: "12px",
                     fontWeight: "800",
-                    marginBottom: "20px",
-                    alignSelf: "start"
+                    marginBottom: "16px",
+                    alignSelf: "start",
+                    letterSpacing: "1px"
                   }}>
                     PROGRAM {course.id}
                   </div>
                   <h3 style={{
-                    fontSize: "24px",
-                    marginBottom: "16px",
+                    fontSize: "28px",
+                    marginBottom: "12px",
                     fontWeight: "800",
-                    color: "#1F2937",
-                    lineHeight: "1.3"
+                    color: "var(--primary)",
+                    lineHeight: "1.2",
+                    fontFamily: "'Playfair Display', serif"
                   }}>
                     {course.title}
                   </h3>
@@ -883,39 +901,19 @@ const HomeScreen = () => {
                     marginBottom: "24px",
                     lineHeight: "1.6",
                     fontSize: "15px",
-                    flex: 1
+                    fontWeight: "300",
+                    display: "-webkit-box",
+                    WebkitLineClamp: "3",
+                    WebkitBoxOrient: "vertical",
+                    overflow: "hidden"
                   }}>
                     {course.description || "A transformative journey designed to restore vitality, support hormonal health, and cultivate sustainable wellbeing."}
                   </p>
 
-                  <button style={{
-                    background: "var(--accent)",
-                    color: "#ffffff",
-                    padding: "14px 28px",
-                    borderRadius: "50px",
-                    fontSize: "15px",
-                    fontWeight: "700",
-                    border: "none",
-                    cursor: "pointer",
-                    boxShadow: "0 8px 20px rgba(234, 179, 8, 0.2)",
-                    transition: "all 0.3s ease",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    gap: "8px",
-                    width: "100%"
-                  }}
-                    onMouseEnter={(e) => {
-                      e.target.style.background = "var(--accent-dark)";
-                      e.target.style.transform = "translateY(-2px)";
-                    }}
-                    onMouseLeave={(e) => {
-                      e.target.style.background = "var(--accent)";
-                      e.target.style.transform = "translateY(0)";
-                    }}
-                  >
-                    View Details <ArrowRight size={18} />
-                  </button>
+                  <div style={{ display: "flex", alignItems: "center", gap: "10px", color: "var(--accent-dark)", fontWeight: "700" }}>
+                    <span>Learn More about this Program</span>
+                    <ArrowRight size={20} />
+                  </div>
                 </div>
               </div>
             ))}
@@ -923,14 +921,19 @@ const HomeScreen = () => {
 
           {/* RESPONSIVE PROGRAMS */}
           <style>{`
-            @media (max-width: 1024px) {
-              .programs-grid {
-                grid-template-columns: repeat(2, 1fr);
+            @media (max-width: 991px) {
+              .program-row {
+                flex-direction: column !important;
+                min-height: auto !important;
               }
-            }
-            @media (max-width: 640px) {
-              .programs-grid {
-                grid-template-columns: 1fr;
+              .program-image-container, .program-content {
+                width: 100% !important;
+              }
+              .program-image-container {
+                height: 300px;
+              }
+              .program-content {
+                padding: 40px 30px !important;
               }
             }
           `}</style>
@@ -1147,7 +1150,7 @@ const HomeScreen = () => {
               textShadow: "0 4px 20px rgba(0,0,0,0.2)",
             }}
           >
-          Ready to Regulate First — and Restore Naturally?
+            Ready to Regulate First — and Restore Naturally?
           </h2>
 
           <p

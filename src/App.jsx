@@ -10,6 +10,7 @@ import FAQScreen from './screens/FAQScreen'
 import ContactScreen from './screens/ContactScreen'
 import BlogScreen from './screens/BlogScreen'
 import RegulateRestoreMethodScreen from './screens/RegulateRestoreMethodScreen'
+import NaturalFertilityWebinarScreen from './screens/NaturalFertilityWebinarScreen'
 
 function App() {
   const { user, loading } = useAuth();
@@ -57,6 +58,7 @@ function App() {
           /> */}
           <Route path="/courses" element={<CoursesScreen />} />
           <Route path="/courses/:id" element={<CourseDetailScreen />} />
+          <Route path="/webinar-natural-fertility" element={<NaturalFertilityWebinarScreen />} />
         </Routes>
       </div>
 
